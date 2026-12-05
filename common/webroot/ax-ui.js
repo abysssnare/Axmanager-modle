@@ -17,7 +17,15 @@
 
     var seq = 0;
     var bridge = global.ksu || global.$axeron || global.Axeron || null;
-    var hasAsyncExec = !!(bridge && typeof bridge.exec === 'function' && bridge.exec.length !== 1);
+    var hasAsyncExec = !!(bridge && typeof bridge.exec === 'function'
+        // 不再靠 arity 猜：宿主实现的三参数形式各版本不一，误判会让所有命令走错分支。
+        // 优先生效宿主显式声明，其次认 arity >= 3，最后允许运行时降级（见 exec）。
+        && (bridge.execAsync === true || bridge.exec.length >= 3));
+
+    // 引号感知的参数解析；旧页面未加载 ax-args.js 时退回按空白切分，至少不出错
+    var argSplit = (global.AxArgs && typeof global.AxArgs.split === 'function')
+        ? function (v) { return global.AxArgs.split(v); }
+        : function (v) { return String(v == null ? '' : v).split(/\s+/); };
 
     /* ------------------------------------------------------------ 工具函数 */
     function esc(s) {
@@ -407,15 +415,18 @@
             case 'actions': {
                 var g = el('div', 'ax-grid');
                 sec.items.forEach(function (it) {
-                    var b = el('button', 'ax-act' + (it.danger ? ' danger' : ''));
+                    // 危险动作自动识别：回滚/恢复原厂/卸载/清空/编译这类操作
+                    // 即使插件配置忘了写 danger/confirm，也强制二次确认并标红。
+                    var risky = it.danger === true || /^(revert|restore|restoreall|uninstall|wipe|clear|clean|reset|compile|eraseall)/i
+                        .test(String(it.verb || it.id || ''));
+                    var b = el('button', 'ax-act' + (risky ? ' danger' : ''));
                     b.type = 'button';
                     b.innerHTML = '<div class="ax-act-ico">' + esc(it.icon || '⚙') + '</div>'
                         + '<div class="ax-act-l">' + esc(it.label) + '</div>';
                     b.onclick = function () {
-                        (it.confirm
-                            ? UI.confirm(it.label, it.confirm, '继续')
-                            : Promise.resolve(true)
-                        ).then(function (go) {
+                        var ask = it.confirm || (risky ? '此操作会改动系统设置，可能影响正在运行的应用。确定继续？' : '');
+                        (ask ? UI.confirm(it.label, ask, '继续') : Promise.resolve(true))
+                        .then(function (go) {
                             if (!go) return;
                             run({
                                 verb: it.verb, args: it.args || [], btn: null,
@@ -534,7 +545,7 @@
                     var v = (state[sec.id] || '').trim();
                     if (sec.required && !v) { UI.snack('请先输入内容', 'warn'); return; }
                     run({
-                        verb: sec.verb, args: v ? v.split(/\s+/) : [], btn: sub,
+                        verb: sec.verb, args: v ? argSplit(v) : [], btn: sub,
                         busyLabel: (sec.buttonLabel || '执行') + '…'
                     });
                 };
@@ -554,6 +565,47 @@
 
     /* ---------------------------------------------------- 监控轮询 / 列表 */
     var polls = [];
+    /* ---------------------------------------------------------- 轮询调度
+     * 以前直接 `setInterval(tick, sec.interval)`：页面切到后台仍在跑、
+     * 38 个 metrics 面板各跑各的、请求失败也不退避，白耗电与宿主进程。
+     * 现在统一登记，页面隐藏即暂停、恢复时立刻刷新一次、失败按倍数退避
+     * （上限 60s，成功即复位）。
+     * ---------------------------------------------------------------- */
+    var timers = [];
+    var pageHidden = !!(typeof document !== 'undefined' && document.hidden);
+
+    function schedule(fn, ms) {
+        var rec = { base: Math.max(1000, ms | 0), id: 0, delay: 0 };
+
+        rec.tick = function () {
+            rec.id = 0;
+            if (pageHidden) return;
+            var r;
+            try { r = fn(); } catch (e) { r = null; }
+            if (r && typeof r.then === 'function') {
+                r.then(function () { rec.delay = 0; }, function () {
+                    rec.delay = Math.min((rec.delay || rec.base) * 2, Math.max(rec.base, 60000));
+                }).then(rec.next);
+            } else rec.next();
+        };
+        rec.next = function () {
+            if (pageHidden || rec.id) return;
+            rec.id = setTimeout(rec.tick, rec.delay || rec.base);
+        };
+        rec.pause = function () { if (rec.id) { clearTimeout(rec.id); rec.id = 0; } };
+        rec.resume = function () { if (!rec.id) { rec.delay = 0; rec.tick(); } };
+
+        timers.push(rec);
+        rec.next();
+        return rec;
+    }
+
+    if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('visibilitychange', function () {
+            pageHidden = !!document.hidden;
+            timers.forEach(function (t) { pageHidden ? t.pause() : t.resume(); });
+        });
+    }
 
     /* status 轮询结果缓存 + 开关同步目标表。
        仅当 switch 声明了 syncKey 时才会注册，不影响既有插件。 */
@@ -599,7 +651,7 @@
         }
         polls.push(tick);
         tick();
-        if (sec.interval) setInterval(tick, Math.max(1000, sec.interval));
+        if (sec.interval) schedule(tick, sec.interval);
     }
 
     function registerList(sec, node) {
@@ -631,7 +683,7 @@
                             haptic(8);
                             run({
                                 verb: sec.clickVerb,
-                                args: payload ? payload.split(/\s+/) : [],
+                                args: payload ? argSplit(payload) : [],
                                 busyLabel: sec.clickLabel || '正在设置…'
                             });
                         };

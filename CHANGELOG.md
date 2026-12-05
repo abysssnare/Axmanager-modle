@@ -55,6 +55,20 @@
   另有「写入被拒 → partial → 解除后回滚成功」用例。
 - `tests/core.sh`：19 项核心库单元断言（字段解析、去重、原值读取、回滚失败保留日志、三态结果）。
 
+### 新增：WebUI 交互（P2 的一部分）
+
+- **参数不再被空格截断**：`split(/\s+/)` 会把 `"https://h/p?a=1&b=2"`、带空格的关键词、
+  应用名切成多段。新增 `ax-args.js`（引号 / 反斜杠感知，未闭合引号取到行尾），
+  输入框与列表载荷统一走它；14 项单元测试（`tests/ui-args.cjs`）。
+- **轮询不再空转**：`metrics` 以前直接 `setInterval`，页面切后台仍跑、失败不退款。
+  现在页面隐藏即暂停、恢复立刻刷新、失败按倍数退避（上限 60s，成功复位）。
+- **危险动作强制确认**：`danger` 样式此前 0 个动作使用。现在按动词自动识别
+  （`revert/restore/uninstall/wipe/clear/clean/reset/compile`），即使配置漏写也标红并二次确认。
+- **内联配置转义**：`index.html` 里的 `JSON.stringify(ui)` 未处理 `</script>`，
+  配置一旦含该字面量就整页白屏；现在构建期转义，并在 `check.sh` 校验脚本标签成对。
+- **异步能力探测**：`hasAsyncExec` 不再只看 `bridge.exec.length !== 1`，
+  优先认宿主显式声明的 `execAsync`，其次 arity ≥ 3，误判时仍有同步兜底。
+
 ### 升级注意
 
 - `versionCode` 从 20 提升到 22；`plugin.json` 的版本号同步为 `2.2.0`。

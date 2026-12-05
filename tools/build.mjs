@@ -211,6 +211,7 @@ const axcore = read(join(COMMON, 'axcore.sh'));
 const dispatch = read(join(COMMON, 'dispatch.sh'));
 const uiCss = read(join(COMMON, 'webroot', 'ax-ui.css'));
 const uiJs = read(join(COMMON, 'webroot', 'ax-ui.js'));
+const argsJs = read(join(COMMON, 'webroot', 'ax-args.js'));
 const htmlTpl = read(join(COMMON, 'templates', 'index.html'));
 const tpl = (n) => read(join(COMMON, 'templates', n));
 
@@ -298,11 +299,14 @@ for (const id of ids) {
     put('scripts/dispatch.sh', dispatch);
     put('scripts/api.sh', api);
     put('webroot/ax-ui.css', uiCss);
+    put('webroot/ax-args.js', argsJs);
     put('webroot/ax-ui.js', uiJs);
     put('webroot/index.html',
         htmlTpl
-            .replace('__TITLE__', cfg.name)
-            .replace('__CONFIG__', JSON.stringify(ui, null, 0))
+            .replace('__TITLE__', cfg.name.replace(/[<>&]/g, ''))
+            // 把 </script> 转义掉：配置里一旦出现该字面量（描述、选项标题、
+            // 用户可填的 HTML 区块）就会提前闭合脚本标签，导致整页白屏。
+            .replace('__CONFIG__', JSON.stringify(ui, null, 0).replace(/<\//g, '<\\/'))
     );
 
     // 插件可携带额外资源（如 assets/ 数据文件）
