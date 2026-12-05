@@ -34,6 +34,24 @@ const ID_RE = /^[a-zA-Z][a-zA-Z0-9._-]+$/;
 const read = (p) => readFileSync(p, 'utf8');
 const lf = (s) => s.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
 
+/* ---------------------------------------------------------------------------
+ * 单一数据源：仓库地址 / 版本号只写在 repo.json 一处。
+ * 之前 README 徽章、下载链接、module.prop 分别硬编码，结果出现了
+ * 「39 个插件仍写 2.0.0 / 20，README 却写 v2.1.0，下载链接还指向上游仓库」
+ * 的三处不一致。这里统一读取并在构建期校验，发现漂移直接失败。
+ * ------------------------------------------------------------------------- */
+const REPO_CFG = JSON.parse(read(join(ROOT, 'repo.json')));
+for (const k of ['owner', 'repo', 'version', 'versionCode']) {
+    if (!REPO_CFG[k]) {
+        console.error(`✖ repo.json 缺少字段 ${k}`);
+        process.exit(1);
+    }
+}
+
+/* 可复现构建：固定时间戳，可用 SOURCE_DATE_EPOCH 覆盖 */
+const EPOCH = Number(process.env.SOURCE_DATE_EPOCH) || 1700000000;
+const BUILD_DATE = new Date(EPOCH * 1000).toISOString();
+
 function writeLF(p, content) {
     mkdirSync(dirname(p), { recursive: true });
     writeFileSync(p, lf(content), 'utf8');
@@ -116,6 +134,9 @@ function zip(files) {
 }
 
 /* -------------------------------------------------------------- 校验逻辑 */
+// 只告警不阻断：部分插件的 ax_status 用变量拼 key，静态匹配不到但运行时是对的
+const metricWarnings = [];
+
 function validate(id, cfg, api) {
     const errs = [];
     if (!ID_RE.test(cfg.id)) errs.push(`id "${cfg.id}" 不符合 ^[a-zA-Z][a-zA-Z0-9._-]+$`);
@@ -125,6 +146,16 @@ function validate(id, cfg, api) {
     if (!Number.isInteger(cfg.versionCode)) errs.push('versionCode 必须是整数');
     if (!Number.isInteger(cfg.axeronPlugin)) errs.push('axeronPlugin 必须是整数');
     if (!cfg.description) errs.push('缺少 description');
+    // module.prop 是逐行 key=value，description 含换行会把后续字段顶成新行
+    if (/[\r\n]/.test(String(cfg.description))) errs.push('description 含换行，会破坏 module.prop 的字段解析');
+
+    // 版本号单一数据源：插件内不允许各自漂移
+    if (cfg.version !== REPO_CFG.version) {
+        errs.push(`version "${cfg.version}" 与 repo.json 的 "${REPO_CFG.version}" 不一致`);
+    }
+    if (cfg.versionCode !== REPO_CFG.versionCode) {
+        errs.push(`versionCode ${cfg.versionCode} 与 repo.json 的 ${REPO_CFG.versionCode} 不一致`);
+    }
 
     const secs = cfg.ui?.sections || [];
     const profiles = secs.find((s) => s.type === 'profiles');
@@ -161,6 +192,14 @@ function validate(id, cfg, api) {
     if (secs.some((s) => s.type === 'metrics') && !/ax_status\s*\(\)/.test(api)) {
         errs.push('声明了 metrics 面板但 api.sh 未定义 ax_status()');
     }
+    // metrics 的每个字段都必须真的出现在 ax_status 的 JSON 输出里，否则 WebUI 永远显示空
+    for (const s of secs.filter((x) => x.type === 'metrics')) {
+        for (const f of s.fields || []) {
+            if (!f.key) { errs.push('metrics.fields 存在缺少 key 的字段'); continue; }
+            const hit = api.includes(`ax_json_kv "${f.key}"`) || api.includes(`ax_json_kvraw "${f.key}"`);
+            if (!hit) metricWarnings.push(`${id}: metrics 字段 "${f.key}" 未在 ax_status 中直接输出（可能由变量拼接，请自查）`);
+        }
+    }
     return errs;
 }
 
@@ -175,7 +214,16 @@ const uiJs = read(join(COMMON, 'webroot', 'ax-ui.js'));
 const htmlTpl = read(join(COMMON, 'templates', 'index.html'));
 const tpl = (n) => read(join(COMMON, 'templates', n));
 
-if (existsSync(DIST)) rmSync(DIST, { recursive: true, force: true });
+if (existsSync(DIST)) {
+    // 只构建部分插件时做增量清理：整目录清空会让 check.sh 只能看到「本次构建的
+    // 那几个模块」，dist/ 与 releases/ 也会不同步。
+    if (only.length) {
+        for (const id of only) rmSync(join(DIST, id), { recursive: true, force: true });
+        rmSync(join(DIST, 'index.json'), { force: true });
+    } else {
+        rmSync(DIST, { recursive: true, force: true });
+    }
+}
 mkdirSync(DIST, { recursive: true });
 mkdirSync(RELEASES, { recursive: true });
 
@@ -218,8 +266,8 @@ for (const id of ids) {
     const prop = [
         `id=${cfg.id}`,
         `name=${cfg.name}`,
-        `version=${cfg.version}`,
-        `versionCode=${cfg.versionCode}`,
+        `version=${REPO_CFG.version}`,
+        `versionCode=${REPO_CFG.versionCode}`,
         `author=${cfg.author || 'MJH'}`,
         `description=${cfg.description}`,
         `axeronPlugin=${cfg.axeronPlugin}`,
@@ -285,8 +333,92 @@ if (failed) {
 }
 console.log(`构建完成：${built.length} 个插件 → dist/ 与 releases/`);
 
-writeLF(join(ROOT, 'dist', 'index.json'), JSON.stringify({
-    generated: new Date().toISOString(),
+/* ---------------------------------------------------------- 写入归属地图
+ * 39 份 api.sh 里有 25 个 settings 键被 ≥2 个插件写。每个插件有独立日志，
+ * 于是 A 记录的「原值」可能已经是 B 改过的值，回滚会互相覆盖。
+ * 这里在构建期把「键 → 插件」映射固化下来：
+ *   · dist/ownership.json  供 WebUI / 排查使用
+ *   · tools/ownership-baseline.json 记录已知冲突，新增冲突直接让构建失败
+ * 这样无需运行时账本也能先挡住「新插件又去抢同一把钥匙」。
+ * ------------------------------------------------------------------------- */
+const OWN_RE = [
+    { re: /ax_set_(global|system|secure)\s+"?([A-Za-z0-9_.\-]+)"?/g, map: 'settings', ns: 1, key: 2 },
+    { re: /ax_unset\s+"?(global|system|secure)"?\s+"?([A-Za-z0-9_.\-]+)"?/g, map: 'settings', ns: 1, key: 2 },
+    { re: /ax_devcfg\s+"?([A-Za-z0-9_.\-]+)"?\s+"?([A-Za-z0-9_.\-]+)"?/g, map: 'devcfg', ns: 1, key: 2 },
+    { re: /ax_appops\s+"?[^"\s]+"?\s+"?([A-Z_]+)"?\s+/g, map: 'appops', ns: null, key: 1 },
+    { re: /(?:^|[|\s])settings\s+(?:put|delete)\s+(\S+)\s+(\S+)/gm, map: 'rawSettings', ns: 1, key: 2 }
+];
+
+const allIds = readdirSync(PLUGINS)
+    .filter((d) => statSync(join(PLUGINS, d)).isDirectory())
+    .filter((d) => existsSync(join(PLUGINS, d, 'plugin.json')))
+    .sort();
+
+const ownership = { generated: BUILD_DATE, settings: {}, devcfg: {}, appops: {}, rawSettings: {}, conflicts: [] };
+const rawViolations = [];
+const rawExempt = [];
+for (const id of allIds) {
+    const api = read(join(PLUGINS, id, 'api.sh'));
+    const lines = api.split('\n');
+    for (const { re, map, ns, key } of OWN_RE) {
+        re.lastIndex = 0;
+        let m;
+        while ((m = re.exec(api)) !== null) {
+            const k = ns ? `${m[ns]}/${m[key]}` : m[key];
+            if (map === 'rawSettings') {
+                // 允许在源码用 `# ax-raw-write: <原因>` 显式豁免（写在语句上一行或同行），且必须写明理由
+                const upto = api.slice(0, m.index);
+                const lineNo = upto.split('\n').length - 1;
+                const ctx = `${lines[lineNo - 1] || ''}\n${lines[lineNo] || ''}`;
+                if (/ax-raw-write:\s*\S/.test(ctx)) rawExempt.push(`${id}: ${k}`);
+                else rawViolations.push(`${id}: settings ${k}`);
+                continue;
+            }
+            (ownership[map][k] ||= []).includes(id) || ownership[map][k].push(id);
+        }
+    }
+}
+for (const [k, v] of Object.entries(ownership.settings)) {
+    if (v.length > 1) ownership.conflicts.push(`settings/${k} ← ${v.join(', ')}`);
+}
+
+writeLF(join(DIST, 'ownership.json'), JSON.stringify(ownership, null, 2));
+
+/* index.json 附带每个插件「会影响哪些系统键」，WebUI / 未来的协调器可直接用，
+ * 也方便用户判断两个插件是否会互相抢写。 */
+const affectsOf = (id) => {
+    const keys = [];
+    for (const map of ['settings', 'devcfg', 'appops']) {
+        for (const [k, owners] of Object.entries(ownership[map])) {
+            if (owners.includes(id)) keys.push(map === 'settings' ? k : `${map}:${k}`);
+        }
+    }
+    return keys.sort();
+};
+
+writeLF(join(DIST, 'index.json'), JSON.stringify({
+    generated: BUILD_DATE,
     count: built.length,
-    plugins: built
+    version: REPO_CFG.version,
+    versionCode: REPO_CFG.versionCode,
+    plugins: built.map((p) => ({ ...p, affects: affectsOf(p.id) }))
 }, null, 2));
+
+if (rawViolations.length) {
+    console.error('✖ 检测到绕过日志的裸 settings 写入（必须改用 ax_set / ax_unset）：');
+    rawViolations.forEach((v) => console.error(`    - ${v}`));
+    process.exit(1);
+}
+
+const BASE = join(ROOT, 'tools', 'ownership-baseline.json');
+if (!only.length && existsSync(BASE)) {
+    const known = new Set(JSON.parse(read(BASE)).conflicts || []);
+    const added = ownership.conflicts.filter((c) => !known.has(c));
+    if (added.length) {
+        console.error('✖ 新增了 settings 键的跨插件冲突（同一把钥匙被多个插件写）：');
+        added.forEach((c) => console.error(`    - ${c}`));
+        console.error('  请改为各自独占的键，或在 tools/ownership-baseline.json 中显式登记并说明同步策略。');
+        process.exit(1);
+    }
+    console.log(`✔ 归属检查通过：${ownership.conflicts.length} 组已知冲突，无新增`);
+}

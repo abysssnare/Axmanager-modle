@@ -26,14 +26,7 @@ com.google.android.gm'
 _keep() { echo "$AX_NOTIFY_KEEP" | grep -qx "$1"; }
 
 _dnd() {
-    if cmd notification set_dnd "$1" >/dev/null 2>&1; then
-        _ax_journal_add meta dnd "$AX_NULL" "$1"
-        AX_TOUCHED=$((AX_TOUCHED + 1))
-        ax_ok "免打扰已${2}"
-        return 0
-    fi
-    ax_warn "免打扰设置失败（部分 ROM 限制 shell 调用）"
-    AX_SKIPPED=$((AX_SKIPPED + 1))
+    ax_dnd "$1" && { ax_ok "免打扰已$2"; return 0; }
     return 1
 }
 
@@ -49,11 +42,9 @@ apply_profile() {
             _n=0
             for _p in $(_apps); do
                 _keep "$_p" && continue
-                appops set "$_p" POST_NOTIFICATION deny >/dev/null 2>&1 && _n=$((_n + 1))
+                ax_appops "$_p" POST_NOTIFICATION deny >/dev/null 2>&1 && _n=$((_n + 1))
             done
-            _ax_journal_add meta post_notification "$AX_NULL" deny
-            AX_TOUCHED=$((AX_TOUCHED + 1))
-            ax_ok "已屏蔽 $_n 个应用的通知（白名单豁免）"
+            ax_ok "已屏蔽 $_n 个应用的通知（白名单豁免，可逐项回滚）"
         }
         ;;
 
@@ -64,9 +55,8 @@ apply_profile() {
         ax_need_api 33 "单应用通知权限" && {
             _n=0
             for _p in $(_apps); do
-                appops set "$_p" POST_NOTIFICATION allow >/dev/null 2>&1 && _n=$((_n + 1))
+                ax_appops "$_p" POST_NOTIFICATION allow >/dev/null 2>&1 && _n=$((_n + 1))
             done
-            AX_TOUCHED=$((AX_TOUCHED + 1))
             ax_ok "已恢复 $_n 个应用的通知权限"
         }
         ;;
@@ -89,7 +79,7 @@ ax_custom() {
         ax_need_api 33 "单应用通知权限" || { ax_result fail; return 1; }
         _n=0
         for _p in $(_apps); do
-            appops set "$_p" POST_NOTIFICATION allow >/dev/null 2>&1 && _n=$((_n + 1))
+            ax_appops "$_p" POST_NOTIFICATION allow >/dev/null 2>&1 && _n=$((_n + 1))
         done
         ax_ok "已恢复 $_n 个应用的通知权限"
         ax_result ok

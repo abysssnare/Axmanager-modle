@@ -18,29 +18,20 @@ ax_init "$MODDIR"
 AX_DEFAULT_PROFILE=balanced
 
 _perf() {
-    ax_need_api 30 "固定高性能模式" || return 1
-    cmd power set-fixed-performance-mode-enabled "$1" >/dev/null 2>&1 && return 0
-    return 1
+    ax_perf_mode "$1" >/dev/null
 }
 
 _thermal() {
     if [ "$1" = "reset" ]; then
-        cmd thermalservice reset >/dev/null 2>&1 && ax_ok "温控已恢复系统托管"
+        ax_thermal reset && ax_ok "温控已恢复系统托管"
         return 0
     fi
-    if cmd thermalservice override-status "$1" >/dev/null 2>&1; then
-        _ax_journal_add thermal "$1" '-' reset
-        AX_TOUCHED=$((AX_TOUCHED + 1))
-        ax_ok "温控节流档位 $1"
-        return 0
-    fi
-    ax_warn "温控覆盖不被支持"
-    AX_SKIPPED=$((AX_SKIPPED + 1))
+    ax_thermal "$1" && { ax_ok "温控节流档位 $1"; return 0; }
     return 1
 }
 
 _base() {
-    cmd notification set_dnd on >/dev/null 2>&1 && ax_ok "已开启免打扰"
+    ax_dnd on >/dev/null 2>&1 && ax_ok "已开启免打扰"
     am kill-all 2>/dev/null && ax_ok "后台进程已释放"
     ax_set_system accelerometer_rotation 0
     ax_set_global heads_up_notifications_enabled 0
@@ -89,7 +80,7 @@ apply_profile() {
         ax_step "退出游戏模式：恢复全部系统默认"
         _perf false
         _thermal reset
-        cmd notification set_dnd off >/dev/null 2>&1 && ax_ok "免打扰已关闭"
+        ax_dnd off >/dev/null 2>&1 && ax_ok "免打扰已关闭"
         ax_set_global heads_up_notifications_enabled 1
         ax_set_system accelerometer_rotation 1
         ax_set_system screen_brightness_mode 1

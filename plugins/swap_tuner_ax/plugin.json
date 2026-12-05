@@ -1,8 +1,8 @@
 {
   "id": "swap_tuner_ax",
   "name": "内存水位与后台进程",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",
@@ -11,7 +11,12 @@
   "subtitle": "进程上限 · 冻结器 · 缓存回收",
   "accent": "#38bdf8",
   "accent2": "#0ea5e9",
-  "chips": ["activity_manager", "freezer", "trim-caches", "实时水位"],
+  "chips": [
+    "activity_manager",
+    "freezer",
+    "trim-caches",
+    "实时水位"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,30 @@
         "verb": "status",
         "interval": 4000,
         "fields": [
-          { "key": "used", "label": "内存占用", "unit": "%", "bar": true, "icon": "🧠" },
-          { "key": "avail", "label": "可用", "unit": "MB", "icon": "✅" },
-          { "key": "total", "label": "总容量", "unit": "MB", "icon": "📦" },
-          { "key": "maxproc", "label": "进程上限", "icon": "🔢" }
+          {
+            "key": "used",
+            "label": "内存占用",
+            "unit": "%",
+            "bar": true,
+            "icon": "🧠"
+          },
+          {
+            "key": "avail",
+            "label": "可用",
+            "unit": "MB",
+            "icon": "✅"
+          },
+          {
+            "key": "total",
+            "label": "总容量",
+            "unit": "MB",
+            "icon": "📦"
+          },
+          {
+            "key": "maxproc",
+            "label": "进程上限",
+            "icon": "🔢"
+          }
         ]
       },
       {
@@ -43,21 +68,35 @@
             "icon": "🗂",
             "title": "多任务保活",
             "desc": "放宽缓存进程上限，关闭冻结器，切换更顺滑",
-            "tags": ["上限 128", "冻结器关闭", "关闭自适应电池", "占用内存更多"]
+            "tags": [
+              "上限 128",
+              "冻结器关闭",
+              "关闭自适应电池",
+              "占用内存更多"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡日常",
             "desc": "标准进程上限，启用冻结器",
-            "tags": ["上限 32", "冻结器开启", "自适应电池"]
+            "tags": [
+              "上限 32",
+              "冻结器开启",
+              "自适应电池"
+            ]
           },
           {
             "id": "aggressive",
             "icon": "🧹",
             "title": "激进回收",
             "desc": "收紧进程上限并立即回收缓存与后台进程",
-            "tags": ["上限 12", "立即回收缓存", "结束后台进程", "省内存"]
+            "tags": [
+              "上限 12",
+              "立即回收缓存",
+              "结束后台进程",
+              "省内存"
+            ]
           }
         ]
       },
@@ -65,8 +104,17 @@
         "type": "actions",
         "title": "工具",
         "items": [
-          { "icon": "🧹", "label": "立即回收", "verb": "trim", "showLog": false },
-          { "icon": "📊", "label": "内存详情", "verb": "meminfo" }
+          {
+            "icon": "🧹",
+            "label": "立即回收",
+            "verb": "trim",
+            "showLog": false
+          },
+          {
+            "icon": "📊",
+            "label": "内存详情",
+            "verb": "meminfo"
+          }
         ]
       }
     ]

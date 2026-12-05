@@ -1,8 +1,8 @@
 {
   "id": "network_optimize_ax",
   "name": "网络参数与私有 DNS",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "网络优化",
@@ -11,7 +11,12 @@
   "subtitle": "私有 DNS · 息屏策略 · 扫描管控 · 链路信息",
   "accent": "#60a5fa",
   "accent2": "#2563eb",
-  "chips": ["Private DNS", "DoT", "wifi_sleep_policy", "ping 测试"],
+  "chips": [
+    "Private DNS",
+    "DoT",
+    "wifi_sleep_policy",
+    "ping 测试"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,28 @@
         "verb": "status",
         "interval": 6000,
         "fields": [
-          { "key": "dnsmode", "label": "DNS 模式", "icon": "🔐" },
-          { "key": "dnshost", "label": "DNS 主机", "icon": "🌐" },
-          { "key": "rssi", "label": "信号强度", "unit": "dBm", "icon": "📶" },
-          { "key": "speed", "label": "链路速率", "unit": "Mbps", "icon": "🚀" }
+          {
+            "key": "dnsmode",
+            "label": "DNS 模式",
+            "icon": "🔐"
+          },
+          {
+            "key": "dnshost",
+            "label": "DNS 主机",
+            "icon": "🌐"
+          },
+          {
+            "key": "rssi",
+            "label": "信号强度",
+            "unit": "dBm",
+            "icon": "📶"
+          },
+          {
+            "key": "speed",
+            "label": "链路速率",
+            "unit": "Mbps",
+            "icon": "🚀"
+          }
         ]
       },
       {
@@ -43,21 +66,35 @@
             "icon": "🚀",
             "title": "极速低延迟",
             "desc": "移动数据常连，息屏保持 Wi-Fi，关闭扫描节流",
-            "tags": ["数据常连", "息屏保持 Wi-Fi", "关闭后台扫描", "耗电略增"]
+            "tags": [
+              "数据常连",
+              "息屏保持 Wi-Fi",
+              "关闭后台扫描",
+              "耗电略增"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡省电",
             "desc": "系统默认扫描与息屏策略，自动私有 DNS",
-            "tags": ["自动私有 DNS", "息屏可断网", "保留后台扫描"]
+            "tags": [
+              "自动私有 DNS",
+              "息屏可断网",
+              "保留后台扫描"
+            ]
           },
           {
             "id": "saving",
             "icon": "🔋",
             "title": "纯省电",
             "desc": "息屏断开扫描，关闭常连与私有 DNS",
-            "tags": ["关闭私有 DNS", "息屏断扫描", "关闭常连", "可能影响消息"]
+            "tags": [
+              "关闭私有 DNS",
+              "息屏断扫描",
+              "关闭常连",
+              "可能影响消息"
+            ]
           }
         ]
       },
@@ -65,8 +102,16 @@
         "type": "actions",
         "title": "工具",
         "items": [
-          { "icon": "📡", "label": "连通性测试", "verb": "ping" },
-          { "icon": "🌐", "label": "链路信息", "verb": "dnsdump" }
+          {
+            "icon": "📡",
+            "label": "连通性测试",
+            "verb": "ping"
+          },
+          {
+            "icon": "🌐",
+            "label": "链路信息",
+            "verb": "dnsdump"
+          }
         ]
       }
     ]

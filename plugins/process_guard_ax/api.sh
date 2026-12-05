@@ -89,7 +89,7 @@ ax_custom() {
     killpkg)
         [ -z "$2" ] && { ax_err "缺少包名"; ax_result fail; return 1; }
         ax_pkg_protected "$2" && { ax_err "系统关键组件，拒绝结束"; ax_result fail; return 1; }
-        am kill --user 0 "$2" >/dev/null 2>&1 || am force-stop --user 0 "$2" >/dev/null 2>&1
+        am kill --user "$AX_USER" "$2" >/dev/null 2>&1 || am force-stop --user "$AX_USER" "$2" >/dev/null 2>&1
         ax_ok "已结束 $2 的后台进程"
         ax_result ok
         ;;
@@ -97,9 +97,9 @@ ax_custom() {
     keepalive)
         [ -z "$2" ] && { ax_err "缺少包名"; ax_result fail; return 1; }
         ax_pkg_exists "$2" || { ax_err "未安装：$2"; ax_result fail; return 1; }
-        am set-standby-bucket "$2" active >/dev/null 2>&1 && ax_ok "已置为活跃分组"
-        appops set "$2" RUN_IN_BACKGROUND allow >/dev/null 2>&1
-        appops set "$2" RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1
+        ax_standby "$2" active >/dev/null 2>&1 && ax_ok "已置为活跃分组"
+        ax_appops "$2" RUN_IN_BACKGROUND allow >/dev/null 2>&1
+        ax_appops "$2" RUN_ANY_IN_BACKGROUND allow >/dev/null 2>&1
         ax_info "这只能降低回收概率，无法像 root 那样锁定 OOM 优先级"
         ax_result ok
         ;;

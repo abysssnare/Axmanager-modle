@@ -1,0 +1,63 @@
+# 变更日志
+
+## v2.2.0（2026-12）
+
+本版不新增插件，专注兑现 v2 README 里那条被夸大的承诺：**「所有改动均可一键精确回滚」**。
+现在它由回归测试守住，而不是靠文档自称。
+
+### 修复：回滚链路
+
+- **补齐回滚类型**：`ax_revert_all` 以前只处理 `setting / prop / devcfg / pkg / comp / appops`
+  六类，而代码里有 20 处写入记的是 `cmd` / `thermal` / `meta`，点「一键回滚」根本不会还原。
+  现按类型分派：`cmd power`、`thermalservice`、音量、密度、免打扰、待机分组、唤醒锁、
+  `POST_NOTIFICATION`、组件状态全部有对应撤销动作。
+- **修正日志字段解析**：旧实现用 `IFS='\t'` 读 TSV，在 dash / busybox ash 中它表示
+  「反斜杠 + t」，会把 `setting<TAB>global<TAB>key<TAB>1` 拆成 `me` / `a global  s` …，
+  回滚写回的键名与值全是垃圾。改为真实制表符 + `cut -f`，并在 `axcore.sh` 头部写明禁止再用。
+- **记录真实原值**：音量（`media volume --get`）、`appops` 模式（`appops get`）、
+  待机分组（`am get-standby-bucket`）、密度（`wm density`）都在写入前回读，
+  不再硬编码 `default` / `enabled` / `__ax_null__`。
+- **批量操作可逆**：`notification_control` 的批量 `deny` 改为逐包记录，
+  回滚能按包恢复，而不是只留一条无法定位的 `meta post_notification`。
+- **回滚失败保留日志**：以前无论成败都 `rm -f journal.tsv`，失败后用户无从补救。
+  现在失败返回非 0、日志保留、逐项列出未还原的条目。
+- **结果三态**：`ok / partial / fail`。部分失败不再显示绿色成功；`partial` 时日志不清空。
+  同一档位重复应用不再「先整包回滚再重写」，避免用户配置来回震荡。
+- **日志去重**：同一「类型 + 目标」只记第一次原值，长时间使用不再无限膨胀。
+
+### 修复：一致性与构建
+
+- **单一数据源**：新增 `repo.json`（owner / repo / version / versionCode）。
+  `module.prop`、`dist/index.json`、README 徽章与下载链接、`gen-readme` 全部从它读取；
+  构建期校验 39 个 `plugin.json` 的版本号，漂移即失败。
+- **README 纠错**：标题「38 个」与统计「39 个」不一致已统一；下载链接此前硬编码
+  `AceGuru-mjh/…`，fork 发版会指错仓库，现改为 `repo.json` 中的实际仓库。
+- **可复现构建**：`dist/index.json` 的 `generated` 改用 `SOURCE_DATE_EPOCH`，
+  CI 固定为 `1700000000`，同源码重复构建不再产生 diff。
+- **增量构建**：`build.mjs` 只构建部分插件时不再清空整个 `dist/`，避免 `check.sh`
+  只看到一两个模块。
+- **归属冲突门禁**：构建期生成 `dist/ownership.json`（键 → 插件），
+  已知的 26 组跨插件冲突固化在 `tools/ownership-baseline.json`，
+  **新增冲突直接构建失败**。`dist/index.json` 的每个插件附带 `affects` 列表。
+- **多用户**：10 处硬编码的 `--user 0` 统一改为 `AX_USER`（默认读取
+  `am get-current-user`，可用环境变量覆盖）。
+- **校验加强**：`check.sh` 新增 `module.prop` 版本一致性、`index.json` 计数一致性、
+  归属豁免清单过期提示；`build.mjs` 拒绝多行 `description` 与裸 `settings put`
+  （确需绕过时必须在源码写明 `# ax-raw-write: 原因`）。
+
+### 新增：回归测试（CI 必经）
+
+- `tests/mock/mock.sh`：把 `settings / appops / pm / am / cmd / media / wm /
+  device_config / getprop / dumpsys` 替换为写临时文件的替身，保留真实语义
+  （如 `settings get` 对缺省键返回 `null`、`persist.*` 写入失败、`set_dnd` 联动 `zen_mode`）。
+- `tests/run.sh`：17 个「应用档位 → 回滚 → 状态快照逐字节比对」用例，
+  覆盖音量 / 密度 / 温控 / 待机分组 / 批量通知 / 组件冻结 / 卸载冻结；
+  另有「写入被拒 → partial → 解除后回滚成功」用例。
+- `tests/core.sh`：19 项核心库单元断言（字段解析、去重、原值读取、回滚失败保留日志、三态结果）。
+
+### 升级注意
+
+- `versionCode` 从 20 提升到 22；`plugin.json` 的版本号同步为 `2.2.0`。
+- `releases/` 中的 zip 仍是 v2.1.0 产物，需要在打 tag 时由 CI 重新构建后再发布。
+- 已存在的 26 组跨插件 settings 冲突未在本版消除（见 `COMPATIBILITY.md`），
+  同时启用相关插件时仍可能互相覆盖，建议一次只启用一个调优类插件。

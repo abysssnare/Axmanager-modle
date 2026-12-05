@@ -36,12 +36,10 @@ apply_profile() {
         _n=0
         for _p in $(_apps); do
             _keep "$_p" && continue
-            am set-standby-bucket "$_p" rare >/dev/null 2>&1
-            appops set "$_p" WAKE_LOCK deny >/dev/null 2>&1 && _n=$((_n + 1))
+            ax_standby "$_p" rare >/dev/null 2>&1
+            ax_appops "$_p" WAKE_LOCK deny >/dev/null 2>&1 && _n=$((_n + 1))
         done
-        _ax_journal_add meta wakelock "$AX_NULL" deny
-        AX_TOUCHED=$((AX_TOUCHED + 1))
-        ax_ok "已限制 $_n 个应用的唤醒锁（白名单豁免）"
+        ax_ok "已限制 $_n 个应用的唤醒锁（白名单豁免，可逐项回滚）"
         ;;
 
     balanced)
@@ -51,8 +49,8 @@ apply_profile() {
         ax_set_global cached_apps_freezer enabled
         _n=0
         for _p in $(_apps); do
-            am set-standby-bucket "$_p" working_set >/dev/null 2>&1
-            appops set "$_p" WAKE_LOCK allow >/dev/null 2>&1 && _n=$((_n + 1))
+            ax_standby "$_p" working_set >/dev/null 2>&1
+            ax_appops "$_p" WAKE_LOCK allow >/dev/null 2>&1 && _n=$((_n + 1))
         done
         ax_ok "已恢复 $_n 个应用的唤醒锁"
         ;;
@@ -65,8 +63,8 @@ apply_profile() {
         ax_set_global cached_apps_freezer disabled
         _n=0
         for _p in $(_apps); do
-            am set-standby-bucket "$_p" active >/dev/null 2>&1
-            appops set "$_p" WAKE_LOCK allow >/dev/null 2>&1 && _n=$((_n + 1))
+            ax_standby "$_p" active >/dev/null 2>&1
+            ax_appops "$_p" WAKE_LOCK allow >/dev/null 2>&1 && _n=$((_n + 1))
         done
         ax_ok "已恢复 $_n 个应用的后台活动能力"
         ;;

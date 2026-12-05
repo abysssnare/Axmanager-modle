@@ -1,8 +1,8 @@
 {
   "id": "traffic_stats_ax",
   "name": "流量统计",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",
@@ -11,7 +11,12 @@
   "subtitle": "接口统计 · 实时速率 · 按应用排行",
   "accent": "#60a5fa",
   "accent2": "#1d4ed8",
-  "chips": ["/proc/net/dev", "netstats", "实时速率", "只读"],
+  "chips": [
+    "/proc/net/dev",
+    "netstats",
+    "实时速率",
+    "只读"
+  ],
   "ui": {
     "apply": false,
     "revert": false,
@@ -27,10 +32,30 @@
         "verb": "status",
         "interval": 8000,
         "fields": [
-          { "key": "total", "label": "总接收", "unit": "MB", "icon": "⬇" },
-          { "key": "sent", "label": "总发送", "unit": "MB", "icon": "⬆" },
-          { "key": "wifi", "label": "Wi-Fi 接收", "unit": "MB", "icon": "📶" },
-          { "key": "mobile", "label": "移动数据接收", "unit": "MB", "icon": "📡" }
+          {
+            "key": "total",
+            "label": "总接收",
+            "unit": "MB",
+            "icon": "⬇"
+          },
+          {
+            "key": "sent",
+            "label": "总发送",
+            "unit": "MB",
+            "icon": "⬆"
+          },
+          {
+            "key": "wifi",
+            "label": "Wi-Fi 接收",
+            "unit": "MB",
+            "icon": "📶"
+          },
+          {
+            "key": "mobile",
+            "label": "移动数据接收",
+            "unit": "MB",
+            "icon": "📡"
+          }
         ]
       },
       {
@@ -43,9 +68,22 @@
         "type": "actions",
         "title": "统计工具",
         "items": [
-          { "icon": "📊", "label": "按应用用量", "verb": "uidstats" },
-          { "icon": "🚀", "label": "实时速率", "verb": "rate", "showLog": false },
-          { "icon": "🌐", "label": "系统统计摘要", "verb": "netstats" }
+          {
+            "icon": "📊",
+            "label": "按应用用量",
+            "verb": "uidstats"
+          },
+          {
+            "icon": "🚀",
+            "label": "实时速率",
+            "verb": "rate",
+            "showLog": false
+          },
+          {
+            "icon": "🌐",
+            "label": "系统统计摘要",
+            "verb": "netstats"
+          }
         ]
       }
     ]

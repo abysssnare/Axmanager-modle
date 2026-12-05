@@ -52,8 +52,37 @@ for d in dist/*/; do
             echo "✖ [$id] module.prop 缺少 axeronPlugin"
             fail=$((fail + 1))
         fi
+        # 5. 版本号必须与 repo.json 一致（单一数据源）
+        pver=$(sed -n 's/^version=//p' "$d"/module.prop | head -1 | tr -d '\r')
+        rver=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' repo.json | head -1)
+        if [ "$pver" != "$rver" ]; then
+            echo "✖ [$id] module.prop 版本 $pver 与 repo.json 的 $rver 不一致"
+            fail=$((fail + 1))
+        fi
     fi
 done
+
+# 6. dist/index.json 与目录数一致
+if [ -f dist/index.json ]; then
+    n_idx=$(grep -c '"id"' dist/index.json)
+    n_dir=$(find dist -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
+    if [ "$n_idx" != "$n_dir" ]; then
+        echo "✖ dist/index.json 记录 $n_idx 个插件，实际目录 $n_dir 个"
+        fail=$((fail + 1))
+    fi
+fi
+
+# 7. ownership baseline 不得包含已不存在的冲突（防止豁免清单腐烂）
+if [ -f tools/ownership-baseline.json ] && [ -f dist/ownership.json ]; then
+    stale=$(python3 - <<'PY' 2>/dev/null
+import json
+cur=set(json.load(open('dist/ownership.json'))['conflicts'])
+base=set(json.load(open('tools/ownership-baseline.json'))['conflicts'])
+for x in sorted(base-cur): print(x)
+PY
+)
+    [ -n "$stale" ] && echo "· 以下豁免已过期，可从 tools/ownership-baseline.json 删除：$(echo "$stale" | tr '\n' ';')"
+fi
 
 # 5. zip 完整性
 if command -v unzip >/dev/null 2>&1; then
