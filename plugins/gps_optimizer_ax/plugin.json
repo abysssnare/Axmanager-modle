@@ -1,8 +1,8 @@
 {
   "id": "gps_optimizer_ax",
   "name": "定位模式与辅助定位",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统工具",
@@ -11,7 +11,12 @@
   "subtitle": "定位模式 · 定位源 · 扫描辅助",
   "accent": "#34d399",
   "accent2": "#059669",
-  "chips": ["location_mode", "providers", "扫描辅助", "可回滚"],
+  "chips": [
+    "location_mode",
+    "providers",
+    "扫描辅助",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,9 +31,21 @@
         "verb": "status",
         "interval": 10000,
         "fields": [
-          { "key": "mode", "label": "定位模式", "icon": "📍" },
-          { "key": "providers", "label": "定位源", "icon": "🛰" },
-          { "key": "wifiscan", "label": "Wi-Fi 扫描", "icon": "📶" }
+          {
+            "key": "mode",
+            "label": "定位模式",
+            "icon": "📍"
+          },
+          {
+            "key": "providers",
+            "label": "定位源",
+            "icon": "🛰"
+          },
+          {
+            "key": "wifiscan",
+            "label": "Wi-Fi 扫描",
+            "icon": "📶"
+          }
         ]
       },
       {
@@ -42,21 +59,35 @@
             "icon": "🛰",
             "title": "高精度导航",
             "desc": "GPS 与网络定位并用，开启扫描辅助",
-            "tags": ["模式 3 高精度", "GPS + 网络", "扫描辅助开启", "耗电较高"]
+            "tags": [
+              "模式 3 高精度",
+              "GPS + 网络",
+              "扫描辅助开启",
+              "耗电较高"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡日常",
             "desc": "GPS 与网络定位并用，关闭后台扫描",
-            "tags": ["模式 3 高精度", "GPS + 网络", "关闭后台扫描"]
+            "tags": [
+              "模式 3 高精度",
+              "GPS + 网络",
+              "关闭后台扫描"
+            ]
           },
           {
             "id": "saving",
             "icon": "🔋",
             "title": "省电低功耗",
             "desc": "仅使用网络定位，关闭全部扫描",
-            "tags": ["模式 2 省电", "仅网络定位", "精度下降", "最低耗电"]
+            "tags": [
+              "模式 2 省电",
+              "仅网络定位",
+              "精度下降",
+              "最低耗电"
+            ]
           }
         ]
       },
@@ -64,8 +95,16 @@
         "type": "actions",
         "title": "诊断",
         "items": [
-          { "icon": "📍", "label": "定位状态", "verb": "state" },
-          { "icon": "🗺", "label": "最近定位", "verb": "lastloc" }
+          {
+            "icon": "📍",
+            "label": "定位状态",
+            "verb": "state"
+          },
+          {
+            "icon": "🗺",
+            "label": "最近定位",
+            "verb": "lastloc"
+          }
         ]
       }
     ]

@@ -1,8 +1,8 @@
 {
   "id": "background_optimize_ax",
   "name": "后台活动管控",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "扩展插件",
@@ -11,7 +11,12 @@
   "subtitle": "待机分组 · 后台运行 · 唤醒锁 · 白名单",
   "accent": "#a78bfa",
   "accent2": "#7c3aed",
-  "chips": ["standby bucket", "WAKE_LOCK", "白名单", "可回滚"],
+  "chips": [
+    "standby bucket",
+    "WAKE_LOCK",
+    "白名单",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,8 +31,16 @@
         "verb": "status",
         "interval": 15000,
         "fields": [
-          { "key": "apps", "label": "第三方应用", "icon": "📱" },
-          { "key": "locks", "label": "唤醒锁记录", "icon": "🔒" }
+          {
+            "key": "apps",
+            "label": "第三方应用",
+            "icon": "📱"
+          },
+          {
+            "key": "locks",
+            "label": "唤醒锁记录",
+            "icon": "🔒"
+          }
         ]
       },
       {
@@ -41,21 +54,34 @@
             "icon": "🔋",
             "title": "激进管控",
             "desc": "限制后台运行与唤醒锁，收紧待机分组",
-            "tags": ["restricted 分组", "禁止后台运行", "禁止唤醒锁", "省电最明显"]
+            "tags": [
+              "restricted 分组",
+              "禁止后台运行",
+              "禁止唤醒锁",
+              "省电最明显"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡管控",
             "desc": "常用分组，限制非常驻后台活动",
-            "tags": ["working_set 分组", "允许后台运行", "限制常驻后台"]
+            "tags": [
+              "working_set 分组",
+              "允许后台运行",
+              "限制常驻后台"
+            ]
           },
           {
             "id": "loose",
             "icon": "🕊",
             "title": "宽松策略",
             "desc": "恢复活跃分组与全部后台权限",
-            "tags": ["active 分组", "恢复全部权限", "体验优先"]
+            "tags": [
+              "active 分组",
+              "恢复全部权限",
+              "体验优先"
+            ]
           }
         ]
       },
@@ -69,7 +95,13 @@
       {
         "type": "actions",
         "title": "诊断",
-        "items": [{ "icon": "🔒", "label": "唤醒锁持有情况", "verb": "wakelock" }]
+        "items": [
+          {
+            "icon": "🔒",
+            "label": "唤醒锁持有情况",
+            "verb": "wakelock"
+          }
+        ]
       }
     ]
   }

@@ -83,6 +83,7 @@ _bl_count() {
 _bl_write() {
     _new="$1"
     _old=$(_bl_get)
+    # ax-raw-write: ROM 会把写入值归一化后回读，ax_set 会把这误判为失败，故手工记录原值
     settings put secure icon_blacklist "$_new" >/dev/null 2>&1 || {
         ax_warn "icon_blacklist 写入被拒绝"
         AX_FAILED=$((AX_FAILED + 1))
@@ -199,6 +200,7 @@ _tone_set() {
     fi
 
     _old=$(ax_get system "$_k")
+    # ax-raw-write: 同上，ROM 回读值与写入值可能字面不同
     settings put system "$_k" "$_uri" >/dev/null 2>&1 || {
         ax_err "$_k 写入被拒绝"
         return 1

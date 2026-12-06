@@ -1,8 +1,8 @@
 {
   "id": "proxy_switch_ax",
   "name": "全局 HTTP 代理",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "网络优化",
@@ -11,7 +11,12 @@
   "subtitle": "系统级代理 · 排除列表 · 一键直连",
   "accent": "#facc15",
   "accent2": "#eab308",
-  "chips": ["http_proxy", "排除列表", "抓包", "可回滚"],
+  "chips": [
+    "http_proxy",
+    "排除列表",
+    "抓包",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,8 +31,16 @@
         "verb": "status",
         "interval": 8000,
         "fields": [
-          { "key": "proxy", "label": "代理地址", "icon": "🔀" },
-          { "key": "exclude", "label": "排除列表", "icon": "📋" }
+          {
+            "key": "proxy",
+            "label": "代理地址",
+            "icon": "🔀"
+          },
+          {
+            "key": "exclude",
+            "label": "排除列表",
+            "icon": "📋"
+          }
         ]
       },
       {
@@ -41,21 +54,33 @@
             "icon": "🔍",
             "title": "抓包代理",
             "desc": "指向本机 8888 端口，用于 Charles / mitmproxy",
-            "tags": ["127.0.0.1:8888", "排除本机地址", "需先运行抓包工具"]
+            "tags": [
+              "127.0.0.1:8888",
+              "排除本机地址",
+              "需先运行抓包工具"
+            ]
           },
           {
             "id": "work",
             "icon": "🏢",
             "title": "公司网络",
             "desc": "指向本机 8080 端口，含内网排除规则",
-            "tags": ["127.0.0.1:8080", "排除内网域名", "排除本机地址"]
+            "tags": [
+              "127.0.0.1:8080",
+              "排除内网域名",
+              "排除本机地址"
+            ]
           },
           {
             "id": "direct",
             "icon": "🌐",
             "title": "直连模式",
             "desc": "清除系统代理与排除列表",
-            "tags": ["清除代理", "恢复直连", "清空排除列表"]
+            "tags": [
+              "清除代理",
+              "恢复直连",
+              "清空排除列表"
+            ]
           }
         ]
       },
@@ -63,8 +88,17 @@
         "type": "actions",
         "title": "工具",
         "items": [
-          { "icon": "🔍", "label": "查看代理状态", "verb": "test" },
-          { "icon": "🧹", "label": "清除代理", "verb": "clear", "showLog": false }
+          {
+            "icon": "🔍",
+            "label": "查看代理状态",
+            "verb": "test"
+          },
+          {
+            "icon": "🧹",
+            "label": "清除代理",
+            "verb": "clear",
+            "showLog": false
+          }
         ]
       }
     ]

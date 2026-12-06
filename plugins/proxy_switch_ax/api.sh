@@ -23,7 +23,7 @@ _set_proxy() {
 
 _set_exclude() {
     if [ -z "$1" ]; then
-        settings delete global global_http_proxy_exclusion_list >/dev/null 2>&1
+        ax_unset global global_http_proxy_exclusion_list
         return 0
     fi
     ax_set_global global_http_proxy_exclusion_list "$1" && ax_ok "排除列表已更新"

@@ -1,8 +1,8 @@
 {
   "id": "audio_balance_ax",
   "name": "音量与声道平衡",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "显示与音频",
@@ -11,7 +11,12 @@
   "subtitle": "多流音量 · 声道平衡 · 触感反馈",
   "accent": "#f472b6",
   "accent2": "#db2777",
-  "chips": ["media volume", "master_balance", "7 个音频流", "可回滚"],
+  "chips": [
+    "media volume",
+    "master_balance",
+    "7 个音频流",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,26 @@
         "verb": "status",
         "interval": 8000,
         "fields": [
-          { "key": "music", "label": "媒体", "icon": "🎵" },
-          { "key": "ring", "label": "铃声", "icon": "🔔" },
-          { "key": "call", "label": "通话", "icon": "📞" },
-          { "key": "balance", "label": "声道平衡", "icon": "⚖️" }
+          {
+            "key": "music",
+            "label": "媒体",
+            "icon": "🎵"
+          },
+          {
+            "key": "ring",
+            "label": "铃声",
+            "icon": "🔔"
+          },
+          {
+            "key": "call",
+            "label": "通话",
+            "icon": "📞"
+          },
+          {
+            "key": "balance",
+            "label": "声道平衡",
+            "icon": "⚖️"
+          }
         ]
       },
       {
@@ -43,28 +64,49 @@
             "icon": "🎵",
             "title": "原声标准",
             "desc": "中等音量，声道居中，保留触感反馈",
-            "tags": ["媒体 8", "铃声 6", "声道居中", "保留触感反馈"]
+            "tags": [
+              "媒体 8",
+              "铃声 6",
+              "声道居中",
+              "保留触感反馈"
+            ]
           },
           {
             "id": "boost",
             "icon": "🔊",
             "title": "增强",
             "desc": "抬升全部音量，关闭触摸音效与振动",
-            "tags": ["媒体 14", "铃声 10", "关闭音效", "注意听力保护"]
+            "tags": [
+              "媒体 14",
+              "铃声 10",
+              "关闭音效",
+              "注意听力保护"
+            ]
           },
           {
             "id": "callgain",
             "icon": "📞",
             "title": "通话增益",
             "desc": "抬升通话与蓝牙音量，降低媒体音量",
-            "tags": ["通话 15", "蓝牙 15", "媒体 6", "适合通话场景"]
+            "tags": [
+              "通话 15",
+              "蓝牙 15",
+              "媒体 6",
+              "适合通话场景"
+            ]
           }
         ]
       },
       {
         "type": "actions",
         "title": "工具",
-        "items": [{ "icon": "🔍", "label": "音量明细", "verb": "dump" }]
+        "items": [
+          {
+            "icon": "🔍",
+            "label": "音量明细",
+            "verb": "dump"
+          }
+        ]
       }
     ]
   }

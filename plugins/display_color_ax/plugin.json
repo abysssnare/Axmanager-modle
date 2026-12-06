@@ -1,8 +1,8 @@
 {
   "id": "display_color_ax",
   "name": "屏幕亮度与色彩",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "显示与音频",
@@ -11,7 +11,12 @@
   "subtitle": "亮度 · 夜间色温 · 灰度 · 色彩反转",
   "accent": "#fb923c",
   "accent2": "#ea580c",
-  "chips": ["night_display", "灰度", "色彩反转", "可回滚"],
+  "chips": [
+    "night_display",
+    "灰度",
+    "色彩反转",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,28 @@
         "verb": "status",
         "interval": 6000,
         "fields": [
-          { "key": "bright", "label": "亮度", "unit": "/255", "icon": "☀️" },
-          { "key": "auto", "label": "自动亮度", "icon": "🔆" },
-          { "key": "night", "label": "夜间显示", "icon": "🌙" },
-          { "key": "temp", "label": "色温", "unit": "K", "icon": "🎨" }
+          {
+            "key": "bright",
+            "label": "亮度",
+            "unit": "/255",
+            "icon": "☀️"
+          },
+          {
+            "key": "auto",
+            "label": "自动亮度",
+            "icon": "🔆"
+          },
+          {
+            "key": "night",
+            "label": "夜间显示",
+            "icon": "🌙"
+          },
+          {
+            "key": "temp",
+            "label": "色温",
+            "unit": "K",
+            "icon": "🎨"
+          }
         ]
       },
       {
@@ -43,21 +66,35 @@
             "icon": "🎨",
             "title": "标准原色",
             "desc": "关闭全部色彩辅助，恢复自动亮度",
-            "tags": ["关闭色彩辅助", "自动亮度", "恢复原色"]
+            "tags": [
+              "关闭色彩辅助",
+              "自动亮度",
+              "恢复原色"
+            ]
           },
           {
             "id": "vivid",
             "icon": "☀️",
             "title": "高亮模式",
             "desc": "关闭自动亮度并锁定最高亮度",
-            "tags": ["亮度 255", "关闭自动亮度", "适合户外", "耗电较高"]
+            "tags": [
+              "亮度 255",
+              "关闭自动亮度",
+              "适合户外",
+              "耗电较高"
+            ]
           },
           {
             "id": "warm",
             "icon": "🌙",
             "title": "护眼低亮",
             "desc": "开启夜间显示并降低亮度",
-            "tags": ["夜间显示开启", "色温 2400K", "亮度 90", "适合夜间"]
+            "tags": [
+              "夜间显示开启",
+              "色温 2400K",
+              "亮度 90",
+              "适合夜间"
+            ]
           }
         ]
       },
@@ -65,10 +102,29 @@
         "type": "actions",
         "title": "色彩辅助",
         "items": [
-          { "icon": "⚫", "label": "灰度显示", "verb": "gray", "showLog": false },
-          { "icon": "🔃", "label": "色彩反转", "verb": "invert", "showLog": false },
-          { "icon": "↩️", "label": "恢复默认", "verb": "reset", "showLog": false },
-          { "icon": "🔍", "label": "查看设置", "verb": "info" }
+          {
+            "icon": "⚫",
+            "label": "灰度显示",
+            "verb": "gray",
+            "showLog": false
+          },
+          {
+            "icon": "🔃",
+            "label": "色彩反转",
+            "verb": "invert",
+            "showLog": false
+          },
+          {
+            "icon": "↩️",
+            "label": "恢复默认",
+            "verb": "reset",
+            "showLog": false
+          },
+          {
+            "icon": "🔍",
+            "label": "查看设置",
+            "verb": "info"
+          }
         ]
       }
     ]

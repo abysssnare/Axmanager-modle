@@ -1,8 +1,8 @@
 {
   "id": "auto_input_ax",
   "name": "输入与手势自动化",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",
@@ -11,7 +11,12 @@
   "subtitle": "文本 · 按键 · 点击 · 滑动",
   "accent": "#a78bfa",
   "accent2": "#6d28d9",
-  "chips": ["input text", "keyevent", "tap/swipe", "自定义"],
+  "chips": [
+    "input text",
+    "keyevent",
+    "tap/swipe",
+    "自定义"
+  ],
   "ui": {
     "apply": false,
     "revert": false,
@@ -27,8 +32,16 @@
         "verb": "status",
         "interval": 30000,
         "fields": [
-          { "key": "size", "label": "分辨率", "icon": "🖥" },
-          { "key": "density", "label": "密度", "icon": "📐" }
+          {
+            "key": "size",
+            "label": "分辨率",
+            "icon": "🖥"
+          },
+          {
+            "key": "density",
+            "label": "密度",
+            "icon": "📐"
+          }
         ]
       },
       {
@@ -68,15 +81,59 @@
         "type": "actions",
         "title": "常用按键",
         "items": [
-          { "icon": "🏠", "label": "主页", "verb": "home", "showLog": false },
-          { "icon": "↩️", "label": "返回", "verb": "back", "showLog": false },
-          { "icon": "🗂", "label": "最近任务", "verb": "recent", "showLog": false },
-          { "icon": "🔌", "label": "电源", "verb": "power", "showLog": false },
-          { "icon": "🔊", "label": "音量+", "verb": "volup", "showLog": false },
-          { "icon": "🔉", "label": "音量-", "verb": "voldn", "showLog": false },
-          { "icon": "🔇", "label": "静音", "verb": "mute", "showLog": false },
-          { "icon": "📷", "label": "系统截图", "verb": "shotkey", "showLog": false },
-          { "icon": "📐", "label": "查看分辨率", "verb": "res" }
+          {
+            "icon": "🏠",
+            "label": "主页",
+            "verb": "home",
+            "showLog": false
+          },
+          {
+            "icon": "↩️",
+            "label": "返回",
+            "verb": "back",
+            "showLog": false
+          },
+          {
+            "icon": "🗂",
+            "label": "最近任务",
+            "verb": "recent",
+            "showLog": false
+          },
+          {
+            "icon": "🔌",
+            "label": "电源",
+            "verb": "power",
+            "showLog": false
+          },
+          {
+            "icon": "🔊",
+            "label": "音量+",
+            "verb": "volup",
+            "showLog": false
+          },
+          {
+            "icon": "🔉",
+            "label": "音量-",
+            "verb": "voldn",
+            "showLog": false
+          },
+          {
+            "icon": "🔇",
+            "label": "静音",
+            "verb": "mute",
+            "showLog": false
+          },
+          {
+            "icon": "📷",
+            "label": "系统截图",
+            "verb": "shotkey",
+            "showLog": false
+          },
+          {
+            "icon": "📐",
+            "label": "查看分辨率",
+            "verb": "res"
+          }
         ]
       }
     ]

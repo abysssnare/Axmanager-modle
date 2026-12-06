@@ -1,0 +1,31 @@
+{
+  "note": "已知的跨插件 settings 键冲突。新增冲突会让 tools/build.mjs 失败；确需共享同一键时在此登记并说明同步/回滚策略。",
+  "conflicts": [
+    "settings/global/private_dns_mode ← ad_block_ax, network_optimize_ax",
+    "settings/global/private_dns_specifier ← ad_block_ax, network_optimize_ax",
+    "settings/system/master_balance ← audio_balance_ax, bluetooth_audio_ax",
+    "settings/global/low_power_trigger_level ← battery_guardian_ax, charge_thermal_ax",
+    "settings/global/adaptive_battery_management_enabled ← battery_guardian_ax, charge_thermal_ax, cpu_tuner_ax, game_gpu_tune_ax, swap_tuner_ax",
+    "settings/global/cached_apps_freezer ← battery_guardian_ax, cpu_tuner_ax, game_gpu_tune_ax, memory_cleaner_ax, swap_tuner_ax",
+    "settings/global/low_power ← battery_guardian_ax, charge_thermal_ax, cpu_tuner_ax",
+    "settings/global/ble_scan_always_enabled ← bluetooth_audio_ax, gps_optimizer_ax, network_optimize_ax, wifi_boost_ax",
+    "settings/global/window_animation_scale ← cpu_tuner_ax, gpu_tune_ax",
+    "settings/global/transition_animation_scale ← cpu_tuner_ax, gpu_tune_ax",
+    "settings/global/animator_duration_scale ← cpu_tuner_ax, gpu_tune_ax",
+    "settings/system/screen_brightness ← display_color_ax, game_toolbox_ax, reading_mode_ax",
+    "settings/secure/night_display_activated ← display_color_ax, reading_mode_ax",
+    "settings/secure/night_display_color_temperature ← display_color_ax, reading_mode_ax",
+    "settings/secure/accessibility_display_inversion_enabled ← display_color_ax, reading_mode_ax",
+    "settings/secure/accessibility_display_daltonizer_enabled ← display_color_ax, reading_mode_ax",
+    "settings/system/screen_brightness_mode ← display_color_ax, game_toolbox_ax, quick_settings_ax, reading_mode_ax",
+    "settings/secure/accessibility_display_daltonizer ← display_color_ax, reading_mode_ax",
+    "settings/system/peak_refresh_rate ← game_gpu_tune_ax, game_toolbox_ax, gpu_tune_ax",
+    "settings/system/min_refresh_rate ← game_gpu_tune_ax, gpu_tune_ax",
+    "settings/system/accelerometer_rotation ← game_toolbox_ax, quick_settings_ax, sensor_tuner_ax",
+    "settings/global/heads_up_notifications_enabled ← game_toolbox_ax, notification_control_ax",
+    "settings/global/wifi_scan_always_enabled ← gps_optimizer_ax, network_optimize_ax, wifi_boost_ax",
+    "settings/global/wifi_sleep_policy ← network_optimize_ax, wifi_boost_ax",
+    "settings/global/wifi_watchdog_on ← network_optimize_ax, wifi_boost_ax",
+    "settings/secure/status_bar_show_battery_percent ← system_ui_tweak_ax, ui_customizer_ax"
+  ]
+}

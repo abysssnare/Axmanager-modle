@@ -21,33 +21,18 @@ apply_profile() {
     case "$1" in
     fast)
         ax_step "快充均衡：解除节流限制，避免充电时降功率"
-        if cmd thermalservice override-status 0 >/dev/null 2>&1; then
-            _ax_journal_add thermal 0 '-' reset
-            AX_TOUCHED=$((AX_TOUCHED + 1))
-            ax_ok "温控节流已覆盖为 0 档（不降功率）"
-        else
-            ax_warn "温控覆盖不被本机支持"
-            AX_SKIPPED=$((AX_SKIPPED + 1))
-        fi
+        ax_thermal 0 && ax_ok "温控节流已覆盖为 0 档（不降功率）"
         ax_set_global low_power 0
         ax_set_global low_power_trigger_level 0
         ax_set_global adaptive_battery_management_enabled 0
         ax_set_global stay_on_while_plugged_in 0
-        ax_need_api 30 "固定性能模式" &&
-            cmd power set-fixed-performance-mode-enabled false >/dev/null 2>&1
+        ax_perf_mode false
         ax_warn "长时间解除温控会加速电池老化，建议仅在需要时使用"
         ;;
 
     cool)
         ax_step "低温慢充：加强节流，降低发热"
-        if cmd thermalservice override-status 4 >/dev/null 2>&1; then
-            _ax_journal_add thermal 4 '-' reset
-            AX_TOUCHED=$((AX_TOUCHED + 1))
-            ax_ok "温控节流已覆盖为 4 档（较强降功率）"
-        else
-            ax_warn "温控覆盖不被本机支持"
-            AX_SKIPPED=$((AX_SKIPPED + 1))
-        fi
+        ax_thermal 4 && ax_ok "温控节流已覆盖为 4 档（较强降功率）"
         ax_set_global low_power 1
         ax_set_global low_power_trigger_level 30
         ax_set_global adaptive_battery_management_enabled 1
@@ -56,7 +41,7 @@ apply_profile() {
 
     balanced)
         ax_step "均衡：温控交由系统托管"
-        cmd thermalservice reset >/dev/null 2>&1 && ax_ok "温控已恢复系统托管"
+        ax_thermal reset && ax_ok "温控已恢复系统托管"
         ax_set_global low_power 0
         ax_set_global low_power_trigger_level 15
         ax_set_global adaptive_battery_management_enabled 1

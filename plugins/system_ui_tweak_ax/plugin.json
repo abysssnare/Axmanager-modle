@@ -1,8 +1,8 @@
 {
   "id": "system_ui_tweak_ax",
   "name": "系统界面微调",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "扩展插件",
@@ -11,7 +11,12 @@
   "subtitle": "沉浸全屏 · 显示密度 · 导航栏 · 状态栏",
   "accent": "#38bdf8",
   "accent2": "#0284c7",
-  "chips": ["immersive", "wm density", "nav_bar", "可回滚"],
+  "chips": [
+    "immersive",
+    "wm density",
+    "nav_bar",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,9 +31,21 @@
         "verb": "status",
         "interval": 15000,
         "fields": [
-          { "key": "density", "label": "显示密度", "icon": "📐" },
-          { "key": "immersive", "label": "沉浸模式", "icon": "🖥" },
-          { "key": "battpct", "label": "电量百分比", "icon": "🔋" }
+          {
+            "key": "density",
+            "label": "显示密度",
+            "icon": "📐"
+          },
+          {
+            "key": "immersive",
+            "label": "沉浸模式",
+            "icon": "🖥"
+          },
+          {
+            "key": "battpct",
+            "label": "电量百分比",
+            "icon": "🔋"
+          }
         ]
       },
       {
@@ -42,21 +59,33 @@
             "icon": "🖥",
             "title": "沉浸全屏",
             "desc": "隐藏状态栏与导航栏，获得完整显示区域",
-            "tags": ["沉浸全屏", "边缘上滑唤出", "适合影音游戏"]
+            "tags": [
+              "沉浸全屏",
+              "边缘上滑唤出",
+              "适合影音游戏"
+            ]
           },
           {
             "id": "compact",
             "icon": "📐",
             "title": "紧凑布局",
             "desc": "提高显示密度，单屏显示更多内容",
-            "tags": ["密度 +40", "快捷开关 8 列", "电量百分比"]
+            "tags": [
+              "密度 +40",
+              "快捷开关 8 列",
+              "电量百分比"
+            ]
           },
           {
             "id": "default",
             "icon": "↩️",
             "title": "原生均衡",
             "desc": "恢复系统默认的密度、分辨率与状态栏",
-            "tags": ["关闭沉浸", "密度复位", "分辨率复位"]
+            "tags": [
+              "关闭沉浸",
+              "密度复位",
+              "分辨率复位"
+            ]
           }
         ]
       },
@@ -75,9 +104,31 @@
         "type": "actions",
         "title": "状态栏与导航栏",
         "items": [
-          { "icon": "🔋", "label": "显示电量百分比", "verb": "batterypercent", "args": ["1"], "showLog": false, "refresh": true },
-          { "icon": "📱", "label": "导航栏复位", "verb": "navbar", "args": ["reset"], "showLog": false, "refresh": true },
-          { "icon": "🔍", "label": "查看参数", "verb": "info" }
+          {
+            "icon": "🔋",
+            "label": "显示电量百分比",
+            "verb": "batterypercent",
+            "args": [
+              "1"
+            ],
+            "showLog": false,
+            "refresh": true
+          },
+          {
+            "icon": "📱",
+            "label": "导航栏复位",
+            "verb": "navbar",
+            "args": [
+              "reset"
+            ],
+            "showLog": false,
+            "refresh": true
+          },
+          {
+            "icon": "🔍",
+            "label": "查看参数",
+            "verb": "info"
+          }
         ]
       }
     ]

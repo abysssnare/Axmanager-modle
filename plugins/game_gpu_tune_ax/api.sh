@@ -29,8 +29,7 @@ apply_profile() {
         ax_set_system min_refresh_rate 0
         ax_set_global adaptive_battery_management_enabled 0
         ax_set_global cached_apps_freezer disabled
-        cmd thermalservice override-status 0 >/dev/null 2>&1 &&
-            { _ax_journal_add thermal 0 '-' reset; ax_ok "温控节流已解除"; }
+        ax_thermal 0 && ax_ok "温控节流已解除"
         ;;
 
     balanced)
@@ -39,7 +38,7 @@ apply_profile() {
         ax_set_system min_refresh_rate 0
         ax_set_global adaptive_battery_management_enabled 1
         ax_set_global cached_apps_freezer enabled
-        cmd thermalservice reset >/dev/null 2>&1 && ax_ok "温控已恢复系统托管"
+        ax_thermal reset && ax_ok "温控已恢复系统托管"
         ;;
 
     battery)
@@ -48,8 +47,7 @@ apply_profile() {
         ax_set_system min_refresh_rate 60
         ax_set_global adaptive_battery_management_enabled 1
         ax_set_global cached_apps_freezer enabled
-        cmd thermalservice override-status 3 >/dev/null 2>&1 &&
-            { _ax_journal_add thermal 3 '-' reset; ax_ok "温控节流加强"; }
+        ax_thermal 3 && ax_ok "温控节流加强"
         ;;
 
     *) return 1 ;;
@@ -85,9 +83,9 @@ ax_custom() {
         [ -z "$2" ] && { ax_err "缺少包名"; ax_result fail; return 1; }
         ax_pkg_exists "$2" || { ax_err "未安装：$2"; ax_result fail; return 1; }
         ax_head "优化 $2"
-        am set-standby-bucket "$2" active >/dev/null 2>&1 && ax_ok "已置为活跃分组"
-        appops set "$2" WAKE_LOCK allow >/dev/null 2>&1
-        appops set "$2" RUN_IN_BACKGROUND allow >/dev/null 2>&1
+        ax_standby "$2" active >/dev/null 2>&1 && ax_ok "已置为活跃分组"
+        ax_appops "$2" WAKE_LOCK allow >/dev/null 2>&1
+        ax_appops "$2" RUN_IN_BACKGROUND allow >/dev/null 2>&1
         ax_step "执行 speed 编译（可能耗时数十秒）"
         cmd package compile -m speed -f "$2" >/dev/null 2>&1 && ax_ok "编译完成" || ax_warn "编译失败"
         ax_result ok

@@ -1,8 +1,8 @@
 {
   "id": "boot_control_ax",
   "name": "开机自启管控",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "应用管理",
@@ -11,7 +11,12 @@
   "subtitle": "组件级停用 · 可手动打开 · 白名单豁免",
   "accent": "#f472b6",
   "accent2": "#ec4899",
-  "chips": ["query-intent-receivers", "组件级", "白名单", "可恢复"],
+  "chips": [
+    "query-intent-receivers",
+    "组件级",
+    "白名单",
+    "可恢复"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,8 +31,16 @@
         "verb": "status",
         "interval": 20000,
         "fields": [
-          { "key": "total", "label": "开机自启组件", "icon": "🔍" },
-          { "key": "frozen", "label": "已停用", "icon": "⛔" }
+          {
+            "key": "total",
+            "label": "开机自启组件",
+            "icon": "🔍"
+          },
+          {
+            "key": "frozen",
+            "label": "已停用",
+            "icon": "⛔"
+          }
         ]
       },
       {
@@ -41,21 +54,32 @@
             "icon": "⛔",
             "title": "激进控制",
             "desc": "停用全部可停用的开机自启组件",
-            "tags": ["含系统应用", "效果最强", "可能影响推送"]
+            "tags": [
+              "含系统应用",
+              "效果最强",
+              "可能影响推送"
+            ]
           },
           {
             "id": "smart",
             "icon": "🧠",
             "title": "智能管理",
             "desc": "仅停用第三方应用的开机自启",
-            "tags": ["仅第三方应用", "白名单豁免", "推荐"]
+            "tags": [
+              "仅第三方应用",
+              "白名单豁免",
+              "推荐"
+            ]
           },
           {
             "id": "allowall",
             "icon": "✅",
             "title": "全部放行",
             "desc": "恢复此前停用的全部开机自启组件",
-            "tags": ["恢复全部", "清空停用清单"]
+            "tags": [
+              "恢复全部",
+              "清空停用清单"
+            ]
           }
         ]
       },

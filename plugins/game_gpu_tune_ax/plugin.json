@@ -1,8 +1,8 @@
 {
   "id": "game_gpu_tune_ax",
   "name": "游戏专项优化",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "扩展插件",
@@ -11,7 +11,12 @@
   "subtitle": "自动识别游戏 · AOT 编译 · 单独优化",
   "accent": "#f97316",
   "accent2": "#c2410c",
-  "chips": ["speed 编译", "自动识别", "刷新率", "温控"],
+  "chips": [
+    "speed 编译",
+    "自动识别",
+    "刷新率",
+    "温控"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,8 +31,17 @@
         "verb": "status",
         "interval": 15000,
         "fields": [
-          { "key": "games", "label": "识别到游戏", "icon": "🎮" },
-          { "key": "peak", "label": "峰值刷新率", "unit": "Hz", "icon": "📺" }
+          {
+            "key": "games",
+            "label": "识别到游戏",
+            "icon": "🎮"
+          },
+          {
+            "key": "peak",
+            "label": "峰值刷新率",
+            "unit": "Hz",
+            "icon": "📺"
+          }
         ]
       },
       {
@@ -41,21 +55,34 @@
             "icon": "🔥",
             "title": "性能优先",
             "desc": "全局高刷，解除节流，关闭冻结器",
-            "tags": ["自适应高刷", "节流 0 档", "关闭冻结器", "发热较高"]
+            "tags": [
+              "自适应高刷",
+              "节流 0 档",
+              "关闭冻结器",
+              "发热较高"
+            ]
           },
           {
             "id": "balanced",
             "icon": "🎮",
             "title": "均衡",
             "desc": "系统自适应刷新率与温控",
-            "tags": ["自适应刷新率", "温控系统托管", "冻结器开启"]
+            "tags": [
+              "自适应刷新率",
+              "温控系统托管",
+              "冻结器开启"
+            ]
           },
           {
             "id": "battery",
             "icon": "🔋",
             "title": "省电",
             "desc": "锁定 60Hz 并加强节流",
-            "tags": ["锁定 60Hz", "节流 3 档", "冻结器开启"]
+            "tags": [
+              "锁定 60Hz",
+              "节流 3 档",
+              "冻结器开启"
+            ]
           }
         ]
       },
@@ -74,8 +101,17 @@
         "type": "actions",
         "title": "批量工具",
         "items": [
-          { "icon": "🔧", "label": "编译全部游戏", "verb": "compile", "confirm": "将对已识别的游戏执行 speed 模式 AOT 编译，会占用额外存储并耗时数分钟。" },
-          { "icon": "🔍", "label": "游戏列表", "verb": "scan" }
+          {
+            "icon": "🔧",
+            "label": "编译全部游戏",
+            "verb": "compile",
+            "confirm": "将对已识别的游戏执行 speed 模式 AOT 编译，会占用额外存储并耗时数分钟。"
+          },
+          {
+            "icon": "🔍",
+            "label": "游戏列表",
+            "verb": "scan"
+          }
         ]
       }
     ]

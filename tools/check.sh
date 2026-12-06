@@ -34,14 +34,14 @@ for d in dist/*/; do
     fi
 
     # 3. 必要文件
-    for need in module.prop webroot/index.html scripts/api.sh scripts/axcore.sh scripts/dispatch.sh; do
+    for need in module.prop webroot/index.html webroot/ax-ui.js webroot/ax-args.js scripts/api.sh scripts/axcore.sh scripts/dispatch.sh; do
         if [ ! -f "$d$need" ]; then
             echo "✖ [$id] 缺少 $need"
             fail=$((fail + 1))
         fi
     done
 
-    # 4. id 与目录名一致
+    # 4. id 与目录名一致 + 版本单一数据源
     if [ -f "$d/module.prop" ]; then
         pid=$(sed -n 's/^id=//p' "$d"/module.prop | head -1 | tr -d '\r')
         if [ "$pid" != "$id" ]; then
@@ -52,8 +52,46 @@ for d in dist/*/; do
             echo "✖ [$id] module.prop 缺少 axeronPlugin"
             fail=$((fail + 1))
         fi
+        pver=$(sed -n 's/^version=//p' "$d"/module.prop | head -1 | tr -d '\r')
+        rver=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' repo.json | head -1)
+        if [ "$pver" != "$rver" ]; then
+            echo "✖ [$id] module.prop 版本 $pver 与 repo.json 的 $rver 不一致"
+            fail=$((fail + 1))
+        fi
+    fi
+
+    # 5. index.html：脚本标签必须成套，内联配置不得含裸 </script>
+    if [ -f "$d/webroot/index.html" ]; then
+        _open=$(grep -o '<script' "$d/webroot/index.html" | wc -l | tr -d ' ')
+        _close=$(grep -o '</script>' "$d/webroot/index.html" | wc -l | tr -d ' ')
+        if [ "$_open" != "$_close" ]; then
+            echo "✖ [$id] index.html 脚本标签不配对（开 $_open / 闭 $_close），配置里的 </script> 可能提前闭合了脚本"
+            fail=$((fail + 1))
+        fi
     fi
 done
+
+# 6. dist/index.json 与目录数一致
+if [ -f dist/index.json ]; then
+    n_idx=$(grep -c '"id"' dist/index.json)
+    n_dir=$(find dist -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')
+    if [ "$n_idx" != "$n_dir" ]; then
+        echo "✖ dist/index.json 记录 $n_idx 个插件，实际目录 $n_dir 个"
+        fail=$((fail + 1))
+    fi
+fi
+
+# 7. ownership baseline 不得包含已不存在的冲突（防止豁免清单腐烂）
+if [ -f tools/ownership-baseline.json ] && [ -f dist/ownership.json ]; then
+    stale=$(python3 - <<'PY' 2>/dev/null
+import json
+cur=set(json.load(open('dist/ownership.json'))['conflicts'])
+base=set(json.load(open('tools/ownership-baseline.json'))['conflicts'])
+for x in sorted(base-cur): print(x)
+PY
+)
+    [ -n "$stale" ] && echo "· 以下豁免已过期，可从 tools/ownership-baseline.json 删除：$(echo "$stale" | tr '\n' ';')"
+fi
 
 # 5. zip 完整性
 if command -v unzip >/dev/null 2>&1; then

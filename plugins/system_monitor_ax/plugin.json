@@ -1,8 +1,8 @@
 {
   "id": "system_monitor_ax",
   "name": "实时系统监控",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统工具",
@@ -11,7 +11,12 @@
   "subtitle": "CPU · 内存 · 电池 · 存储 · 网络速率",
   "accent": "#22d3ee",
   "accent2": "#3b82f6",
-  "chips": ["/proc 采样", "dumpsys", "3s 刷新", "只读安全"],
+  "chips": [
+    "/proc 采样",
+    "dumpsys",
+    "3s 刷新",
+    "只读安全"
+  ],
   "ui": {
     "apply": false,
     "sections": [
@@ -21,26 +26,100 @@
         "verb": "status",
         "interval": 3000,
         "fields": [
-          { "key": "cpu", "label": "CPU 占用", "unit": "%", "bar": true, "icon": "⚡" },
-          { "key": "mem", "label": "内存占用", "unit": "%", "bar": true, "icon": "🧠" },
-          { "key": "batt", "label": "电量", "unit": "%", "bar": true, "icon": "🔋" },
-          { "key": "temp", "label": "电池温度", "unit": "℃", "icon": "🌡" },
-          { "key": "cur", "label": "电流", "unit": "mA", "icon": "🔌" },
-          { "key": "memused", "label": "已用内存", "unit": "MB", "icon": "📊" },
-          { "key": "disk", "label": "存储占用", "unit": "%", "bar": true, "icon": "💾" },
-          { "key": "diskfree", "label": "可用存储", "unit": "MB", "icon": "🗂" },
-          { "key": "nrx", "label": "下行", "unit": "KB/s", "icon": "⬇" },
-          { "key": "ntx", "label": "上行", "unit": "KB/s", "icon": "⬆" }
+          {
+            "key": "cpu",
+            "label": "CPU 占用",
+            "unit": "%",
+            "bar": true,
+            "icon": "⚡"
+          },
+          {
+            "key": "mem",
+            "label": "内存占用",
+            "unit": "%",
+            "bar": true,
+            "icon": "🧠"
+          },
+          {
+            "key": "batt",
+            "label": "电量",
+            "unit": "%",
+            "bar": true,
+            "icon": "🔋"
+          },
+          {
+            "key": "temp",
+            "label": "电池温度",
+            "unit": "℃",
+            "icon": "🌡"
+          },
+          {
+            "key": "cur",
+            "label": "电流",
+            "unit": "mA",
+            "icon": "🔌"
+          },
+          {
+            "key": "memused",
+            "label": "已用内存",
+            "unit": "MB",
+            "icon": "📊"
+          },
+          {
+            "key": "disk",
+            "label": "存储占用",
+            "unit": "%",
+            "bar": true,
+            "icon": "💾"
+          },
+          {
+            "key": "diskfree",
+            "label": "可用存储",
+            "unit": "MB",
+            "icon": "🗂"
+          },
+          {
+            "key": "nrx",
+            "label": "下行",
+            "unit": "KB/s",
+            "icon": "⬇"
+          },
+          {
+            "key": "ntx",
+            "label": "上行",
+            "unit": "KB/s",
+            "icon": "⬆"
+          }
         ]
       },
       {
         "type": "actions",
         "title": "快捷操作",
         "items": [
-          { "icon": "📷", "label": "截图", "verb": "shot", "showLog": false },
-          { "icon": "🧹", "label": "回收缓存", "verb": "trim", "showLog": false },
-          { "icon": "🔄", "label": "重启 SystemUI", "verb": "restartui", "showLog": false, "confirm": "将重启系统界面进程，屏幕可能短暂闪烁，不会丢失数据。" },
-          { "icon": "📈", "label": "进程 TOP10", "verb": "top" }
+          {
+            "icon": "📷",
+            "label": "截图",
+            "verb": "shot",
+            "showLog": false
+          },
+          {
+            "icon": "🧹",
+            "label": "回收缓存",
+            "verb": "trim",
+            "showLog": false
+          },
+          {
+            "icon": "🔄",
+            "label": "重启 SystemUI",
+            "verb": "restartui",
+            "showLog": false,
+            "confirm": "将重启系统界面进程，屏幕可能短暂闪烁，不会丢失数据。"
+          },
+          {
+            "icon": "📈",
+            "label": "进程 TOP10",
+            "verb": "top"
+          }
         ]
       }
     ]

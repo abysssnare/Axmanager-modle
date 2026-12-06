@@ -1,8 +1,8 @@
 {
   "id": "cpu_tuner_ax",
   "name": "CPU 调度与性能模式",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",
@@ -11,7 +11,12 @@
   "subtitle": "固定高性能 · 温控覆盖 · 冻结器 · ART 预编译",
   "accent": "#fb7185",
   "accent2": "#f97316",
-  "chips": ["cmd power", "thermalservice", "冻结器", "ART 编译"],
+  "chips": [
+    "cmd power",
+    "thermalservice",
+    "冻结器",
+    "ART 编译"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,29 @@
         "verb": "status",
         "interval": 3000,
         "fields": [
-          { "key": "freq", "label": "频率水位", "unit": "%", "bar": true, "icon": "⚡" },
-          { "key": "temp", "label": "电池温度", "unit": "℃", "icon": "🌡" },
-          { "key": "cores", "label": "核心数", "icon": "🧩" },
-          { "key": "load", "label": "1 分钟负载", "icon": "📈" }
+          {
+            "key": "freq",
+            "label": "频率水位",
+            "unit": "%",
+            "bar": true,
+            "icon": "⚡"
+          },
+          {
+            "key": "temp",
+            "label": "电池温度",
+            "unit": "℃",
+            "icon": "🌡"
+          },
+          {
+            "key": "cores",
+            "label": "核心数",
+            "icon": "🧩"
+          },
+          {
+            "key": "load",
+            "label": "1 分钟负载",
+            "icon": "📈"
+          }
         ]
       },
       {
@@ -43,21 +67,40 @@
             "icon": "🚀",
             "title": "性能优先",
             "desc": "锁定高性能调度，解除温控节流，关闭冻结器",
-            "tags": ["固定高性能模式", "温控节流 0 档", "冻结器关闭", "后台上限 128", "动画 0.5x", "高发热"]
+            "tags": [
+              "固定高性能模式",
+              "温控节流 0 档",
+              "冻结器关闭",
+              "后台上限 128",
+              "动画 0.5x",
+              "高发热"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡日常",
             "desc": "系统自适应调度，开启冻结器，优化响应感知",
-            "tags": ["系统自适应", "温控系统托管", "冻结器开启", "后台上限 32", "动画 0.8x"]
+            "tags": [
+              "系统自适应",
+              "温控系统托管",
+              "冻结器开启",
+              "后台上限 32",
+              "动画 0.8x"
+            ]
           },
           {
             "id": "battery",
             "icon": "🔋",
             "title": "省电续航",
             "desc": "开启系统省电模式，收紧后台进程上限",
-            "tags": ["省电模式开启", "自适应电池", "冻结器开启", "后台上限 16", "动画 1x"]
+            "tags": [
+              "省电模式开启",
+              "自适应电池",
+              "冻结器开启",
+              "后台上限 16",
+              "动画 1x"
+            ]
           }
         ]
       },
@@ -71,7 +114,11 @@
             "verb": "compile",
             "confirm": "将对最多 25 个第三方应用执行 speed 模式 AOT 编译，可提升启动与运行速度，会占用额外存储空间并耗时数分钟。"
           },
-          { "icon": "🧩", "label": "查看核心信息", "verb": "coreinfo" }
+          {
+            "icon": "🧩",
+            "label": "查看核心信息",
+            "verb": "coreinfo"
+          }
         ]
       }
     ]
