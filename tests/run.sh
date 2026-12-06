@@ -56,6 +56,7 @@ seed() {
     mkdir -p "$MOCK_STATE"
     cat >"$MOCK_STATE/packages" <<'EOF'
 com.android.chrome
+com.android.shell
 com.tencent.mm
 com.tencent.mobileqq
 com.example.game
@@ -253,6 +254,10 @@ if [ -z "$filter" ] || case "app_ops_manager" in *"$filter"*) true ;; *) false ;
     run_custom app_ops_manager_ax allow com.example.news READ_CONTACTS
     run_custom app_ops_manager_ax reset com.example.game
     run_partial
+fi
+
+if [ -z "$filter" ] || case "capability_probe" in *"$filter"*) true ;; *) false ;; esac; then
+    run_custom capability_probe_ax probe
 fi
 
 echo ""

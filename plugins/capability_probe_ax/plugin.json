@@ -1,0 +1,92 @@
+{
+  "id": "capability_probe_ax",
+  "name": "能力探针",
+  "version": "2.2.0",
+  "versionCode": 22,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "系统调优",
+  "summary": "逐项实测本机 shell 能写什么、能不能读回，把「点了没反应」变成四态结论",
+  "description": "免root能力探测 settings三命名空间/appops/待机分组/固定高性能/温控覆盖/密度/音量逐项写入并回读 四态判定可用·无回显·被拒·不支持 所有探测值当场还原 结果可解释为何某些插件在本机静默失效",
+  "subtitle": "写入 → 回读 → 还原 · 四态结论",
+  "accent": "#22d3ee",
+  "accent2": "#0ea5e9",
+  "chips": [
+    "settings",
+    "appops",
+    "cmd",
+    "回读验证"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "这一页在验证什么",
+        "text": "不同 ROM 对 shell 的限制差别很大：同一条 settings put，在原生 Android 上生效，在部分厂商系统上「命令成功但值不变」，还有的直接抛 SecurityException。本页逐项实测并当场还原，只留下结论，不留改动。"
+      },
+      {
+        "type": "note",
+        "heading": "四态含义",
+        "text": "可用 = 写入成功且回读一致；无回显 = 命令成功但值没变（最常见，插件会静默失效）；被拒 = 返回非 0 或明确拒绝；不支持 = 命令不存在或系统版本不够。"
+      },
+      {
+        "type": "metrics",
+        "title": "上次探测",
+        "verb": "status",
+        "interval": 15000,
+        "fields": [
+          {
+            "key": "ok",
+            "label": "可用",
+            "unit": "项",
+            "icon": "✔"
+          },
+          {
+            "key": "noecho",
+            "label": "无回显",
+            "unit": "项",
+            "icon": "⚠"
+          },
+          {
+            "key": "denied",
+            "label": "被拒",
+            "unit": "项",
+            "icon": "✖"
+          },
+          {
+            "key": "missing",
+            "label": "不支持",
+            "unit": "项",
+            "icon": "·"
+          }
+        ]
+      },
+      {
+        "type": "actions",
+        "title": "运行探测",
+        "items": [
+          {
+            "icon": "🧪",
+            "label": "开始探测",
+            "verb": "probe",
+            "confirm": "会依次写入探测值并立即还原，全程约 5–15 秒。不影响其它应用，确定开始？"
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "逐项结果",
+        "verb": "results",
+        "interval": 15000,
+        "empty": "还没有记录，点上面的「开始探测」"
+      },
+      {
+        "type": "note",
+        "heading": "探测范围与边界",
+        "text": "只写三类对象：自建命名空间的 settings 键（写完即删）、com.android.shell 自身的 appops 与待机分组（改前记原值、改后还原）、官方开关命令（power / thermalservice / wm density / media volume，均按当前值写回或立即复位）。不触碰其它应用，不写 /sys 与 /proc。"
+      }
+    ]
+  }
+}

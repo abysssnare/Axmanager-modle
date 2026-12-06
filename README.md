@@ -2,9 +2,9 @@
 
 # AXManager 插件合集
 
-**39 个免 Root 系统工具插件 · ADB Shell · Material 3 WebUI**
+**40 个免 Root 系统工具插件 · ADB Shell · Material 3 WebUI**
 
-[![Plugins](https://img.shields.io/badge/插件-39-ff6b35?style=for-the-badge)](https://github.com/abysssnare/Axmanager-modle/releases/latest)
+[![Plugins](https://img.shields.io/badge/插件-40-ff6b35?style=for-the-badge)](https://github.com/abysssnare/Axmanager-modle/releases/latest)
 [![Release](https://img.shields.io/github/v/release/abysssnare/Axmanager-modle?style=for-the-badge&color=2ea043&label=最新版本)](https://github.com/abysssnare/Axmanager-modle/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/abysssnare/Axmanager-modle/total?style=for-the-badge&color=0969da&label=总下载)](https://github.com/abysssnare/Axmanager-modle/releases)
 
@@ -180,9 +180,9 @@ WebUI 侧同步修掉了四个交互缺陷：参数按空格切分导致含空�
 ## 插件列表
 
 <!-- STATS:START -->
-当前共 **39** 个插件，分为 7 类：
+当前共 **40** 个插件，分为 7 类：
 
-![⚙️ 系统调优](https://img.shields.io/badge/%E2%9A%99%EF%B8%8F%20%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98-7-orange?style=flat-square) ![🌐 网络优化](https://img.shields.io/badge/%F0%9F%8C%90%20%E7%BD%91%E7%BB%9C%E4%BC%98%E5%8C%96-4-orange?style=flat-square) ![🎨 显示与音频](https://img.shields.io/badge/%F0%9F%8E%A8%20%E6%98%BE%E7%A4%BA%E4%B8%8E%E9%9F%B3%E9%A2%91-4-orange?style=flat-square) ![📦 应用管理](https://img.shields.io/badge/%F0%9F%93%A6%20%E5%BA%94%E7%94%A8%E7%AE%A1%E7%90%86-7-orange?style=flat-square) ![🛠 系统工具](https://img.shields.io/badge/%F0%9F%9B%A0%20%E7%B3%BB%E7%BB%9F%E5%B7%A5%E5%85%B7-6-orange?style=flat-square) ![🧩 扩展插件](https://img.shields.io/badge/%F0%9F%A7%A9%20%E6%89%A9%E5%B1%95%E6%8F%92%E4%BB%B6-4-orange?style=flat-square) ![✨ 新增玩法](https://img.shields.io/badge/%E2%9C%A8%20%E6%96%B0%E5%A2%9E%E7%8E%A9%E6%B3%95-7-orange?style=flat-square)
+![⚙️ 系统调优](https://img.shields.io/badge/%E2%9A%99%EF%B8%8F%20%E7%B3%BB%E7%BB%9F%E8%B0%83%E4%BC%98-8-orange?style=flat-square) ![🌐 网络优化](https://img.shields.io/badge/%F0%9F%8C%90%20%E7%BD%91%E7%BB%9C%E4%BC%98%E5%8C%96-4-orange?style=flat-square) ![🎨 显示与音频](https://img.shields.io/badge/%F0%9F%8E%A8%20%E6%98%BE%E7%A4%BA%E4%B8%8E%E9%9F%B3%E9%A2%91-4-orange?style=flat-square) ![📦 应用管理](https://img.shields.io/badge/%F0%9F%93%A6%20%E5%BA%94%E7%94%A8%E7%AE%A1%E7%90%86-7-orange?style=flat-square) ![🛠 系统工具](https://img.shields.io/badge/%F0%9F%9B%A0%20%E7%B3%BB%E7%BB%9F%E5%B7%A5%E5%85%B7-6-orange?style=flat-square) ![🧩 扩展插件](https://img.shields.io/badge/%F0%9F%A7%A9%20%E6%89%A9%E5%B1%95%E6%8F%92%E4%BB%B6-4-orange?style=flat-square) ![✨ 新增玩法](https://img.shields.io/badge/%E2%9C%A8%20%E6%96%B0%E5%A2%9E%E7%8E%A9%E6%B3%95-7-orange?style=flat-square)
 
 <!-- STATS:END -->
 
@@ -194,6 +194,7 @@ WebUI 侧同步修掉了四个交互缺陷：参数按空格切分导致含空�
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
+| [**capability_probe_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.2.0/capability_probe_ax.zip) | 逐项实测本机 shell 能写什么、能不能读回，把「点了没反应」变成四态结论 | `settings` `appops` `cmd` |
 | [**charge_thermal_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.2.0/charge_thermal_ax.zip) | 覆盖温控节流档位、省电触发阈值与充电保持唤醒（充电电流需 root） | `thermalservice` `low_power` `实时电流` |
 | [**cpu_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.2.0/cpu_tuner_ax.zip) | 以官方 power / thermalservice 接口调节调度与节流，附 ART 预编译提速 | `cmd power` `thermalservice` `冻结器` |
 | [**doze_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.2.0/doze_tuner_ax.zip) | 以 standby bucket 与后台运行权限管控待机耗电，通讯应用自动豁免 | `standby bucket` `appops` `白名单` |

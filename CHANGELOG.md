@@ -55,6 +55,17 @@
   另有「写入被拒 → partial → 解除后回滚成功」用例。
 - `tests/core.sh`：19 项核心库单元断言（字段解析、去重、原值读取、回滚失败保留日志、三态结果）。
 
+### 新增插件：capability_probe_ax（能力探针）
+
+- 用途：把「点了没反应」变成可解释的四态结论 —— **可用 / 无回显 / 被拒 / 不支持**。
+- 逐项实测：`settings` 三个命名空间、`appops`、待机分组、`cmd power` 固定高性能、
+  `cmd thermalservice` 覆盖、`wm density`、`media volume`，外加 `dumpsys` /
+  `device_config` / `pm` 的只读可用性。
+- 所有探测值**当场还原**：settings 用自建命名空间键（写完即删），appops 与待机
+  分组改前记原值、改后写回，密度写完立即 `wm density reset`，音量按当前值写回。
+- 回归用例 `capability_probe_ax/probe` 走「探测 → 快照比对」，证明探测本身不留残渣。
+- 与 `COMPATIBILITY.md` 的分工：探针给本机结论，矩阵给跨版本记录。
+
 ### 新增：与宿主（AxManager 3.0）的对接核对
 
 - 逐条核对了宿主源码与随包文档，结论写进 `AXMANAGER-COMPAT.md`：安装目录是
