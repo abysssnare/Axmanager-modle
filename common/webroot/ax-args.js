@@ -52,7 +52,24 @@
         return out;
     }
 
-    var api = { split: split };
+    var api = { split: split, shq: shq, escOute: escOute };
     root.AxArgs = api;
+
+    /* POSIX 单引号包裹：内层 shell 拿到的就是一个完整的参数（含空格、$、引号） */
+    function shq(s) {
+        return "'" + String(s == null ? '' : s).replace(/'/g, "'\\''") + "'";
+    }
+
+    /* 外层转义：WebUI 的命令字符串会被宿主交给 `sh -c "…"`，整条命令处在
+     * 双引号之内。若不转义，参数里的 $、反引号会被外层 shell 先展开 ——
+     * 用户输入 `$(reboot)` 就成了命令注入。这里把会被外层吃掉的四个字符
+     * 转义掉，内层 sh 再按单引号还原为字面量。 */
+    function escOute(s) {
+        return String(s == null ? '' : s)
+            .replace(/\\/g, '\\\\')
+            .replace(/"/g, '\\"')
+            .replace(/\$/g, '\\$')
+            .replace(/`/g, '\\`');
+    }
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

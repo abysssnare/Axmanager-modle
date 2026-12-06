@@ -30,7 +30,9 @@ ADB shell 可用的入口。它们在不同 Android 版本与 OEM ROM 上的表�
 
 ## 2. 回滚不完整时怎么手动恢复
 
-日志在模块目录：`/data/adb/modules/<id>/.state/journal.tsv`（或 AxManager 对应目录）。
+日志在插件的模块目录：`$AXERONDIR/plugins/<id>/.state/journal.tsv`
+（root 模式 `$AXERONDIR` = `/data/adb/axeron`；shell 模式为
+`/data/user_de/0/com.android.shell/axeron`。脚本里一律用 `$AXERONDIR` 与 `$0` 反推，不硬编码。）
 每行是 `类型<TAB>参数1<TAB>参数2<TAB>原值`，原值 `__ax_null__` 表示「原本不存在，应删除」。
 
 ```sh

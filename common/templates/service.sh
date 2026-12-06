@@ -11,15 +11,16 @@ MODDIR=${0%/*}
 [ -f "$MODDIR/disable" ] && exit 0
 [ -s "$MODDIR/.state/profile" ] || exit 0
 
-# 等待 SystemServer 与各 provider 就绪，否则 settings put 可能静默失败
+# 等待 settings 服务就绪：AxManager 在 BOOT_COMPLETED 的 late_start 阶段才调用本
+# 脚本，此时系统已经启动完毕，`sys.boot_completed` 通常已是 1。仅在 shell 模式
+# 手动启动管理器的少数场景下才需要短暂等待，因此上限 10 秒，不再固定 sleep 12。
 (
     i=0
-    while [ "$i" -lt 30 ]; do
+    while [ "$i" -lt 5 ]; do
         [ "$(getprop sys.boot_completed)" = "1" ] && break
         sleep 2
         i=$((i + 1))
     done
-    sleep 12
     sh "$MODDIR/scripts/api.sh" reapply >"$MODDIR/.state/boot.log" 2>&1
 ) &
 

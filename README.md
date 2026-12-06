@@ -34,6 +34,7 @@
 - [技术说明](#技术说明)
 - [兼容性与故障恢复](COMPATIBILITY.md)
 - [变更日志](CHANGELOG.md)
+- [与 AxManager 宿主的对接事实](AXMANAGER-COMPAT.md)
 
 </details>
 

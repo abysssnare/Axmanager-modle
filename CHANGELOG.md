@@ -55,6 +55,18 @@
   另有「写入被拒 → partial → 解除后回滚成功」用例。
 - `tests/core.sh`：19 项核心库单元断言（字段解析、去重、原值读取、回滚失败保留日志、三态结果）。
 
+### 新增：与宿主（AxManager 3.0）的对接核对
+
+- 逐条核对了宿主源码与随包文档，结论写进 `AXMANAGER-COMPAT.md`：安装目录是
+  `$AXERONDIR/plugins/<id>`（非 `/data/adb/modules`）、`module.prop` 的 `axeronPlugin`
+  与 `$AXERONVER` 做 `-gt` 比较、脚本跑在 BusyBox ash Standalone 模式。
+- 由此确认 `IFS='\t'` 在真机上是字面量「反斜杠 + t」—— 此前 26 处日志全靠它拆字段，
+  这是确定性缺陷，不是理论风险。
+- `service.sh` 本就在 `BOOT_COMPLETED` 之后被调用，去掉固定 `sleep 12`，等待上限收到 10 秒。
+- WebUI 命令由 `sh -c "…"` 执行，整条命令处在双引号里：参数除单引号包裹外，
+  还要为外层转义反斜杠、双引号、美元符与反引号，否则用户输入 `$(reboot)` 就是命令注入。
+  新增 `escOute()` 与 10 项双层 sh 端到端用例（`tests/ui-cmd.cjs`）。
+
 ### 新增：WebUI 交互（P2 的一部分）
 
 - **参数不再被空格截断**：`split(/\s+/)` 会把 `"https://h/p?a=1&b=2"`、带空格的关键词、

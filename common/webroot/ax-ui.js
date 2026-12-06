@@ -17,10 +17,30 @@
 
     var seq = 0;
     var bridge = global.ksu || global.$axeron || global.Axeron || null;
-    var hasAsyncExec = !!(bridge && typeof bridge.exec === 'function'
-        // 不再靠 arity 猜：宿主实现的三参数形式各版本不一，误判会让所有命令走错分支。
-        // 优先生效宿主显式声明，其次认 arity >= 3，最后允许运行时降级（见 exec）。
-        && (bridge.execAsync === true || bridge.exec.length >= 3));
+    /* 宿主能力探测：AxManager / KernelSU 注入的是 Java 对象，Function.length
+     * 未必反映真实重载，靠 arity 猜会把「支持回调」判成同步，整页随之卡死。
+     * 改为启动时发一条无副作用的 `:` 试探：2 秒内回调即为异步可用。 */
+    var bridgeAsync = null;   // null 未探测 / true 回调可用 / false 只能同步
+    function probeAsync() {
+        if (!bridge || typeof bridge.exec !== 'function') { bridgeAsync = false; return; }
+        if (bridgeAsync !== null) return;
+        var n = '__axprobe' + (++seq);
+        var done = false;
+        var timer = setTimeout(function () {
+            if (done) return;
+            done = true; bridgeAsync = false; cleanup();
+        }, 2000);
+        function cleanup() {
+            clearTimeout(timer);
+            try { delete global[n]; } catch (e) { global[n] = undefined; }
+        }
+        global[n] = function () {
+            if (done) return;
+            done = true; bridgeAsync = true; cleanup();
+        };
+        try { bridge.exec(':', JSON.stringify({}), n); }
+        catch (e) { done = true; bridgeAsync = false; cleanup(); }
+    }
 
     // 引号感知的参数解析；旧页面未加载 ax-args.js 时退回按空白切分，至少不出错
     var argSplit = (global.AxArgs && typeof global.AxArgs.split === 'function')
@@ -78,32 +98,41 @@
     }
 
     /* ------------------------------------------------------------ exec */
+    function execSync(cmd) {
+        try {
+            var out = normalize(bridge.exec(cmd));
+            // 同步形式拿不到退出码；插件把结果写在 ::result: 行里，UI 以它为准
+            return { errno: 0, stdout: out, stderr: '' };
+        } catch (e) {
+            return { errno: -1, stdout: '', stderr: String(e && e.message || e) };
+        }
+    }
+
     function exec(cmd, options) {
         return new Promise(function (resolve) {
             if (!bridge || typeof bridge.exec !== 'function') {
                 resolve({ errno: -1, stdout: '', stderr: '未检测到 AxManager 运行环境，请在 AxManager 中打开本页面。' });
                 return;
             }
-            if (!hasAsyncExec) {
-                try {
-                    resolve({ errno: 0, stdout: normalize(bridge.exec(cmd)), stderr: '' });
-                } catch (e) {
-                    resolve({ errno: -1, stdout: '', stderr: String(e && e.message || e) });
-                }
-                return;
-            }
+            if (bridgeAsync === false) { resolve(execSync(cmd)); return; }
+            probeAsync();
             var name = '__axcb' + (++seq);
             var done = false;
             var timer = setTimeout(function () {
                 if (done) return;
                 done = true;
                 try { delete global[name]; } catch (e) { global[name] = undefined; }
+                if (bridgeAsync === null) {   // 宿主不支持回调：退回同步，别让页面干等
+                    bridgeAsync = false;
+                    resolve(execSync(cmd));
+                    return;
+                }
                 resolve({ errno: -2, stdout: '', stderr: '命令执行超时（120s）' });
             }, 120000);
 
             global[name] = function (errno, stdout, stderr) {
                 if (done) return;
-                done = true;
+                done = true; bridgeAsync = true;
                 clearTimeout(timer);
                 try { delete global[name]; } catch (e) { global[name] = undefined; }
                 resolve({ errno: Number(errno), stdout: normalize(stdout), stderr: normalize(stderr) });
@@ -266,13 +295,22 @@
     /* =====================================================================
        API 调用：统一走 scripts/api.sh <verb> [args...]
        ===================================================================== */
-    function shq(s) { return "'" + String(s).replace(/'/g, "'\\''") + "'"; }
+    function shq(s) {
+        return (global.AxArgs && global.AxArgs.shq)
+            ? global.AxArgs.shq(s)
+            : "'" + String(s).replace(/'/g, "'\\''") + "'";
+    }
+
+    function escOute(s) {
+        return (global.AxArgs && global.AxArgs.escOute) ? global.AxArgs.escOute(s) : String(s);
+    }
 
     function call(verb) {
         var args = Array.prototype.slice.call(arguments, 1);
         var cmd = 'sh ' + shq(moddir() + '/scripts/api.sh') + ' ' + shq(verb);
         args.forEach(function (a) { cmd += ' ' + shq(a); });
-        return exec(cmd);
+        // 宿主把命令交给 `sh -c "…"`：先转义外层双引号语境，再送出
+        return exec(escOute(cmd));
     }
 
     /* 执行一次动作并把输出接到 UI（日志 + snackbar） */

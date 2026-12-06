@@ -55,6 +55,7 @@ jobs:
           bash tests/core.sh
           bash tests/run.sh
           node tests/ui-args.cjs
+          node tests/ui-cmd.cjs
 
       - name: 生成校验和与发布说明
         run: |
