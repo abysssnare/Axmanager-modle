@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" fill="#f7f5f0"/>
+  <rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#1a1916" stroke-width="1"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Songti SC', serif" font-size="40" fill="#1a1916">A</text>
+  <path d="M44 14 L54 52" stroke="#a6382b" stroke-width="3.2" fill="none"/>
+</svg>
