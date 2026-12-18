@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AXManager 插件合集 — 不越权，也不失效</title>
+<meta name="description" content="39 个免 Root 的 AxManager 系统工具插件。ADB Shell 真实可用接口，Material 3 WebUI，全部改动可回滚。">
+<meta name="theme-color" content="#f7f5f0">
+<meta property="og:title" content="AXManager 插件合集">
+<meta property="og:description" content="39 个免 Root 系统工具插件 · ADB Shell · Material 3 WebUI · 全部改动可回滚">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="site-head">
+  <a class="brand" href="#top" aria-label="回到顶部">AX<span class="brand-slash">/</span>MANAGER<span class="brand-reg">®</span></a>
+  <nav class="nav" aria-label="主导航">
+    <a href="#limits">能力边界</a>
+    <a href="#index">插件索引</a>
+    <a href="#principles">工作方式</a>
+    <a href="#start">快速开始</a>
+  </nav>
+  <div class="head-tools">
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="切换日读 / 夜读">夜读 <span aria-hidden="true">◐</span></button>
+    <a class="head-gh" href="https://github.com/abysssnare/Axmanager-modle" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-eyebrow">
+      <span>AXMANAGER PLUGIN COLLECTION</span>
+      <span>VERSION 2.1.0</span>
+      <span>2026</span>
+    </div>
+    <div class="hero-grid">
+      <h1 id="hero-title"><span class="h-line">不越权，</span><span class="h-line">也不<em>失效</em>。</span></h1>
+      <div class="hero-aside">
+        <p class="hero-lead">39 个只使用 <code>shell (uid 2000)</code> 真实可用接口的 AxManager 插件。没有伪装的 root 能力，没有写了也不生效的属性——每一次改动都记录原值，可一键精确还原。</p>
+        <div class="hero-tags">
+          <span>ADB SHELL</span><span>MATERIAL 3 WEBUI</span><span>免 ROOT</span>
+        </div>
+        <a class="text-link" href="#index">浏览全部插件 <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <div class="hero-foot">
+      <span>一套面向 AxManager 插件体系的系统工具</span>
+      <span>NO. 001 — 039</span>
+      <span>DEVELOPED BY MJH</span>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <section class="facts wrap" aria-label="项目概览">
+    <div class="fact"><span class="fact-num">39</span><span class="fact-label">插件 / PLUGINS</span></div>
+    <div class="fact"><span class="fact-num">07</span><span class="fact-label">类别 / CATEGORIES</span></div>
+    <div class="fact"><span class="fact-num">100<span class="fact-unit">%</span></span><span class="fact-label">改动可逆 / REVERTIBLE</span></div>
+    <div class="fact"><span class="fact-num">00</span><span class="fact-label">需要 ROOT / ROOT REQUIRED</span></div>
+  </section>
+
+  <!-- LIMITS -->
+  <section id="limits" class="section wrap" aria-labelledby="limits-title">
+    <div class="sec-head">
+      <div class="sec-kicker"><span>01</span><span class="sec-line"></span><span>THE BOUNDARY</span></div>
+      <h2 id="limits-title">能力的边界，<br>写在<em>使用说明之前</em>。</h2>
+      <p class="sec-intro">免 Root 有明确上限。插件不会假装实现以下内容，而是在界面上如实说明，并给出等效替代方案。</p>
+    </div>
+    <div class="limit-grid">
+      <div class="limit-col limit-no">
+        <div class="limit-col-head"><span class="limit-mark">—</span><h3>做不到</h3><span class="limit-en">REQUIRES ROOT</span></div>
+        <ol class="limit-list">
+          <li><span>CPU 调速器与频率上下限</span><small>/sys/devices/system/cpu 属主 root</small></li>
+          <li><span>核心上下线</span><small>cpuN/online 不可写</small></li>
+          <li><span>GPU 频率与 devfreq</span><small>/sys/class/kgsl 需 root</small></li>
+          <li><span>Swap / ZRAM / swappiness</span><small>/proc/sys/vm 不可写</small></li>
+          <li><span>TCP 拥塞算法与缓冲区</span><small>/proc/sys/net 不可写</small></li>
+          <li><span>修改 /system/etc/hosts</span><small>系统分区只读</small></li>
+          <li><span>蓝牙编码器与码率</span><small>由协议栈与厂商属性控制</small></li>
+          <li><span>锁定进程 OOM 优先级</span><small>oom_score_adj 不可写</small></li>
+          <li><span>读取 /data/data/&lt;包名&gt;</span><small>权限 0700，属主为应用自身</small></li>
+          <li><span>充电电流与充电阈值</span><small>由内核充电 IC 驱动控制</small></li>
+        </ol>
+      </div>
+      <div class="limit-col limit-yes">
+        <div class="limit-col-head"><span class="limit-mark">+</span><h3>做得到</h3><span class="limit-en">SHELL UID 2000</span></div>
+        <ol class="limit-list">
+          <li><span>settings put global / system / secure</span><small>adb shell 拥有写入权限</small></li>
+          <li><span>device_config put</span><small>Android 10+ 运行时特性开关</small></li>
+          <li><span>appops set</span><small>应用操作级授权管控</small></li>
+          <li><span>pm disable-user / enable</span><small>可逆停用应用与组件</small></li>
+          <li><span>am set-standby-bucket / kill / force-stop</span><small>待机分组与进程管理</small></li>
+          <li><span>cmd power / thermalservice / notification / package</span><small>系统服务官方接口</small></li>
+          <li><span>svc / wm / input / screencap / screenrecord</span><small>开关、显示与输入控制</small></li>
+          <li><span>dumpsys / logcat / /proc 只读采集</span><small>诊断与仪表盘数据源</small></li>
+        </ol>
+        <p class="limit-note">旧版本大量使用 <code>setprop persist.cpu.governor</code> 之类自造属性：没有系统组件读取，且 persist.* 对 shell 受 SELinux neverallow 限制。v2 全部替换为有据可查的官方接口。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INDEX -->
+  <section id="index" class="section wrap index-section" aria-labelledby="index-title">
+    <div class="sec-head">
+      <div class="sec-kicker"><span>02</span><span class="sec-line"></span><span>THE INDEX</span></div>
+      <h2 id="index-title">插件索引 <em>/ The Index</em></h2>
+      <p class="sec-intro">点击任意一行下载对应 zip（当前版本 v2.1.0）；也可前往 <a class="inline-link" href="https://github.com/abysssnare/Axmanager-modle/releases/latest" target="_blank" rel="noopener">Releases ↗</a> 一次性下载全部。</p>
+    </div>
+
+    <div class="index-tools">
+      <label class="search-box">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="搜索模块名、功能或技术点…" autocomplete="off" aria-label="搜索插件">
+        <button id="searchClear" type="button" class="search-clear" aria-label="清空搜索" hidden>×</button>
+      </label>
+      <div class="filters" id="filters" role="group" aria-label="按类别筛选"></div>
+      <div class="result-count" id="resultCount" aria-live="polite">39 / 39</div>
+    </div>
+
+    <div id="indexList" class="index-list">
+      <article class="cat-group" data-cat="系统调优" id="cat-1">
+        <header class="cat-head">
+          <span class="cat-num">01</span>
+          <div class="cat-title">
+            <h3>系统调优 <span class="cat-en">System Tuning</span></h3>
+            <p>调度、温控、内存与续航，用官方 shell 级接口替代无效的伪属性写入。</p>
+          </div>
+          <span class="cat-count">07 / 39</span>
+        </header>
+        <div class="rows">
+          <a class="row" data-cat="系统调优" data-search="charge_thermal_ax 充电温控与耗电策略 覆盖温控节流档位、省电触发阈值与充电保持唤醒（充电电流需 root） 温控覆盖 · 省电阈值 · 电池实时数据 免root温控 cmd thermalservice节流档位覆盖 省电模式触发阈值low_power_trigger_level 自适应电池 充电保持唤醒 三档快充均衡/低温慢充/均衡 实时电池温度电压电流 thermalservice low_power 实时电流 可回滚 系统调优" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/charge_thermal_ax.zip" target="_blank" rel="noopener" aria-label="下载 charge_thermal_ax.zip">
+            <span class="row-idx">01.01</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#fbbf24"></span><b>charge_thermal_ax</b><small>充电温控与耗电策略</small></span>
+            <span class="row-sum">覆盖温控节流档位、省电触发阈值与充电保持唤醒（充电电流需 root）</span>
+            <span class="row-chips">thermalservice <span class="chip-sep">·</span> low_power <span class="chip-sep">·</span> 实时电流 <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统调优" data-search="cpu_tuner_ax cpu 调度与性能模式 以官方 power / thermalservice 接口调节调度与节流，附 art 预编译提速 固定高性能 · 温控覆盖 · 冻结器 · art 预编译 免root调节cpu调度：固定高性能模式(api30+)/温控节流覆盖/缓存进程冻结器/后台进程上限/art speed预编译 三档性能优先-均衡日常-省电续航 全部改动可一键回滚 cmd power thermalservice 冻结器 art 编译 系统调优" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/cpu_tuner_ax.zip" target="_blank" rel="noopener" aria-label="下载 cpu_tuner_ax.zip">
+            <span class="row-idx">01.02</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#fb7185"></span><b>cpu_tuner_ax</b><small>CPU 调度与性能模式</small></span>
+            <span class="row-sum">以官方 power / thermalservice 接口调节调度与节流，附 ART 预编译提速</span>
+            <span class="row-chips">cmd power <span class="chip-sep">·</span> thermalservice <span class="chip-sep">·</span> 冻结器 <span class="chip-sep">·</span> ART 编译</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统调优" data-search="doze_tuner_ax 后台行为与待机分组 以 standby bucket 与后台运行权限管控待机耗电，通讯应用自动豁免 待机分组 · 后台运行 · 唤醒锁 · 白名单豁免 免root待机优化 am set-standby-bucket待机分组 appops run_in_background/wake_lock管控 通讯应用白名单豁免 三档激进省电/均衡/原厂 实时查看分组与doze状态 standby bucket appops 白名单 doze 状态 系统调优" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/doze_tuner_ax.zip" target="_blank" rel="noopener" aria-label="下载 doze_tuner_ax.zip">
+            <span class="row-idx">01.03</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#818cf8"></span><b>doze_tuner_ax</b><small>后台行为与待机分组</small></span>
+            <span class="row-sum">以 standby bucket 与后台运行权限管控待机耗电，通讯应用自动豁免</span>
+            <span class="row-chips">standby bucket <span class="chip-sep">·</span> appops <span class="chip-sep">·</span> 白名单 <span class="chip-sep">·</span> Doze 状态</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统调优" data-search="gpu_tune_ax 渲染与帧率调度 调节屏幕刷新率上限与合成负载，替代无效的免 root gpu 超频 刷新率 · 合成负载 · 动画时长 免root渲染优化 屏幕刷新率峰值与下限(peak/min refresh rate) gpu调试层开关 强制可调整窗口 动画缩放 三档高帧率/均衡/省电 读取真实硬件刷新率上限 peak_refresh_rate 自适应刷新率 60/120hz 可回滚 系统调优" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/gpu_tune_ax.zip" target="_blank" rel="noopener" aria-label="下载 gpu_tune_ax.zip">
+            <span class="row-idx">01.04</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#a78bfa"></span><b>gpu_tune_ax</b><small>渲染与帧率调度</small></span>
+            <span class="row-sum">调节屏幕刷新率上限与合成负载，替代无效的免 root GPU 超频</span>
+            <span class="row-chips">peak_refresh_rate <span class="chip-sep">·</span> 自适应刷新率 <span class="chip-sep">·</span> 60/120Hz <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统调优" data-search="memory_cleaner_ax 缓存回收与进程清理 trim-caches 回收 + 后台进程清理 + 临时文件清理，含只读分析模式 回收缓存 · 结束后台 · 清理临时文件 免root清理 pm trim-caches回收应用缓存 am kill结束后台进程 清理/data/local/tmp与缩略图临时文件 三档深度/均衡/仅分析 实时显示内存占用与可用空间 trim-caches am kill /data/local/tmp 只读分析 系统调优" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/memory_cleaner_ax.zip" target="_blank" rel="noopener" aria-label="下载 memory_cleaner_ax.zip">
+            <span class="row-idx">01.05</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#4ade80"></span><b>memory_cleaner_ax</b><small>缓存回收与进程清理</small></span>
+            <span class="row-sum">trim-caches 回收 + 后台进程清理 + 临时文件清理，含只读分析模式</span>
+            <span class="row-chips">trim-caches <span class="chip-sep">·</span> am kill <span class="chip-sep">·</span> /data/local/tmp <span class="chip-sep">·</span> 只读分析</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统调优" data-search="sensor_tuner_ax 传感器功能与体感 管控调用传感器的体感功能以降低待机耗电（采样率需 root，已说明） 抬起亮屏 · 手势唤醒 · 自动旋转 · 传感器清单 免root传感器管理 抬起亮屏/手势唤醒/环境显示/抬手唤醒/自动旋转开关 关闭持续采样显著降低待机耗电 三档功能全开/日常/省电 查看传感器清单与当前开关 doze_pulse wake_gesture 省电 sensorservice 系统调优" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/sensor_tuner_ax.zip" target="_blank" rel="noopener" aria-label="下载 sensor_tuner_ax.zip">
+            <span class="row-idx">01.06</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#2dd4bf"></span><b>sensor_tuner_ax</b><small>传感器功能与体感</small></span>
+            <span class="row-sum">管控调用传感器的体感功能以降低待机耗电（采样率需 root，已说明）</span>
+            <span class="row-chips">doze_pulse <span class="chip-sep">·</span> wake_gesture <span class="chip-sep">·</span> 省电 <span class="chip-sep">·</span> sensorservice</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统调优" data-search="swap_tuner_ax 内存水位与后台进程 以缓存进程上限与冻结器调节内存压力（zram 需 root，已如实说明） 进程上限 · 冻结器 · 缓存回收 免root内存管理 缓存进程上限 max_cached_processes 缓存进程冻结器 自适应电池 trim-caches回收 三档多任务保活/均衡/激进回收 实时内存水位显示 activity_manager freezer trim-caches 实时水位 系统调优" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/swap_tuner_ax.zip" target="_blank" rel="noopener" aria-label="下载 swap_tuner_ax.zip">
+            <span class="row-idx">01.07</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#38bdf8"></span><b>swap_tuner_ax</b><small>内存水位与后台进程</small></span>
+            <span class="row-sum">以缓存进程上限与冻结器调节内存压力（ZRAM 需 root，已如实说明）</span>
+            <span class="row-chips">activity_manager <span class="chip-sep">·</span> freezer <span class="chip-sep">·</span> trim-caches <span class="chip-sep">·</span> 实时水位</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <article class="cat-group" data-cat="网络优化" id="cat-2">
+        <header class="cat-head">
+          <span class="cat-num">02</span>
+          <div class="cat-title">
+            <h3>网络优化 <span class="cat-en">Network</span></h3>
+            <p>私有 DNS、代理、Wi-Fi 与蓝牙策略，减少无谓的扫描与切网。</p>
+          </div>
+          <span class="cat-count">04 / 39</span>
+        </header>
+        <div class="rows">
+          <a class="row" data-cat="网络优化" data-search="bluetooth_audio_ax 蓝牙与无线音频 蓝牙开关、后台扫描、媒体与 sco 音量、声道平衡（编解码需 root） 蓝牙开关 · 音量 · 声道平衡 · 扫描管控 免root蓝牙音频 svc bluetooth开关 后台蓝牙扫描ble_scan_always_enabled media volume媒体与蓝牙sco音量 master_balance声道平衡 三档高音质/标准均衡/通话优先 实时蓝牙与音量状态 svc bluetooth media volume master_balance sco 音量 网络优化" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/bluetooth_audio_ax.zip" target="_blank" rel="noopener" aria-label="下载 bluetooth_audio_ax.zip">
+            <span class="row-idx">02.01</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#818cf8"></span><b>bluetooth_audio_ax</b><small>蓝牙与无线音频</small></span>
+            <span class="row-sum">蓝牙开关、后台扫描、媒体与 SCO 音量、声道平衡（编解码需 root）</span>
+            <span class="row-chips">svc bluetooth <span class="chip-sep">·</span> media volume <span class="chip-sep">·</span> master_balance <span class="chip-sep">·</span> SCO 音量</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="网络优化" data-search="network_optimize_ax 网络参数与私有 dns 私有 dns (dot) / 息屏网络策略 / 后台扫描管控（tcp 参数需 root） 私有 dns · 息屏策略 · 扫描管控 · 链路信息 免root网络优化 私有dns private_dns_mode与指定主机名 移动数据常连 息屏wifi策略 关闭后台wi-fi与蓝牙扫描 三档极速低延迟/均衡省电/纯省电 连通性测试与链路信息 private dns dot wifi_sleep_policy ping 测试 网络优化" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/network_optimize_ax.zip" target="_blank" rel="noopener" aria-label="下载 network_optimize_ax.zip">
+            <span class="row-idx">02.02</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#60a5fa"></span><b>network_optimize_ax</b><small>网络参数与私有 DNS</small></span>
+            <span class="row-sum">私有 DNS (DoT) / 息屏网络策略 / 后台扫描管控（TCP 参数需 root）</span>
+            <span class="row-chips">Private DNS <span class="chip-sep">·</span> DoT <span class="chip-sep">·</span> wifi_sleep_policy <span class="chip-sep">·</span> ping 测试</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="网络优化" data-search="proxy_switch_ax 全局 http 代理 系统级 http 代理切换与排除列表管理，支持自定义与一键直连 系统级代理 · 排除列表 · 一键直连 免root代理设置 系统级http代理http_proxy 排除列表global_http_proxy_exclusion_list 三档抓包代理8888/公司网络8080/直连模式 支持自定义host:port 实时查看代理状态 http_proxy 排除列表 抓包 可回滚 网络优化" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/proxy_switch_ax.zip" target="_blank" rel="noopener" aria-label="下载 proxy_switch_ax.zip">
+            <span class="row-idx">02.03</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#facc15"></span><b>proxy_switch_ax</b><small>全局 HTTP 代理</small></span>
+            <span class="row-sum">系统级 HTTP 代理切换与排除列表管理，支持自定义与一键直连</span>
+            <span class="row-chips">http_proxy <span class="chip-sep">·</span> 排除列表 <span class="chip-sep">·</span> 抓包 <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="网络优化" data-search="wifi_boost_ax wi-fi 保持与扫描策略 减少系统断网与自动切网行为，提升实际可用体验（信号强度需 root） 息屏保持 · 关闭自动切网 · 扫描管控 免rootwi-fi优化 息屏保持wi-fi策略wifi_sleep_policy 关闭网络看门狗自动切网 avoid_bad_wifi 后台扫描管控 三档极速稳定/均衡日常/深度省电 实时信号强度与链路速率 wifi_sleep_policy watchdog avoid_bad_wifi 实时 rssi 网络优化" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/wifi_boost_ax.zip" target="_blank" rel="noopener" aria-label="下载 wifi_boost_ax.zip">
+            <span class="row-idx">02.04</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#34d399"></span><b>wifi_boost_ax</b><small>Wi-Fi 保持与扫描策略</small></span>
+            <span class="row-sum">减少系统断网与自动切网行为，提升实际可用体验（信号强度需 root）</span>
+            <span class="row-chips">wifi_sleep_policy <span class="chip-sep">·</span> watchdog <span class="chip-sep">·</span> avoid_bad_wifi <span class="chip-sep">·</span> 实时 RSSI</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <article class="cat-group" data-cat="显示与音频" id="cat-3">
+        <header class="cat-head">
+          <span class="cat-num">03</span>
+          <div class="cat-title">
+            <h3>显示与音频 <span class="cat-en">Display &amp; Audio</span></h3>
+            <p>刷新率、色温、灰度、音量与声道，一切改动均可回读。</p>
+          </div>
+          <span class="cat-count">04 / 39</span>
+        </header>
+        <div class="rows">
+          <a class="row" data-cat="显示与音频" data-search="audio_balance_ax 音量与声道平衡 各音频流音量、左右声道平衡与触感反馈控制 多流音量 · 声道平衡 · 触感反馈 免root音频调节 media volume各音频流音量(通话/系统/铃声/媒体/闹钟/通知/蓝牙) master_balance左右声道平衡 触摸音效与振动开关 三档原声标准/增强/通话增益 实时音量状态 media volume master_balance 7 个音频流 可回滚 显示与音频" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/audio_balance_ax.zip" target="_blank" rel="noopener" aria-label="下载 audio_balance_ax.zip">
+            <span class="row-idx">03.01</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f472b6"></span><b>audio_balance_ax</b><small>音量与声道平衡</small></span>
+            <span class="row-sum">各音频流音量、左右声道平衡与触感反馈控制</span>
+            <span class="row-chips">media volume <span class="chip-sep">·</span> master_balance <span class="chip-sep">·</span> 7 个音频流 <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="显示与音频" data-search="display_color_ax 屏幕亮度与色彩 亮度 / 自动亮度 / 夜间色温 / 灰度 / 色彩反转（饱和度需 root） 亮度 · 夜间色温 · 灰度 · 色彩反转 免root显示调节 screen_brightness亮度 自动亮度开关 night_display夜间色温 accessibility色彩反转与灰度 三档标准原色/高亮模式/护眼低亮 实时读取全部显示设置 night_display 灰度 色彩反转 可回滚 显示与音频" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/display_color_ax.zip" target="_blank" rel="noopener" aria-label="下载 display_color_ax.zip">
+            <span class="row-idx">03.02</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#fb923c"></span><b>display_color_ax</b><small>屏幕亮度与色彩</small></span>
+            <span class="row-sum">亮度 / 自动亮度 / 夜间色温 / 灰度 / 色彩反转（饱和度需 root）</span>
+            <span class="row-chips">night_display <span class="chip-sep">·</span> 灰度 <span class="chip-sep">·</span> 色彩反转 <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="显示与音频" data-search="reading_mode_ax 阅读与护眼模式 灰度显示、夜间色温、色彩反转与亮度组合的护眼方案 灰度 · 色温 · 色彩反转 · 亮度组合 免root护眼模式 灰度显示accessibility daltonizer 夜间显示night_display色温调节 色彩反转 亮度与自动亮度控制 三档标准默认/沉浸阅读/极暗护眼 实时显示状态 灰度显示 night_display 色彩反转 可回滚 显示与音频" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/reading_mode_ax.zip" target="_blank" rel="noopener" aria-label="下载 reading_mode_ax.zip">
+            <span class="row-idx">03.03</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#a3e635"></span><b>reading_mode_ax</b><small>阅读与护眼模式</small></span>
+            <span class="row-sum">灰度显示、夜间色温、色彩反转与亮度组合的护眼方案</span>
+            <span class="row-chips">灰度显示 <span class="chip-sep">·</span> night_display <span class="chip-sep">·</span> 色彩反转 <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="显示与音频" data-search="ui_customizer_ax 界面定制 状态栏图标显隐、字号与字重、暗色模式与通知/铃声/闹钟音效选择，全部可逆 状态栏 · 字体 · 暗色 · 音效 免root界面定制 状态栏系统图标逐项显隐icon_blacklist 字号font_scale与字重 高对比文字 暗色模式ui_night_mode 扫描设备已索引音频设为通知音/来电铃声/闹钟音 电量百分比与时钟秒 一键回滚 icon_blacklist font_scale ui_night_mode 音效选择 显示与音频" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/ui_customizer_ax.zip" target="_blank" rel="noopener" aria-label="下载 ui_customizer_ax.zip">
+            <span class="row-idx">03.04</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f472b6"></span><b>ui_customizer_ax</b><small>界面定制</small></span>
+            <span class="row-sum">状态栏图标显隐、字号与字重、暗色模式与通知/铃声/闹钟音效选择，全部可逆</span>
+            <span class="row-chips">icon_blacklist <span class="chip-sep">·</span> font_scale <span class="chip-sep">·</span> ui_night_mode <span class="chip-sep">·</span> 音效选择</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <article class="cat-group" data-cat="应用管理" id="cat-4">
+        <header class="cat-head">
+          <span class="cat-num">04</span>
+          <div class="cat-title">
+            <h3>应用管理 <span class="cat-en">Applications</span></h3>
+            <p>导出、备份、冻结与通知管控，关键系统组件受保护名单约束。</p>
+          </div>
+          <span class="cat-count">07 / 39</span>
+        </header>
+        <div class="rows">
+          <a class="row" data-cat="应用管理" data-search="apk_manager_ax apk 提取与权限审计 导出已安装 apk、审计危险权限、查看应用清单（系统应用卸载需 root） 导出 apk · 权限审计 · 应用清单 免root应用管理 pm path导出已安装apk到sdcard 危险权限审计与全量扫描 应用清单与版本体积 单个应用卸载 系统应用与关键组件拒绝操作 pm path 权限审计 批量导出 只读安全 应用管理" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/apk_manager_ax.zip" target="_blank" rel="noopener" aria-label="下载 apk_manager_ax.zip">
+            <span class="row-idx">04.01</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#22d3ee"></span><b>apk_manager_ax</b><small>APK 提取与权限审计</small></span>
+            <span class="row-sum">导出已安装 APK、审计危险权限、查看应用清单（系统应用卸载需 root）</span>
+            <span class="row-chips">pm path <span class="chip-sep">·</span> 权限审计 <span class="chip-sep">·</span> 批量导出 <span class="chip-sep">·</span> 只读安全</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="应用管理" data-search="app_backup_ax 应用备份与恢复 备份 apk 与公共存储数据，恢复时重新安装并还原（私有数据需 root） apk + 公共数据备份 · 一键恢复 免root应用备份 导出apk本体 备份sdcard/android/data|media|obb公共数据 保存版本元数据 支持单应用与全量备份 恢复时重新安装并还原数据 如实说明私有数据限制 pm path tar 打包 单应用/全量 可恢复 应用管理" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/app_backup_ax.zip" target="_blank" rel="noopener" aria-label="下载 app_backup_ax.zip">
+            <span class="row-idx">04.02</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#60a5fa"></span><b>app_backup_ax</b><small>应用备份与恢复</small></span>
+            <span class="row-sum">备份 APK 与公共存储数据，恢复时重新安装并还原（私有数据需 root）</span>
+            <span class="row-chips">pm path <span class="chip-sep">·</span> tar 打包 <span class="chip-sep">·</span> 单应用/全量 <span class="chip-sep">·</span> 可恢复</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="应用管理" data-search="app_freeze_ax 预装冗余冻结 扫描并冻结厂商/运营商预装与广告上报组件，关键系统组件受保护 可扫描 · 可冻结 · 可恢复 · 关键组件受保护 免root精简系统 扫描匹配预装冗余与广告上报组件 pm disable-user可逆冻结 内置关键组件保护名单 三档深度/轻度/原厂 一键恢复不删除任何文件 pm disable-user 保护名单 可逆 不卸载 应用管理" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/app_freeze_ax.zip" target="_blank" rel="noopener" aria-label="下载 app_freeze_ax.zip">
+            <span class="row-idx">04.03</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#34d399"></span><b>app_freeze_ax</b><small>预装冗余冻结</small></span>
+            <span class="row-sum">扫描并冻结厂商/运营商预装与广告上报组件，关键系统组件受保护</span>
+            <span class="row-chips">pm disable-user <span class="chip-sep">·</span> 保护名单 <span class="chip-sep">·</span> 可逆 <span class="chip-sep">·</span> 不卸载</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="应用管理" data-search="boot_control_ax 开机自启管控 组件级停用 boot_completed 接收器，应用仍可手动打开，可一键恢复 组件级停用 · 可手动打开 · 白名单豁免 免root自启管理 query-intent-receivers扫描开机广播接收器 组件级pm disable-user停用 不影响手动启动 通讯应用白名单豁免 三档激进控制/智能管理/全部放行 query-intent-receivers 组件级 白名单 可恢复 应用管理" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/boot_control_ax.zip" target="_blank" rel="noopener" aria-label="下载 boot_control_ax.zip">
+            <span class="row-idx">04.04</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f472b6"></span><b>boot_control_ax</b><small>开机自启管控</small></span>
+            <span class="row-sum">组件级停用 BOOT_COMPLETED 接收器，应用仍可手动打开，可一键恢复</span>
+            <span class="row-chips">query-intent-receivers <span class="chip-sep">·</span> 组件级 <span class="chip-sep">·</span> 白名单 <span class="chip-sep">·</span> 可恢复</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="应用管理" data-search="notification_control_ax 通知与免打扰 悬浮通知 / 免打扰 / 单应用通知权限批量管控，通讯应用豁免 悬浮通知 · 免打扰 · 单应用权限 · 白名单 免root通知管理 heads_up_notifications_enabled悬浮通知 cmd notification set_dnd免打扰 appops post_notification单应用权限(api33+) 通讯白名单豁免 三档专注模式/标准管理/全部开启 set_dnd post_notification api 33+ 白名单 应用管理" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/notification_control_ax.zip" target="_blank" rel="noopener" aria-label="下载 notification_control_ax.zip">
+            <span class="row-idx">04.05</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#c084fc"></span><b>notification_control_ax</b><small>通知与免打扰</small></span>
+            <span class="row-sum">悬浮通知 / 免打扰 / 单应用通知权限批量管控，通讯应用豁免</span>
+            <span class="row-chips">set_dnd <span class="chip-sep">·</span> POST_NOTIFICATION <span class="chip-sep">·</span> API 33+ <span class="chip-sep">·</span> 白名单</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="应用管理" data-search="process_guard_ax 进程查看与清理 进程占用排行、按 pid/包名结束进程、降低回收概率（锁定 oom 需 root） 进程排行 · 结束进程 · 降低回收概率 免root进程管理 ps查看进程内存占用排行 按pid或包名结束进程 系统关键进程拒绝操作 standby bucket降低回收概率 三档激进清理/温和清理/仅诊断 ps 排行 am kill 关键进程保护 oom 说明 应用管理" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/process_guard_ax.zip" target="_blank" rel="noopener" aria-label="下载 process_guard_ax.zip">
+            <span class="row-idx">04.06</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f87171"></span><b>process_guard_ax</b><small>进程查看与清理</small></span>
+            <span class="row-sum">进程占用排行、按 PID/包名结束进程、降低回收概率（锁定 OOM 需 root）</span>
+            <span class="row-chips">ps 排行 <span class="chip-sep">·</span> am kill <span class="chip-sep">·</span> 关键进程保护 <span class="chip-sep">·</span> OOM 说明</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="应用管理" data-search="storage_cleaner_ax 存储空间清理 缓存回收、临时文件清理与占用分析（私有缓存需 root，已说明） 缓存回收 · 临时文件 · 占用分析 免root空间清理 pm trim-caches回收应用缓存 清理data/local/tmp与缩略图 下载临时文件与日志缓冲区 占用分析列出最大目录 三档深度/轻度/仅分析 实时空间显示 trim-caches 占用分析 日志清理 只读分析 应用管理" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/storage_cleaner_ax.zip" target="_blank" rel="noopener" aria-label="下载 storage_cleaner_ax.zip">
+            <span class="row-idx">04.07</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f59e0b"></span><b>storage_cleaner_ax</b><small>存储空间清理</small></span>
+            <span class="row-sum">缓存回收、临时文件清理与占用分析（私有缓存需 root，已说明）</span>
+            <span class="row-chips">trim-caches <span class="chip-sep">·</span> 占用分析 <span class="chip-sep">·</span> 日志清理 <span class="chip-sep">·</span> 只读分析</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <article class="cat-group" data-cat="系统工具" id="cat-5">
+        <header class="cat-head">
+          <span class="cat-num">05</span>
+          <div class="cat-title">
+            <h3>系统工具 <span class="cat-en">System Tools</span></h3>
+            <p>截图、日志、仪表盘、OTA 开关与游戏环境准备。</p>
+          </div>
+          <span class="cat-count">06 / 39</span>
+        </header>
+        <div class="rows">
+          <a class="row" data-cat="系统工具" data-search="adb_toolbox_ax adb 常用工具箱 截图、录屏、dpi/分辨率、网络开关、重启 systemui 与设备信息 截图 · 录屏 · dpi · 网络开关 · 设备信息 免root工具箱 screencap截图 screenrecord录屏10秒 wm density与size调整及恢复 svc wifi/data/nfc/power开关 重启systemui 设备信息查看 全部使用系统内置命令 screencap screenrecord wm svc 系统工具" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/adb_toolbox_ax.zip" target="_blank" rel="noopener" aria-label="下载 adb_toolbox_ax.zip">
+            <span class="row-idx">05.01</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#4ade80"></span><b>adb_toolbox_ax</b><small>ADB 常用工具箱</small></span>
+            <span class="row-sum">截图、录屏、DPI/分辨率、网络开关、重启 SystemUI 与设备信息</span>
+            <span class="row-chips">screencap <span class="chip-sep">·</span> screenrecord <span class="chip-sep">·</span> wm <span class="chip-sep">·</span> svc</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统工具" data-search="game_toolbox_ax 游戏场景工具箱 为游戏准备运行环境：高性能调度、节流、免打扰、释放内存（画质由游戏决定） 高性能调度 · 免打扰 · 释放内存 · 温控 免root游戏模式 固定高性能调度(api30+) 温控节流覆盖 游戏免打扰dnd 释放后台内存 锁定旋转与高刷 四档极致性能/均衡游戏/轻度省电/温控静音 一键退出恢复 fixed perf mode dnd 温控覆盖 一键恢复 系统工具" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/game_toolbox_ax.zip" target="_blank" rel="noopener" aria-label="下载 game_toolbox_ax.zip">
+            <span class="row-idx">05.02</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#fb7185"></span><b>game_toolbox_ax</b><small>游戏场景工具箱</small></span>
+            <span class="row-sum">为游戏准备运行环境：高性能调度、节流、免打扰、释放内存（画质由游戏决定）</span>
+            <span class="row-chips">fixed perf mode <span class="chip-sep">·</span> DND <span class="chip-sep">·</span> 温控覆盖 <span class="chip-sep">·</span> 一键恢复</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统工具" data-search="gps_optimizer_ax 定位模式与辅助定位 定位模式、定位源与扫描辅助开关（gps 更新频率需 root，已说明） 定位模式 · 定位源 · 扫描辅助 免root定位管理 location_mode定位模式 location_providers_allowed定位源 wi-fi与蓝牙扫描辅助定位 三档高精度导航/均衡日常/省电低功耗 实时定位状态与最近定位信息 location_mode providers 扫描辅助 可回滚 系统工具" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/gps_optimizer_ax.zip" target="_blank" rel="noopener" aria-label="下载 gps_optimizer_ax.zip">
+            <span class="row-idx">05.03</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#34d399"></span><b>gps_optimizer_ax</b><small>定位模式与辅助定位</small></span>
+            <span class="row-sum">定位模式、定位源与扫描辅助开关（GPS 更新频率需 root，已说明）</span>
+            <span class="row-chips">location_mode <span class="chip-sep">·</span> providers <span class="chip-sep">·</span> 扫描辅助 <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统工具" data-search="logcat_toolbox_ax 日志查看与导出 按级别/标签/关键词过滤日志，导出日志与系统诊断信息 过滤 · 导出 · 诊断包 · 清空缓冲 免root日志工具 读取最近日志与错误级别过滤 按标签或关键词过滤 清空全部日志缓冲区 导出完整日志到sdcard 生成系统诊断信息包 已导出文件列表 logcat 标签过滤 导出文件 诊断包 系统工具" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/logcat_toolbox_ax.zip" target="_blank" rel="noopener" aria-label="下载 logcat_toolbox_ax.zip">
+            <span class="row-idx">05.04</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#818cf8"></span><b>logcat_toolbox_ax</b><small>日志查看与导出</small></span>
+            <span class="row-sum">按级别/标签/关键词过滤日志，导出日志与系统诊断信息</span>
+            <span class="row-chips">logcat <span class="chip-sep">·</span> 标签过滤 <span class="chip-sep">·</span> 导出文件 <span class="chip-sep">·</span> 诊断包</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统工具" data-search="ota_guard_ax ota 升级阻断 扫描并停用系统与厂商的 ota / fota 更新组件，可随时恢复 扫描更新组件 · 可逆停用 · 一键放行 免root阻断系统升级 扫描匹配ota/fota/更新服务包名 pm disable-user可逆停用 gms系统更新组件级停用 内置关键组件保护 三档全面阻断/轻度拦截/临时放行 pm disable-user gms 组件级 保护名单 可逆 系统工具" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/ota_guard_ax.zip" target="_blank" rel="noopener" aria-label="下载 ota_guard_ax.zip">
+            <span class="row-idx">05.05</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f87171"></span><b>ota_guard_ax</b><small>OTA 升级阻断</small></span>
+            <span class="row-sum">扫描并停用系统与厂商的 OTA / FOTA 更新组件，可随时恢复</span>
+            <span class="row-chips">pm disable-user <span class="chip-sep">·</span> GMS 组件级 <span class="chip-sep">·</span> 保护名单 <span class="chip-sep">·</span> 可逆</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="系统工具" data-search="system_monitor_ax 实时系统监控 cpu / 内存 / 电池 / 存储 / 网络速率实时仪表盘，含截图与缓存回收 cpu · 内存 · 电池 · 存储 · 网络速率 实时仪表盘 cpu占用率 内存占用 电池电量温度电流 存储空间 网络上下行速率 自动刷新 一键截图/回收缓存/重启systemui 纯只读采集 /proc 采样 dumpsys 3s 刷新 只读安全 系统工具" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/system_monitor_ax.zip" target="_blank" rel="noopener" aria-label="下载 system_monitor_ax.zip">
+            <span class="row-idx">05.06</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#22d3ee"></span><b>system_monitor_ax</b><small>实时系统监控</small></span>
+            <span class="row-sum">CPU / 内存 / 电池 / 存储 / 网络速率实时仪表盘，含截图与缓存回收</span>
+            <span class="row-chips">/proc 采样 <span class="chip-sep">·</span> dumpsys <span class="chip-sep">·</span> 3s 刷新 <span class="chip-sep">·</span> 只读安全</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <article class="cat-group" data-cat="扩展插件" id="cat-6">
+        <header class="cat-head">
+          <span class="cat-num">06</span>
+          <div class="cat-title">
+            <h3>扩展插件 <span class="cat-en">Extensions</span></h3>
+            <p>待机分组、广告拦截、AOT 编译与界面微调的组合玩法。</p>
+          </div>
+          <span class="cat-count">04 / 39</span>
+        </header>
+        <div class="rows">
+          <a class="row" data-cat="扩展插件" data-search="ad_block_ax 广告与追踪拦截 过滤型私有 dns 拦截 + 停用广告追踪组件（hosts 需 root，已说明） 私有 dns 拦截 · 组件停用 · 可自定义 免root广告拦截 过滤型私有dns(dot)系统级域名拦截 停用厂商与广告sdk组件 覆盖广告追踪域名 三档强效/轻度/原厂 支持自定义dns 扫描广告组件状态 dot 拦截 组件停用 自定义 dns 可逆 扩展插件" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/ad_block_ax.zip" target="_blank" rel="noopener" aria-label="下载 ad_block_ax.zip">
+            <span class="row-idx">06.01</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f472b6"></span><b>ad_block_ax</b><small>广告与追踪拦截</small></span>
+            <span class="row-sum">过滤型私有 DNS 拦截 + 停用广告追踪组件（hosts 需 root，已说明）</span>
+            <span class="row-chips">DoT 拦截 <span class="chip-sep">·</span> 组件停用 <span class="chip-sep">·</span> 自定义 DNS <span class="chip-sep">·</span> 可逆</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="扩展插件" data-search="background_optimize_ax 后台活动管控 待机分组、后台运行与唤醒锁管控，通讯应用白名单豁免 待机分组 · 后台运行 · 唤醒锁 · 白名单 免root后台管控 am set-standby-bucket待机分组 appops run_in_background/run_any_in_background/wake_lock 通讯应用白名单豁免 三档激进/均衡/宽松 查看应用分组与唤醒锁持有情况 standby bucket wake_lock 白名单 可回滚 扩展插件" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/background_optimize_ax.zip" target="_blank" rel="noopener" aria-label="下载 background_optimize_ax.zip">
+            <span class="row-idx">06.02</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#a78bfa"></span><b>background_optimize_ax</b><small>后台活动管控</small></span>
+            <span class="row-sum">待机分组、后台运行与唤醒锁管控，通讯应用白名单豁免</span>
+            <span class="row-chips">standby bucket <span class="chip-sep">·</span> WAKE_LOCK <span class="chip-sep">·</span> 白名单 <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="扩展插件" data-search="game_gpu_tune_ax 游戏专项优化 识别已安装游戏并做 aot 编译与豁免，配合刷新率与温控策略 自动识别游戏 · aot 编译 · 单独优化 免root游戏优化 自动识别已安装游戏 cmd package compile speed模式aot编译 活跃分组与唤醒锁豁免 全局刷新率与温控策略配合 支持指定包名单独优化 speed 编译 自动识别 刷新率 温控 扩展插件" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/game_gpu_tune_ax.zip" target="_blank" rel="noopener" aria-label="下载 game_gpu_tune_ax.zip">
+            <span class="row-idx">06.03</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#f97316"></span><b>game_gpu_tune_ax</b><small>游戏专项优化</small></span>
+            <span class="row-sum">识别已安装游戏并做 AOT 编译与豁免，配合刷新率与温控策略</span>
+            <span class="row-chips">speed 编译 <span class="chip-sep">·</span> 自动识别 <span class="chip-sep">·</span> 刷新率 <span class="chip-sep">·</span> 温控</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="扩展插件" data-search="system_ui_tweak_ax 系统界面微调 沉浸全屏、显示密度、导航栏布局与状态栏微调，全部可逆 沉浸全屏 · 显示密度 · 导航栏 · 状态栏 免root界面微调 policy_control沉浸全屏 wm density显示密度与分辨率 sysui_nav_bar导航栏布局 状态栏电量百分比 快捷开关列数 三档沉浸/紧凑/原生 一键恢复默认 immersive wm density nav_bar 可回滚 扩展插件" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/system_ui_tweak_ax.zip" target="_blank" rel="noopener" aria-label="下载 system_ui_tweak_ax.zip">
+            <span class="row-idx">06.04</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#38bdf8"></span><b>system_ui_tweak_ax</b><small>系统界面微调</small></span>
+            <span class="row-sum">沉浸全屏、显示密度、导航栏布局与状态栏微调，全部可逆</span>
+            <span class="row-chips">immersive <span class="chip-sep">·</span> wm density <span class="chip-sep">·</span> nav_bar <span class="chip-sep">·</span> 可回滚</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+      <article class="cat-group" data-cat="新增玩法" id="cat-7">
+        <header class="cat-head">
+          <span class="cat-num">07</span>
+          <div class="cat-title">
+            <h3>新增玩法 <span class="cat-en">New Playground</span></h3>
+            <p>appops 单项授权、简易自动化、只读信息与流量统计。</p>
+          </div>
+          <span class="cat-count">07 / 39</span>
+        </header>
+        <div class="rows">
+          <a class="row" data-cat="新增玩法" data-search="app_ops_manager_ax 应用行为精细管控 基于 appops 对单个应用的单项操作授权进行查询、拒绝与恢复 appops 查询 · 单项拒绝 · 一键重置 免root权限管控 appops get查询应用全部操作授权状态 appops set按操作名单独拒绝或允许 支持一键重置为默认 系统关键组件拒绝操作 含常用操作名速查表 appops 单项管控 操作名速查 可重置 新增玩法" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/app_ops_manager_ax.zip" target="_blank" rel="noopener" aria-label="下载 app_ops_manager_ax.zip">
+            <span class="row-idx">07.01</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#34d399"></span><b>app_ops_manager_ax</b><small>应用行为精细管控</small></span>
+            <span class="row-sum">基于 appops 对单个应用的单项操作授权进行查询、拒绝与恢复</span>
+            <span class="row-chips">appops <span class="chip-sep">·</span> 单项管控 <span class="chip-sep">·</span> 操作名速查 <span class="chip-sep">·</span> 可重置</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="新增玩法" data-search="auto_input_ax 输入与手势自动化 文本输入、按键事件、坐标点击与滑动，实现免 root 的简易自动化 文本 · 按键 · 点击 · 滑动 免root自动化 input text文本输入 input keyevent按键事件(主页/返回/最近/电源/音量/静音/菜单/截图) input tap坐标点击 input swipe滑动手势 支持自定义按键与坐标 查看屏幕分辨率辅助定位 input text keyevent tap/swipe 自定义 新增玩法" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/auto_input_ax.zip" target="_blank" rel="noopener" aria-label="下载 auto_input_ax.zip">
+            <span class="row-idx">07.02</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#a78bfa"></span><b>auto_input_ax</b><small>输入与手势自动化</small></span>
+            <span class="row-sum">文本输入、按键事件、坐标点击与滑动，实现免 root 的简易自动化</span>
+            <span class="row-chips">input text <span class="chip-sep">·</span> keyevent <span class="chip-sep">·</span> tap/swipe <span class="chip-sep">·</span> 自定义</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="新增玩法" data-search="battery_guardian_ax 电池守护 省电阈值、自适应电池、唤醒锁与待机分组组合的续航方案 省电阈值 · 唤醒锁 · 待机分组 · 耗电排行 免root电池守护 low_power_trigger_level省电触发阈值 自适应电池与缓存进程冻结器 待机分组与唤醒锁管控 实时电量温度电压与健康度 耗电排行与唤醒锁诊断 三档长续航/均衡/性能 low_power wake_lock batterystats 白名单 新增玩法" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/battery_guardian_ax.zip" target="_blank" rel="noopener" aria-label="下载 battery_guardian_ax.zip">
+            <span class="row-idx">07.03</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#4ade80"></span><b>battery_guardian_ax</b><small>电池守护</small></span>
+            <span class="row-sum">省电阈值、自适应电池、唤醒锁与待机分组组合的续航方案</span>
+            <span class="row-chips">low_power <span class="chip-sep">·</span> WAKE_LOCK <span class="chip-sep">·</span> batterystats <span class="chip-sep">·</span> 白名单</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="新增玩法" data-search="device_info_ax 设备信息总览 只读汇总机型、系统、硬件、电池与运行环境信息，可导出存档 全量只读 · 硬件汇总 · 可导出存档 免root设备信息 机型系统硬件电池存储传感器系统特性全量只读汇总 显示cpu平台核心数与abi 内存屏幕与运行状态 支持导出为文本文件 不修改任何系统设置 只读 getprop 传感器 导出 新增玩法" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/device_info_ax.zip" target="_blank" rel="noopener" aria-label="下载 device_info_ax.zip">
+            <span class="row-idx">07.04</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#22d3ee"></span><b>device_info_ax</b><small>设备信息总览</small></span>
+            <span class="row-sum">只读汇总机型、系统、硬件、电池与运行环境信息，可导出存档</span>
+            <span class="row-chips">只读 <span class="chip-sep">·</span> getprop <span class="chip-sep">·</span> 传感器 <span class="chip-sep">·</span> 导出</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="新增玩法" data-search="quick_settings_ax 快捷开关面板 wi-fi / 数据 / 蓝牙 / nfc / 飞行模式 / 旋转等系统开关集中控制 系统开关 · 实时状态 · 集中控制 免root快捷开关 svc命令直接开关wi-fi移动数据蓝牙nfc 飞行模式广播控制 自动亮度与自动旋转 实时显示各开关状态 全部使用系统内置接口 svc 飞行模式 自动旋转 实时状态 新增玩法" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/quick_settings_ax.zip" target="_blank" rel="noopener" aria-label="下载 quick_settings_ax.zip">
+            <span class="row-idx">07.05</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#4ade80"></span><b>quick_settings_ax</b><small>快捷开关面板</small></span>
+            <span class="row-sum">Wi-Fi / 数据 / 蓝牙 / NFC / 飞行模式 / 旋转等系统开关集中控制</span>
+            <span class="row-chips">svc <span class="chip-sep">·</span> 飞行模式 <span class="chip-sep">·</span> 自动旋转 <span class="chip-sep">·</span> 实时状态</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="新增玩法" data-search="thermal_monitor_ax 温度与节流监控 读取真实温区温度与节流状态，支持手动覆盖节流档位 温区温度 · 节流状态 · 手动覆盖 免root温控监控 dumpsys thermalservice节流状态 读取全部温区真实温度 电池温度与热状态等级 手动覆盖节流档位0-6 四档系统托管/禁用节流/轻度降温/强力降温 thermalservice 温区读取 节流覆盖 实时刷新 新增玩法" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/thermal_monitor_ax.zip" target="_blank" rel="noopener" aria-label="下载 thermal_monitor_ax.zip">
+            <span class="row-idx">07.06</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#fb923c"></span><b>thermal_monitor_ax</b><small>温度与节流监控</small></span>
+            <span class="row-sum">读取真实温区温度与节流状态，支持手动覆盖节流档位</span>
+            <span class="row-chips">thermalservice <span class="chip-sep">·</span> 温区读取 <span class="chip-sep">·</span> 节流覆盖 <span class="chip-sep">·</span> 实时刷新</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="row" data-cat="新增玩法" data-search="traffic_stats_ax 流量统计 接口级流量统计、实时速率与按 uid 用量排行（统计无法重置） 接口统计 · 实时速率 · 按应用排行 免root流量统计 proc/net/dev接口级收发字节 dumpsys netstats按uid用量排行 2秒采样实时速率 wi-fi与移动数据分别统计 全部为只读采集 /proc/net/dev netstats 实时速率 只读 新增玩法" href="https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/traffic_stats_ax.zip" target="_blank" rel="noopener" aria-label="下载 traffic_stats_ax.zip">
+            <span class="row-idx">07.07</span>
+            <span class="row-name"><span class="row-dot" style="--dot:#60a5fa"></span><b>traffic_stats_ax</b><small>流量统计</small></span>
+            <span class="row-sum">接口级流量统计、实时速率与按 UID 用量排行（统计无法重置）</span>
+            <span class="row-chips">/proc/net/dev <span class="chip-sep">·</span> netstats <span class="chip-sep">·</span> 实时速率 <span class="chip-sep">·</span> 只读</span>
+            <span class="row-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </article>
+    </div>
+    <div id="emptyState" class="empty-state" hidden>没有匹配的插件。<button type="button" id="resetAll">清除筛选</button></div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section id="principles" class="section wrap" aria-labelledby="principles-title">
+    <div class="sec-head">
+      <div class="sec-kicker"><span>03</span><span class="sec-line"></span><span>HOW IT WORKS</span></div>
+      <h2 id="principles-title">不伪装 <em>root</em> 能力。</h2>
+    </div>
+    <div class="principle-grid">
+      <div class="principle-left">
+        <blockquote><span class="q-line">让每一次写入都<em>可验证</em>，</span><span class="q-line">让每一次改动都<em>可撤销</em>。</span></blockquote>
+        <ol class="principle-list">
+          <li><span class="p-num">I</span><div><h3>真实接口</h3><p>用 <code>cmd power</code>、<code>device_config</code>、<code>settings</code> 等官方 shell 级接口，取代无人读取的自造属性。</p></div></li>
+          <li><span class="p-num">II</span><div><h3>回读校验</h3><p>每次写入后重新读取，被系统拒绝时如实提示，而不是假装成功。</p></div></li>
+          <li><span class="p-num">III</span><div><h3>回滚日志</h3><p>改动前的原值写入 <code>.state/journal.tsv</code>，一键精确还原；卸载插件前自动回滚。</p></div></li>
+          <li><span class="p-num">IV</span><div><h3>开机自恢复</h3><p><code>service.sh</code> 在 BOOT_COMPLETED 后重放上次档位，无需每次重启手动重设。</p></div></li>
+        </ol>
+      </div>
+      <div class="principle-right">
+        <div class="tree-card">
+          <div class="tree-head"><span>目录结构 / STRUCTURE</span><span>39 × 2 FILES</span></div>
+<pre class="tree">
+Axmanager-modle/
+├── common/                 共享层
+│   ├── axcore.sh           写入 · 回读 · 回滚 · JSON
+│   ├── dispatch.sh         命令分发器
+│   ├── webroot/            Material 3 设计系统
+│   └── templates/          生命周期脚本模板
+├── plugins/
+│   └── &lt;plugin_id&gt;/
+│       ├── plugin.json     元数据 + WebUI 声明
+│       └── api.sh          业务逻辑
+├── tools/
+│   ├── build.mjs           校验 → 构建 → 打包
+│   ├── check.sh            静态校验
+│   └── gen-readme.mjs      生成插件清单
+└── releases/               可直接刷入的 zip
+</pre>
+          <div class="tree-foot">运行时 BusyBox ash · 纯 POSIX sh · 强制 UNIX LF · WebUI 由 ksu.exec 桥接</div>
+        </div>
+        <p class="principle-caption">38 份重复 HTML 收敛为一套 Material 3 Expressive 设计系统与声明式渲染引擎；构建器在打包前校验 id、档位分支、动词与状态实现，不合规直接报错退出。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- START -->
+  <section id="start" class="section wrap" aria-labelledby="start-title">
+    <div class="sec-head">
+      <div class="sec-kicker"><span>04</span><span class="sec-line"></span><span>GET STARTED</span></div>
+      <h2 id="start-title">四步，<em>开始使用</em>。</h2>
+    </div>
+    <ol class="steps">
+      <li><span class="step-num">01</span><h3>安装 AxManager</h3><p>完成 ADB 授权，确认插件环境为独立 Shell 模式。</p></li>
+      <li><span class="step-num">02</span><h3>下载插件 zip</h3><p>在上方索引点击模块名，或到 Releases 一次性获取全部。</p></li>
+      <li><span class="step-num">03</span><h3>导入</h3><p>AxManager → 插件 → 导入，选择 zip。</p></li>
+      <li><span class="step-num">04</span><h3>应用档位</h3><p>打开 WebUI，选档位后应用。改动记录在 <code>.state/journal.tsv</code>，点「一键回滚」即可还原。</p></li>
+    </ol>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://github.com/abysssnare/Axmanager-modle/releases/latest" target="_blank" rel="noopener">前往 Releases 下载全部 <span aria-hidden="true">↗</span></a>
+      <a class="btn-text" href="https://github.com/abysssnare/Axmanager-modle#readme" target="_blank" rel="noopener">阅读完整文档 <span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-wordmark">AX<span>/</span>MANAGER</div>
+    <div class="foot-grid">
+      <div><span class="foot-label">PROJECT</span><p>39 个免 Root 系统工具插件<br>ADB Shell · Material 3 WebUI</p></div>
+      <div><span class="foot-label">LINKS</span><p><a href="https://github.com/abysssnare/Axmanager-modle" target="_blank" rel="noopener">GitHub 仓库 ↗</a><br><a href="https://github.com/abysssnare/Axmanager-modle/releases/latest" target="_blank" rel="noopener">Releases ↗</a><br><a href="https://github.com/abysssnare/Axmanager-modle#readme" target="_blank" rel="noopener">README ↗</a></p></div>
+      <div><span class="foot-label">DEVELOPER</span><p>MJH · @AceGuru-mjh<br>MIT License</p></div>
+      <div><span class="foot-label">VERSION</span><p>v2.1.0 · 2026<br>39 plugins · 7 categories</p></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 MJH · MIT LICENSE</span>
+      <span>BUILT FOR AXMANAGER</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
