@@ -270,6 +270,41 @@ ax_status() {
     ax_json_end
 }
 
+# ---------------------------------------------------------------------------
+# 导出：生成可粘贴到 issue / COMPATIBILITY.md 的 Markdown 段落
+# ---------------------------------------------------------------------------
+_p_prop() { getprop "$1" 2>/dev/null | tr -d '\r' | head -1; }
+
+_device_line() {
+    _brand=$(_p_prop ro.product.brand)
+    _model=$(_p_prop ro.product.model)
+    _rel=$(_p_prop ro.build.version.release)
+    _sdk=$(ax_api)
+    _rom=$(_p_prop ro.build.display.id)
+    [ "$(ax_uid)" = "0" ] && _mode=root || _mode=shell
+    printf '%s %s · Android %s (API %s) · %s · %s' \
+        "${_brand:-未知品牌}" "${_model:-未知机型}" "${_rel:-?}" "${_sdk:-?}" "$_mode" "${_rom:-未知 ROM}"
+}
+
+_export_report() {
+    if [ ! -f "$PROBE_OUT" ]; then
+        ax_warn "还没有探测记录，请先运行一次「开始探测」"
+        ax_result fail
+        return 1
+    fi
+    ax_head "兼容性报告（可复制）"
+    printf '### %s\n\n' "$(_device_line)"
+    printf '| 能力 | 结果 | 说明 |\n|------|------|------|\n'
+    awk -F'\t' '{
+        d = $4
+        gsub(/\|/, "\\|", d)
+        printf "| %s (`%s`) | %s | %s |\n", $2, $1, $3, d
+    }' "$PROBE_OUT"
+    printf '\n<sub>由 capability_probe_ax 生成；探测值已全部还原。</sub>\n'
+    ax_result ok
+    return 0
+}
+
 ax_custom() {
     case "$1" in
     probe)
@@ -282,7 +317,10 @@ ax_custom() {
         ax_result ok
         exit 0
         ;;
-    apply_profile_unused) ;;
+    export)
+        _export_report
+        exit $?
+        ;;
     esac
     return 1
 }

@@ -65,6 +65,8 @@
   分组改前记原值、改后写回，密度写完立即 `wm density reset`，音量按当前值写回。
 - 回归用例 `capability_probe_ax/probe` 走「探测 → 快照比对」，证明探测本身不留残渣。
 - 与 `COMPATIBILITY.md` 的分工：探针给本机结论，矩阵给跨版本记录。
+- 「导出报告」动词把结果输出为可直接粘贴的 Markdown：首行机型/Android/模式/ROM，
+  下接逐项四态表格，用于 issue 或填进 `COMPATIBILITY.md` 的机型列。
 
 ### 新增：与宿主（AxManager 3.0）的对接核对
 

@@ -258,6 +258,7 @@ fi
 
 if [ -z "$filter" ] || case "capability_probe" in *"$filter"*) true ;; *) false ;; esac; then
     run_custom capability_probe_ax probe
+    run_custom capability_probe_ax export
 fi
 
 echo ""
