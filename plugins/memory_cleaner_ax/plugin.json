@@ -1,8 +1,8 @@
 {
   "id": "memory_cleaner_ax",
   "name": "缓存回收与进程清理",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",
@@ -11,7 +11,12 @@
   "subtitle": "回收缓存 · 结束后台 · 清理临时文件",
   "accent": "#4ade80",
   "accent2": "#22c55e",
-  "chips": ["trim-caches", "am kill", "/data/local/tmp", "只读分析"],
+  "chips": [
+    "trim-caches",
+    "am kill",
+    "/data/local/tmp",
+    "只读分析"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,9 +31,25 @@
         "verb": "status",
         "interval": 4000,
         "fields": [
-          { "key": "used", "label": "内存占用", "unit": "%", "bar": true, "icon": "🧠" },
-          { "key": "avail", "label": "可用内存", "unit": "MB", "icon": "✅" },
-          { "key": "tmp", "label": "临时目录", "unit": "KB", "icon": "🗑" }
+          {
+            "key": "used",
+            "label": "内存占用",
+            "unit": "%",
+            "bar": true,
+            "icon": "🧠"
+          },
+          {
+            "key": "avail",
+            "label": "可用内存",
+            "unit": "MB",
+            "icon": "✅"
+          },
+          {
+            "key": "tmp",
+            "label": "临时目录",
+            "unit": "KB",
+            "icon": "🗑"
+          }
         ]
       },
       {
@@ -42,21 +63,34 @@
             "icon": "🧹",
             "title": "深度清理",
             "desc": "回收缓存、结束后台进程、删除临时文件",
-            "tags": ["trim-caches", "结束后台进程", "清理临时文件", "冻结器开启"]
+            "tags": [
+              "trim-caches",
+              "结束后台进程",
+              "清理临时文件",
+              "冻结器开启"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡清理",
             "desc": "回收缓存与临时文件，不结束任何进程",
-            "tags": ["trim-caches", "清理临时文件", "保留进程"]
+            "tags": [
+              "trim-caches",
+              "清理临时文件",
+              "保留进程"
+            ]
           },
           {
             "id": "analyze",
             "icon": "🔍",
             "title": "仅分析",
             "desc": "只读展示占用情况，不执行任何写入",
-            "tags": ["纯只读", "不改动系统", "查看占用明细"]
+            "tags": [
+              "纯只读",
+              "不改动系统",
+              "查看占用明细"
+            ]
           }
         ]
       },
@@ -64,9 +98,24 @@
         "type": "actions",
         "title": "单项执行",
         "items": [
-          { "icon": "♻️", "label": "回收缓存", "verb": "trim", "showLog": false },
-          { "icon": "⏹", "label": "结束后台", "verb": "killbg", "showLog": false },
-          { "icon": "🗑", "label": "清临时文件", "verb": "tmp", "showLog": false }
+          {
+            "icon": "♻️",
+            "label": "回收缓存",
+            "verb": "trim",
+            "showLog": false
+          },
+          {
+            "icon": "⏹",
+            "label": "结束后台",
+            "verb": "killbg",
+            "showLog": false
+          },
+          {
+            "icon": "🗑",
+            "label": "清临时文件",
+            "verb": "tmp",
+            "showLog": false
+          }
         ]
       }
     ]

@@ -1,8 +1,8 @@
 {
   "id": "ota_guard_ax",
   "name": "OTA 升级阻断",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统工具",
@@ -11,7 +11,12 @@
   "subtitle": "扫描更新组件 · 可逆停用 · 一键放行",
   "accent": "#f87171",
   "accent2": "#ef4444",
-  "chips": ["pm disable-user", "GMS 组件级", "保护名单", "可逆"],
+  "chips": [
+    "pm disable-user",
+    "GMS 组件级",
+    "保护名单",
+    "可逆"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,8 +31,16 @@
         "verb": "status",
         "interval": 15000,
         "fields": [
-          { "key": "total", "label": "发现更新组件", "icon": "🔍" },
-          { "key": "blocked", "label": "已阻断", "icon": "🚫" }
+          {
+            "key": "total",
+            "label": "发现更新组件",
+            "icon": "🔍"
+          },
+          {
+            "key": "blocked",
+            "label": "已阻断",
+            "icon": "🚫"
+          }
         ]
       },
       {
@@ -41,21 +54,34 @@
             "icon": "🚫",
             "title": "全面阻断",
             "desc": "停用全部匹配到的更新组件与 GMS 更新服务",
-            "tags": ["全部更新包名", "GMS 更新组件", "效果最强", "需手动检查更新"]
+            "tags": [
+              "全部更新包名",
+              "GMS 更新组件",
+              "效果最强",
+              "需手动检查更新"
+            ]
           },
           {
             "id": "light",
             "icon": "🛡",
             "title": "轻度拦截",
             "desc": "仅停用静默下载与自动安装相关组件",
-            "tags": ["仅自动更新", "保留手动检查", "推荐"]
+            "tags": [
+              "仅自动更新",
+              "保留手动检查",
+              "推荐"
+            ]
           },
           {
             "id": "allowall",
             "icon": "✅",
             "title": "临时放行",
             "desc": "重新启用此前被停用的全部更新组件",
-            "tags": ["启用全部", "恢复官方更新", "清空阻断记录"]
+            "tags": [
+              "启用全部",
+              "恢复官方更新",
+              "清空阻断记录"
+            ]
           }
         ]
       },

@@ -1,8 +1,8 @@
 {
   "id": "sensor_tuner_ax",
   "name": "传感器功能与体感",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",
@@ -11,7 +11,12 @@
   "subtitle": "抬起亮屏 · 手势唤醒 · 自动旋转 · 传感器清单",
   "accent": "#2dd4bf",
   "accent2": "#14b8a6",
-  "chips": ["doze_pulse", "wake_gesture", "省电", "sensorservice"],
+  "chips": [
+    "doze_pulse",
+    "wake_gesture",
+    "省电",
+    "sensorservice"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,9 +31,21 @@
         "verb": "status",
         "interval": 10000,
         "fields": [
-          { "key": "count", "label": "传感器数量", "icon": "📡" },
-          { "key": "lift", "label": "抬起亮屏", "icon": "🤚" },
-          { "key": "rotate", "label": "自动旋转", "icon": "🔄" }
+          {
+            "key": "count",
+            "label": "传感器数量",
+            "icon": "📡"
+          },
+          {
+            "key": "lift",
+            "label": "抬起亮屏",
+            "icon": "🤚"
+          },
+          {
+            "key": "rotate",
+            "label": "自动旋转",
+            "icon": "🔄"
+          }
         ]
       },
       {
@@ -42,21 +59,36 @@
             "icon": "📡",
             "title": "功能全开",
             "desc": "启用全部体感功能与自动旋转",
-            "tags": ["抬起亮屏", "手势唤醒", "双击唤醒", "自动旋转", "耗电较高"]
+            "tags": [
+              "抬起亮屏",
+              "手势唤醒",
+              "双击唤醒",
+              "自动旋转",
+              "耗电较高"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "日常",
             "desc": "保留抬起亮屏与自动旋转，关闭手势唤醒",
-            "tags": ["抬起亮屏", "自动旋转", "关闭手势唤醒"]
+            "tags": [
+              "抬起亮屏",
+              "自动旋转",
+              "关闭手势唤醒"
+            ]
           },
           {
             "id": "saving",
             "icon": "🔋",
             "title": "省电",
             "desc": "关闭全部持续监听传感器的体感功能",
-            "tags": ["关闭环境显示", "关闭抬起亮屏", "关闭自动旋转", "最低待机耗电"]
+            "tags": [
+              "关闭环境显示",
+              "关闭抬起亮屏",
+              "关闭自动旋转",
+              "最低待机耗电"
+            ]
           }
         ]
       },
@@ -64,8 +96,16 @@
         "type": "actions",
         "title": "查看",
         "items": [
-          { "icon": "📡", "label": "传感器清单", "verb": "list" },
-          { "icon": "🔍", "label": "当前开关", "verb": "state" }
+          {
+            "icon": "📡",
+            "label": "传感器清单",
+            "verb": "list"
+          },
+          {
+            "icon": "🔍",
+            "label": "当前开关",
+            "verb": "state"
+          }
         ]
       }
     ]

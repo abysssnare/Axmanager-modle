@@ -1,8 +1,8 @@
 {
   "id": "app_backup_ax",
   "name": "应用备份与恢复",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "应用管理",
@@ -11,7 +11,12 @@
   "subtitle": "APK + 公共数据备份 · 一键恢复",
   "accent": "#60a5fa",
   "accent2": "#2563eb",
-  "chips": ["pm path", "tar 打包", "单应用/全量", "可恢复"],
+  "chips": [
+    "pm path",
+    "tar 打包",
+    "单应用/全量",
+    "可恢复"
+  ],
   "ui": {
     "apply": false,
     "revert": false,
@@ -27,9 +32,22 @@
         "verb": "status",
         "interval": 15000,
         "fields": [
-          { "key": "backups", "label": "已备份应用", "icon": "💾" },
-          { "key": "size", "label": "占用空间", "unit": "MB", "icon": "📦" },
-          { "key": "apps", "label": "第三方应用", "icon": "📱" }
+          {
+            "key": "backups",
+            "label": "已备份应用",
+            "icon": "💾"
+          },
+          {
+            "key": "size",
+            "label": "占用空间",
+            "unit": "MB",
+            "icon": "📦"
+          },
+          {
+            "key": "apps",
+            "label": "第三方应用",
+            "icon": "📱"
+          }
         ]
       },
       {
@@ -47,9 +65,24 @@
         "type": "actions",
         "title": "批量工具",
         "items": [
-          { "icon": "💾", "label": "备份全部应用", "verb": "backupall", "refresh": true },
-          { "icon": "📋", "label": "备份列表", "verb": "list" },
-          { "icon": "🗑", "label": "清空备份", "verb": "wipe", "confirm": "将删除 /sdcard/ax_backup 下的全部备份文件，此操作不可恢复。", "refresh": true }
+          {
+            "icon": "💾",
+            "label": "备份全部应用",
+            "verb": "backupall",
+            "refresh": true
+          },
+          {
+            "icon": "📋",
+            "label": "备份列表",
+            "verb": "list"
+          },
+          {
+            "icon": "🗑",
+            "label": "清空备份",
+            "verb": "wipe",
+            "confirm": "将删除 /sdcard/ax_backup 下的全部备份文件，此操作不可恢复。",
+            "refresh": true
+          }
         ]
       }
     ]

@@ -1,8 +1,8 @@
 {
   "id": "wifi_boost_ax",
   "name": "Wi-Fi 保持与扫描策略",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "网络优化",
@@ -11,7 +11,12 @@
   "subtitle": "息屏保持 · 关闭自动切网 · 扫描管控",
   "accent": "#34d399",
   "accent2": "#059669",
-  "chips": ["wifi_sleep_policy", "watchdog", "avoid_bad_wifi", "实时 RSSI"],
+  "chips": [
+    "wifi_sleep_policy",
+    "watchdog",
+    "avoid_bad_wifi",
+    "实时 RSSI"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,28 @@
         "verb": "status",
         "interval": 6000,
         "fields": [
-          { "key": "ssid", "label": "当前网络", "icon": "📶" },
-          { "key": "rssi", "label": "信号强度", "unit": "dBm", "icon": "📡" },
-          { "key": "speed", "label": "链路速率", "unit": "Mbps", "icon": "🚀" },
-          { "key": "sleep", "label": "息屏策略", "icon": "😴" }
+          {
+            "key": "ssid",
+            "label": "当前网络",
+            "icon": "📶"
+          },
+          {
+            "key": "rssi",
+            "label": "信号强度",
+            "unit": "dBm",
+            "icon": "📡"
+          },
+          {
+            "key": "speed",
+            "label": "链路速率",
+            "unit": "Mbps",
+            "icon": "🚀"
+          },
+          {
+            "key": "sleep",
+            "label": "息屏策略",
+            "icon": "😴"
+          }
         ]
       },
       {
@@ -43,21 +66,34 @@
             "icon": "🎮",
             "title": "极速稳定",
             "desc": "息屏保持 Wi-Fi，关闭自动切网与劣质网络检测",
-            "tags": ["息屏不停网", "关闭看门狗", "关闭劣质网络检测", "稳定优先"]
+            "tags": [
+              "息屏不停网",
+              "关闭看门狗",
+              "关闭劣质网络检测",
+              "稳定优先"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡日常",
             "desc": "系统默认策略，保留自动切网能力",
-            "tags": ["息屏可断网", "看门狗开启", "保留后台扫描"]
+            "tags": [
+              "息屏可断网",
+              "看门狗开启",
+              "保留后台扫描"
+            ]
           },
           {
             "id": "saving",
             "icon": "🔋",
             "title": "深度省电",
             "desc": "息屏断网，关闭全部 Wi-Fi 与蓝牙扫描",
-            "tags": ["息屏断网", "关闭全部扫描", "关闭可用网络提醒"]
+            "tags": [
+              "息屏断网",
+              "关闭全部扫描",
+              "关闭可用网络提醒"
+            ]
           }
         ]
       },
@@ -65,8 +101,16 @@
         "type": "actions",
         "title": "诊断",
         "items": [
-          { "icon": "📶", "label": "Wi-Fi 状态", "verb": "wifidump" },
-          { "icon": "🔍", "label": "已保存网络", "verb": "scans" }
+          {
+            "icon": "📶",
+            "label": "Wi-Fi 状态",
+            "verb": "wifidump"
+          },
+          {
+            "icon": "🔍",
+            "label": "已保存网络",
+            "verb": "scans"
+          }
         ]
       }
     ]

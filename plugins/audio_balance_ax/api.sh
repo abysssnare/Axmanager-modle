@@ -16,14 +16,7 @@ ax_init "$MODDIR"
 AX_DEFAULT_PROFILE=balanced
 
 _vol() {
-    if media volume --stream "$1" --set "$2" >/dev/null 2>&1; then
-        _ax_journal_add meta volume "stream$1" "$AX_NULL"
-        AX_TOUCHED=$((AX_TOUCHED + 1))
-        return 0
-    fi
-    ax_warn "stream $1 音量设置失败"
-    AX_SKIPPED=$((AX_SKIPPED + 1))
-    return 1
+    ax_volume "$1" "$2"
 }
 
 _gv() { media volume --get --stream "$1" 2>/dev/null | grep -oE '[0-9]+' | head -1; }

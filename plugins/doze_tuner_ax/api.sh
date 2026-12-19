@@ -43,26 +43,22 @@ _apply_bucket() {
     _n=0; _s=0
     for _p in $(_apps); do
         if _keep "$_p"; then
-            am set-standby-bucket "$_p" active >/dev/null 2>&1
+            ax_standby "$_p" active >/dev/null 2>&1
             _s=$((_s + 1))
             continue
         fi
-        am set-standby-bucket "$_p" "$1" >/dev/null 2>&1 && _n=$((_n + 1))
+        ax_standby "$_p" "$1" >/dev/null 2>&1 && _n=$((_n + 1))
     done
-    _ax_journal_add meta bucket "$AX_NULL" "$1"
-    AX_TOUCHED=$((AX_TOUCHED + 1))
-    ax_ok "已调整 $_n 个应用的待机分组为 $1（白名单豁免 $_s 个）"
+    ax_ok "已调整 $_n 个应用的待机分组为 $1（白名单豁免 $_s 个，可逐项回滚）"
 }
 
 _apply_op() {
     _n=0
     for _p in $(_apps); do
         _keep "$_p" && continue
-        appops set "$_p" "$1" "$2" >/dev/null 2>&1 && _n=$((_n + 1))
+        ax_appops "$_p" "$1" "$2" >/dev/null 2>&1 && _n=$((_n + 1))
     done
-    _ax_journal_add meta op "$1" "$2"
-    AX_TOUCHED=$((AX_TOUCHED + 1))
-    ax_ok "$1 = $2 已应用于 $_n 个应用"
+    ax_ok "$1 = $2 已应用于 $_n 个应用（可逐项回滚）"
 }
 
 apply_profile() {

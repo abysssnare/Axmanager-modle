@@ -4,7 +4,7 @@
 # -----------------------------------------------------------------------------
 # 由各插件的 scripts/api.sh 在定义完 apply_profile()（以及可选的 ax_custom()、
 # ax_status()）之后 source 引入，负责把 WebUI / action 按钮 / 开机服务传入的
-# 动词路由到具体实现，并统一处理回滚、档位记忆与错误码。
+# 动词路由到具体实现，并统一处理回滚、档位记忆与退出码。
 #
 # 支持的动词：
 #   apply <profile>  应用指定档位
@@ -14,6 +14,12 @@
 #   reapply          开机自恢复：静默重新应用上次档位
 #   status           输出 JSON 状态（由插件的 ax_status 提供）
 #   其它             交给插件的 ax_custom 处理
+#
+# v3 变更：
+#   · 切换档位前先回滚，但「同一档位重复应用」不再先清空再重写，
+#     避免把用户已生效的配置无谓地推回原值再写一遍；
+#   · 上一档位回滚不完整时中止本次应用（否则会留下半新半旧的状态）；
+#   · 结果统一由 ax_finish 的三态决定，退出码与结果行一致。
 # =============================================================================
 
 AX_VERB="${1:-action}"
@@ -30,20 +36,31 @@ _ax_apply() {
         exit 1
     fi
     ax_check_privilege
-    # 先回滚旧档位，确保不同档位之间不会互相污染残留
+
+    _cur=$(ax_profile_load)
     if [ -s "$AX_JOURNAL" ]; then
-        ax_step "清理上一档位的改动"
-        ax_revert_all
+        if [ "$_cur" = "$_p" ]; then
+            ax_info "档位未变化（$_p），在原基础上校准，不重复回滚"
+        else
+            ax_step "切换档位：先回滚 ${_cur:-上一档位} 的改动"
+            if ! ax_revert_all; then
+                ax_err "上一档位回滚未完成，已中止本次应用以避免状态混杂"
+                ax_result partial
+                exit 1
+            fi
+        fi
         AX_TOUCHED=0
         AX_FAILED=0
         AX_SKIPPED=0
     fi
-    apply_profile "$_p" || {
+
+    if ! apply_profile "$_p"; then
         ax_err "档位 $_p 不存在"
         ax_result fail
         exit 1
-    }
+    fi
     ax_finish "$_p"
+    exit $?
 }
 
 case "$AX_VERB" in
@@ -54,8 +71,12 @@ apply)
 
 revert)
     ax_head "回滚全部改动"
-    ax_revert_all
-    ax_result ok
+    if ax_revert_all; then
+        ax_result ok
+        exit 0
+    fi
+    ax_result partial
+    exit 1
     ;;
 
 current)
@@ -75,6 +96,7 @@ reapply)
     # 开机自恢复：此时日志中记录的是重启前的值，直接重放档位即可，
     # 不做 revert（重启后系统已自行重置，revert 会写回过期的旧值）
     rm -f "$AX_JOURNAL" 2>/dev/null
+    ax_check_privilege
     apply_profile "$_p" >/dev/null 2>&1
     ax_profile_save "$_p"
     ;;
@@ -97,7 +119,7 @@ status)
     fi
     if ax_has_func apply_profile && apply_profile "$AX_VERB"; then
         ax_finish "$AX_VERB"
-        exit 0
+        exit $?
     fi
     if ax_has_func ax_custom; then
         ax_err "未知指令：$AX_VERB"

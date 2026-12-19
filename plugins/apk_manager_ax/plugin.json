@@ -1,8 +1,8 @@
 {
   "id": "apk_manager_ax",
   "name": "APK 提取与权限审计",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "应用管理",
@@ -11,7 +11,12 @@
   "subtitle": "导出 APK · 权限审计 · 应用清单",
   "accent": "#22d3ee",
   "accent2": "#0891b2",
-  "chips": ["pm path", "权限审计", "批量导出", "只读安全"],
+  "chips": [
+    "pm path",
+    "权限审计",
+    "批量导出",
+    "只读安全"
+  ],
   "ui": {
     "apply": false,
     "revert": false,
@@ -27,8 +32,16 @@
         "verb": "status",
         "interval": 15000,
         "fields": [
-          { "key": "apps", "label": "第三方应用", "icon": "📱" },
-          { "key": "out", "label": "导出目录", "icon": "📂" }
+          {
+            "key": "apps",
+            "label": "第三方应用",
+            "icon": "📱"
+          },
+          {
+            "key": "out",
+            "label": "导出目录",
+            "icon": "📂"
+          }
         ]
       },
       {
@@ -46,9 +59,22 @@
         "type": "actions",
         "title": "批量工具",
         "items": [
-          { "icon": "📤", "label": "导出全部 APK", "verb": "exportall", "refresh": true },
-          { "icon": "🛡", "label": "危险权限扫描", "verb": "auditall" },
-          { "icon": "📋", "label": "应用清单", "verb": "list" }
+          {
+            "icon": "📤",
+            "label": "导出全部 APK",
+            "verb": "exportall",
+            "refresh": true
+          },
+          {
+            "icon": "🛡",
+            "label": "危险权限扫描",
+            "verb": "auditall"
+          },
+          {
+            "icon": "📋",
+            "label": "应用清单",
+            "verb": "list"
+          }
         ]
       }
     ]

@@ -24,15 +24,11 @@ _max_rate_hz() {
 }
 
 _set_rate() {
-    if settings put system peak_refresh_rate "$1" 2>/dev/null; then
-        _ax_journal_add setting system peak_refresh_rate "$AX_NULL"
-        settings put system min_refresh_rate "$2" 2>/dev/null
-        _ax_journal_add setting system min_refresh_rate "$AX_NULL"
-        AX_TOUCHED=$((AX_TOUCHED + 1))
+    if ax_set_system peak_refresh_rate "$1"; then
+        ax_set_system min_refresh_rate "$2"
         ax_ok "刷新率策略：峰值 ${1}Hz / 下限 ${2}Hz"
     else
         ax_warn "刷新率设置未被系统接受"
-        AX_FAILED=$((AX_FAILED + 1))
     fi
 }
 

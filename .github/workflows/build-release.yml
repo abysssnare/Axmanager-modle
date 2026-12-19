@@ -26,6 +26,9 @@ jobs:
   build:
     name: 构建并校验插件
     runs-on: ubuntu-latest
+    env:
+      # 固定构建时间戳，保证同一份源码产出字节一致的 zip
+      SOURCE_DATE_EPOCH: '1700000000'
     steps:
       - name: 检出代码
         uses: actions/checkout@v4
@@ -44,6 +47,16 @@ jobs:
       - name: 静态校验
         run: bash tools/check.sh
 
+      - name: 回归测试（回滚可逆性）
+        run: |
+          # 用文件状态替身模拟 settings/appops/pm/am/cmd/media/wm，逐用例验证
+          # 「应用档位 → 回滚 → 系统状态与运行前逐字节一致」。任何未记日志的
+          # 写入、写错原值、错拆日志字段都会在这里暴露。
+          bash tests/core.sh
+          bash tests/run.sh
+          node tests/ui-args.cjs
+          node tests/ui-cmd.cjs
+
       - name: 生成校验和与发布说明
         run: |
           cd releases
@@ -56,7 +69,8 @@ jobs:
             echo "- 插件数量：**$(node -p "JSON.parse(require('fs').readFileSync('dist/index.json','utf8')).count")**"
             echo "- 安装包数量：**$(ls -1 releases/*.zip | wc -l)**"
             echo ""
-            echo "静态校验已通过：POSIX 语法 / LF 换行 / 文件完整性 / zip 可解压"
+            echo "静态校验已通过：POSIX 语法 / LF 换行 / 文件完整性 / zip 可解压 / 版本单一数据源"
+            echo "回归测试已通过：apply→revert 状态逐字节复原（含 appops / 待机分组 / 音量 / 密度 / 温控）"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 上传构建产物

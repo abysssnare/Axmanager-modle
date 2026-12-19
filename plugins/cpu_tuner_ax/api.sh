@@ -28,15 +28,7 @@ AX_DEFAULT_PROFILE=balanced
 # 高性能模式：Android 11+ 提供的官方接口，会把任务固定到大核并抬高调度下限
 # ---------------------------------------------------------------------------
 _perf_mode() {
-    ax_need_api 30 "固定高性能模式" || return 1
-    if cmd power set-fixed-performance-mode-enabled "$1" >/dev/null 2>&1; then
-        _ax_journal_add cmd "power-fixed-perf" '-' false
-        AX_TOUCHED=$((AX_TOUCHED + 1))
-        ax_ok "固定高性能模式：$1"
-    else
-        ax_warn "固定高性能模式不被本机支持，已跳过"
-        AX_SKIPPED=$((AX_SKIPPED + 1))
-    fi
+    ax_perf_mode "$1" && ax_ok "固定高性能模式：$1"
 }
 
 # ---------------------------------------------------------------------------
@@ -44,17 +36,10 @@ _perf_mode() {
 # ---------------------------------------------------------------------------
 _thermal() {
     if [ "$1" = "reset" ]; then
-        cmd thermalservice reset >/dev/null 2>&1 && ax_ok "温控已恢复系统托管"
-        return 0
+        ax_thermal reset && { ax_ok "温控已恢复系统托管"; return 0; }
+        return 1
     fi
-    if cmd thermalservice override-status "$1" >/dev/null 2>&1; then
-        _ax_journal_add thermal "$1" '-' reset
-        AX_TOUCHED=$((AX_TOUCHED + 1))
-        ax_ok "温控节流档位覆盖为 $1"
-    else
-        ax_warn "温控覆盖失败（厂商可能已锁定 thermalservice）"
-        AX_SKIPPED=$((AX_SKIPPED + 1))
-    fi
+    ax_thermal "$1" && ax_ok "温控节流档位覆盖为 $1"
 }
 
 # ---------------------------------------------------------------------------

@@ -1,8 +1,8 @@
 {
   "id": "charge_thermal_ax",
   "name": "充电温控与耗电策略",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",
@@ -11,7 +11,12 @@
   "subtitle": "温控覆盖 · 省电阈值 · 电池实时数据",
   "accent": "#fbbf24",
   "accent2": "#f59e0b",
-  "chips": ["thermalservice", "low_power", "实时电流", "可回滚"],
+  "chips": [
+    "thermalservice",
+    "low_power",
+    "实时电流",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,11 +31,36 @@
         "verb": "status",
         "interval": 4000,
         "fields": [
-          { "key": "level", "label": "电量", "unit": "%", "bar": true, "icon": "🔋" },
-          { "key": "temp", "label": "温度", "unit": "℃", "icon": "🌡" },
-          { "key": "cur", "label": "电流", "unit": "mA", "icon": "🔌" },
-          { "key": "volt", "label": "电压", "unit": "mV", "icon": "⚡" },
-          { "key": "status", "label": "充电状态", "icon": "📊" }
+          {
+            "key": "level",
+            "label": "电量",
+            "unit": "%",
+            "bar": true,
+            "icon": "🔋"
+          },
+          {
+            "key": "temp",
+            "label": "温度",
+            "unit": "℃",
+            "icon": "🌡"
+          },
+          {
+            "key": "cur",
+            "label": "电流",
+            "unit": "mA",
+            "icon": "🔌"
+          },
+          {
+            "key": "volt",
+            "label": "电压",
+            "unit": "mV",
+            "icon": "⚡"
+          },
+          {
+            "key": "status",
+            "label": "充电状态",
+            "icon": "📊"
+          }
         ]
       },
       {
@@ -44,21 +74,35 @@
             "icon": "⚡",
             "title": "快充均衡",
             "desc": "解除节流限制，避免充电途中降功率",
-            "tags": ["节流 0 档", "关闭省电模式", "关闭自适应电池", "发热较高"]
+            "tags": [
+              "节流 0 档",
+              "关闭省电模式",
+              "关闭自适应电池",
+              "发热较高"
+            ]
           },
           {
             "id": "cool",
             "icon": "❄️",
             "title": "低温慢充",
             "desc": "加强节流，控制充电发热",
-            "tags": ["节流 4 档", "开启省电模式", "30% 自动省电", "温度更低"]
+            "tags": [
+              "节流 4 档",
+              "开启省电模式",
+              "30% 自动省电",
+              "温度更低"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡",
             "desc": "温控交由系统按原设计托管",
-            "tags": ["恢复系统托管", "15% 自动省电", "自适应电池开启"]
+            "tags": [
+              "恢复系统托管",
+              "15% 自动省电",
+              "自适应电池开启"
+            ]
           }
         ]
       },
@@ -66,8 +110,16 @@
         "type": "actions",
         "title": "诊断",
         "items": [
-          { "icon": "🔋", "label": "电池信息", "verb": "battinfo" },
-          { "icon": "🌡", "label": "温控状态", "verb": "thermal" }
+          {
+            "icon": "🔋",
+            "label": "电池信息",
+            "verb": "battinfo"
+          },
+          {
+            "icon": "🌡",
+            "label": "温控状态",
+            "verb": "thermal"
+          }
         ]
       }
     ]

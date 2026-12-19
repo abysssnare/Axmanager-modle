@@ -1,8 +1,8 @@
 {
   "id": "gpu_tune_ax",
   "name": "渲染与帧率调度",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",
@@ -11,7 +11,12 @@
   "subtitle": "刷新率 · 合成负载 · 动画时长",
   "accent": "#a78bfa",
   "accent2": "#6366f1",
-  "chips": ["peak_refresh_rate", "自适应刷新率", "60/120Hz", "可回滚"],
+  "chips": [
+    "peak_refresh_rate",
+    "自适应刷新率",
+    "60/120Hz",
+    "可回滚"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -25,9 +30,24 @@
         "title": "当前状态",
         "verb": "status",
         "fields": [
-          { "key": "peak", "label": "峰值刷新率", "unit": "Hz", "icon": "📺" },
-          { "key": "min", "label": "下限", "unit": "Hz", "icon": "📉" },
-          { "key": "hwmax", "label": "硬件上限", "unit": "Hz", "icon": "🔧" }
+          {
+            "key": "peak",
+            "label": "峰值刷新率",
+            "unit": "Hz",
+            "icon": "📺"
+          },
+          {
+            "key": "min",
+            "label": "下限",
+            "unit": "Hz",
+            "icon": "📉"
+          },
+          {
+            "key": "hwmax",
+            "label": "硬件上限",
+            "unit": "Hz",
+            "icon": "🔧"
+          }
         ]
       },
       {
@@ -41,28 +61,47 @@
             "icon": "🎮",
             "title": "高帧率",
             "desc": "按屏幕硬件上限设置峰值刷新率，缩短动画",
-            "tags": ["峰值取硬件上限", "下限 90Hz", "动画 0.5x", "较高耗电"]
+            "tags": [
+              "峰值取硬件上限",
+              "下限 90Hz",
+              "动画 0.5x",
+              "较高耗电"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡",
             "desc": "系统自适应刷新率，标准动画时长",
-            "tags": ["自适应刷新率", "动画 1x", "跟随内容切换"]
+            "tags": [
+              "自适应刷新率",
+              "动画 1x",
+              "跟随内容切换"
+            ]
           },
           {
             "id": "battery",
             "icon": "🔋",
             "title": "省电 60Hz",
             "desc": "锁定 60Hz，关闭强制可调整窗口",
-            "tags": ["锁定 60Hz", "关闭可变窗口", "最低功耗"]
+            "tags": [
+              "锁定 60Hz",
+              "关闭可变窗口",
+              "最低功耗"
+            ]
           }
         ]
       },
       {
         "type": "actions",
         "title": "诊断",
-        "items": [{ "icon": "🔍", "label": "刷新率信息", "verb": "ratedump" }]
+        "items": [
+          {
+            "icon": "🔍",
+            "label": "刷新率信息",
+            "verb": "ratedump"
+          }
+        ]
       }
     ]
   }

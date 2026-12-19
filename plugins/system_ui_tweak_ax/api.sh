@@ -28,9 +28,9 @@ apply_profile() {
     compact)
         ax_step "紧凑布局：提高显示密度以显示更多内容"
         _c=$(_density)
-        if [ -n "$_c" ] && [ "$_c" -gt 200 ]; then
+        if [ -n "$_c" ] && [ "$_c" -gt 200 ] 2>/dev/null; then
             _n=$((_c + 40))
-            wm density "$_n" >/dev/null 2>&1 && { _ax_journal_add meta density "$AX_NULL" "$_c"; ax_ok "密度 $_c → $_n"; }
+            ax_density "$_n" && ax_ok "密度 $_c → $_n（可回滚）"
         else
             ax_warn "无法读取当前密度（$_c），已跳过"
             AX_SKIPPED=$((AX_SKIPPED + 1))
@@ -41,9 +41,8 @@ apply_profile() {
 
     default)
         ax_step "原生均衡：恢复系统默认界面"
-        settings delete global policy_control >/dev/null 2>&1 && ax_ok "沉浸模式已关闭"
-        wm density reset >/dev/null 2>&1
-        wm size reset >/dev/null 2>&1
+        ax_unset global policy_control && ax_ok "沉浸模式已关闭"
+        ax_wm_reset
         ax_set_secure status_bar_show_battery_percent 0
         ax_ok "界面参数已恢复默认"
         ;;
@@ -60,7 +59,7 @@ ax_custom() {
         if [ "$2" = "reset" ]; then
             wm density reset >/dev/null 2>&1 && ax_ok "密度已恢复默认"
         else
-            wm density "$2" >/dev/null 2>&1 && ax_ok "密度已设置为 $2" || ax_warn "设置失败"
+            ax_density "$2" && ax_ok "密度已设置为 $2" || ax_warn "设置失败"
         fi
         ax_result ok
         ;;
@@ -68,7 +67,7 @@ ax_custom() {
     navbar)
         [ -z "$2" ] && { ax_err "缺少布局参数或 reset"; ax_result fail; return 1; }
         if [ "$2" = "reset" ]; then
-            settings delete secure sysui_nav_bar >/dev/null 2>&1 && ax_ok "导航栏已恢复默认"
+            ax_unset secure sysui_nav_bar && ax_ok "导航栏已恢复默认"
         else
             ax_set_secure sysui_nav_bar "$2" && ax_ok "导航栏布局已更新"
         fi

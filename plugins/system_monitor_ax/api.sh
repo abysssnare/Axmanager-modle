@@ -119,7 +119,7 @@ ax_custom() {
         ;;
     restartui)
         _old=$(pidof com.android.systemui 2>/dev/null)
-        killall com.android.systemui 2>/dev/null || am force-stop --user 0 com.android.systemui 2>/dev/null
+        killall com.android.systemui 2>/dev/null || am force-stop --user "$AX_USER" com.android.systemui 2>/dev/null
         sleep 2
         _new=$(pidof com.android.systemui 2>/dev/null)
         if [ "$_old" != "$_new" ]; then

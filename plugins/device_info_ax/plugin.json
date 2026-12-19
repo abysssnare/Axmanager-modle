@@ -1,8 +1,8 @@
 {
   "id": "device_info_ax",
   "name": "设备信息总览",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",
@@ -11,7 +11,12 @@
   "subtitle": "全量只读 · 硬件汇总 · 可导出存档",
   "accent": "#22d3ee",
   "accent2": "#0e7490",
-  "chips": ["只读", "getprop", "传感器", "导出"],
+  "chips": [
+    "只读",
+    "getprop",
+    "传感器",
+    "导出"
+  ],
   "ui": {
     "apply": false,
     "revert": false,
@@ -27,26 +32,88 @@
         "verb": "status",
         "interval": 10000,
         "fields": [
-          { "key": "model", "label": "机型", "icon": "📱" },
-          { "key": "android", "label": "Android", "icon": "🤖" },
-          { "key": "soc", "label": "平台", "icon": "🔧" },
-          { "key": "cores", "label": "CPU 核心", "icon": "🧩" },
-          { "key": "ram", "label": "内存", "unit": "MB", "icon": "🧠" },
-          { "key": "screen", "label": "分辨率", "icon": "🖥" },
-          { "key": "level", "label": "电量", "unit": "%", "bar": true, "icon": "🔋" },
-          { "key": "temp", "label": "温度", "unit": "℃", "icon": "🌡" },
-          { "key": "uptime", "label": "运行时长", "unit": "h", "icon": "⏱" },
-          { "key": "free", "label": "可用存储", "icon": "💾" }
+          {
+            "key": "model",
+            "label": "机型",
+            "icon": "📱"
+          },
+          {
+            "key": "android",
+            "label": "Android",
+            "icon": "🤖"
+          },
+          {
+            "key": "soc",
+            "label": "平台",
+            "icon": "🔧"
+          },
+          {
+            "key": "cores",
+            "label": "CPU 核心",
+            "icon": "🧩"
+          },
+          {
+            "key": "ram",
+            "label": "内存",
+            "unit": "MB",
+            "icon": "🧠"
+          },
+          {
+            "key": "screen",
+            "label": "分辨率",
+            "icon": "🖥"
+          },
+          {
+            "key": "level",
+            "label": "电量",
+            "unit": "%",
+            "bar": true,
+            "icon": "🔋"
+          },
+          {
+            "key": "temp",
+            "label": "温度",
+            "unit": "℃",
+            "icon": "🌡"
+          },
+          {
+            "key": "uptime",
+            "label": "运行时长",
+            "unit": "h",
+            "icon": "⏱"
+          },
+          {
+            "key": "free",
+            "label": "可用存储",
+            "icon": "💾"
+          }
         ]
       },
       {
         "type": "actions",
         "title": "详细信息",
         "items": [
-          { "icon": "📋", "label": "完整信息", "verb": "dump" },
-          { "icon": "📡", "label": "传感器列表", "verb": "sensors" },
-          { "icon": "✨", "label": "系统特性", "verb": "features" },
-          { "icon": "💾", "label": "导出存档", "verb": "export", "showLog": false }
+          {
+            "icon": "📋",
+            "label": "完整信息",
+            "verb": "dump"
+          },
+          {
+            "icon": "📡",
+            "label": "传感器列表",
+            "verb": "sensors"
+          },
+          {
+            "icon": "✨",
+            "label": "系统特性",
+            "verb": "features"
+          },
+          {
+            "icon": "💾",
+            "label": "导出存档",
+            "verb": "export",
+            "showLog": false
+          }
         ]
       }
     ]

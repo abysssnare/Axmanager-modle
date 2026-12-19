@@ -17,29 +17,22 @@ apply_profile() {
     case "$1" in
     auto)
         ax_step "系统托管：清除手动节流覆盖"
-        cmd thermalservice reset >/dev/null 2>&1 && ax_ok "温控已恢复系统托管"
+        ax_thermal reset && ax_ok "温控已恢复系统托管"
         ;;
     nolimit)
         ax_step "禁用节流：覆盖为 0 档"
-        if cmd thermalservice override-status 0 >/dev/null 2>&1; then
-            _ax_journal_add thermal 0 '-' reset
-            AX_TOUCHED=$((AX_TOUCHED + 1))
+        ax_thermal 0 && {
             ax_ok "节流已解除"
             ax_warn "长时间解除节流会加速电池老化并可能烫伤"
-        else
-            ax_warn "本机不支持覆盖节流"
-            AX_SKIPPED=$((AX_SKIPPED + 1))
-        fi
+        }
         ;;
     cool1)
         ax_step "轻度降温：节流 2 档"
-        cmd thermalservice override-status 2 >/dev/null 2>&1 &&
-            { _ax_journal_add thermal 2 '-' reset; ax_ok "节流已设为 2 档"; }
+        ax_thermal 2 && ax_ok "节流已设为 2 档"
         ;;
     cool2)
         ax_step "强力降温：节流 4 档"
-        cmd thermalservice override-status 4 >/dev/null 2>&1 &&
-            { _ax_journal_add thermal 4 '-' reset; ax_ok "节流已设为 4 档"; }
+        ax_thermal 4 && ax_ok "节流已设为 4 档"
         ;;
     *) return 1 ;;
     esac

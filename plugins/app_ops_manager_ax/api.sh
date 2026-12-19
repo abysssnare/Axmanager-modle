@@ -45,33 +45,35 @@ ax_custom() {
     deny)
         [ -z "$3" ] && { ax_err "格式：包名 操作名"; ax_result fail; return 1; }
         ax_pkg_protected "$2" && { ax_err "系统关键组件，拒绝操作"; ax_result fail; return 1; }
-        if appops set "$2" "$3" deny >/dev/null 2>&1; then
-            _ax_journal_add appops "$2" "$3" default
-            ax_ok "已拒绝 $2 的 $3"
+        if ax_appops "$2" "$3" deny; then
+            ax_ok "已拒绝 $2 的 $3（原值已记录，可回滚）"
             ax_result ok
         else
-            ax_err "设置失败：操作名可能不存在"
+            ax_err "设置失败：操作名可能不存在，或该包未安装"
             ax_result fail
         fi
         ;;
 
     allow)
         [ -z "$3" ] && { ax_err "格式：包名 操作名"; ax_result fail; return 1; }
-        if appops set "$2" "$3" allow >/dev/null 2>&1; then
-            _ax_journal_add appops "$2" "$3" default
-            ax_ok "已允许 $2 的 $3"
+        if ax_appops "$2" "$3" allow; then
+            ax_ok "已允许 $2 的 $3（原值已记录，可回滚）"
             ax_result ok
         else
-            ax_err "设置失败：操作名可能不存在"
+            ax_err "设置失败：操作名可能不存在，或该包未安装"
             ax_result fail
         fi
         ;;
 
     reset)
         [ -z "$2" ] && { ax_err "缺少包名"; ax_result fail; return 1; }
-        appops reset --user 0 "$2" >/dev/null 2>&1 || appops reset "$2" >/dev/null 2>&1
-        ax_ok "已重置 $2 的全部操作为默认"
-        ax_result ok
+        if ax_appops_reset "$2"; then
+            ax_ok "已重置 $2 的全部操作为默认（重置前的模式已记录，可回滚）"
+            ax_result ok
+        else
+            ax_err "重置失败：$2"
+            ax_result fail
+        fi
         ;;
 
     *) return 1 ;;

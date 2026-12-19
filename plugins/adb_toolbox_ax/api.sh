@@ -40,7 +40,7 @@ ax_custom() {
         if [ "$2" = "reset" ]; then
             wm density reset >/dev/null 2>&1 && ax_ok "DPI 已恢复默认"
         else
-            wm density "$2" >/dev/null 2>&1 && ax_ok "DPI 已设置为 $2" || ax_warn "设置失败"
+            ax_density "$2" && ax_ok "DPI 已设置为 $2" || ax_warn "设置失败"
             ax_info "恢复方法：在下方输入 reset"
         fi
         ax_result ok
@@ -73,7 +73,7 @@ ax_custom() {
 
     ui)
         _old=$(pidof com.android.systemui 2>/dev/null)
-        killall com.android.systemui 2>/dev/null || am force-stop --user 0 com.android.systemui 2>/dev/null
+        killall com.android.systemui 2>/dev/null || am force-stop --user "$AX_USER" com.android.systemui 2>/dev/null
         sleep 2
         if [ "$_old" != "$(pidof com.android.systemui 2>/dev/null)" ]; then
             ax_ok "SystemUI 已重启"

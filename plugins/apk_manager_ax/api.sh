@@ -115,7 +115,7 @@ ax_custom() {
     uninstall)
         [ -z "$2" ] && { ax_err "缺少包名"; ax_result fail; return 1; }
         ax_pkg_protected "$2" && { ax_err "系统关键组件，拒绝卸载"; ax_result fail; return 1; }
-        if pm uninstall --user 0 "$2" >/dev/null 2>&1; then
+        if pm uninstall --user "$AX_USER" "$2" >/dev/null 2>&1; then
             ax_ok "已卸载 $2"
             ax_result ok
         else

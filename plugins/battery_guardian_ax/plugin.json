@@ -1,8 +1,8 @@
 {
   "id": "battery_guardian_ax",
   "name": "电池守护",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",
@@ -11,7 +11,12 @@
   "subtitle": "省电阈值 · 唤醒锁 · 待机分组 · 耗电排行",
   "accent": "#4ade80",
   "accent2": "#15803d",
-  "chips": ["low_power", "WAKE_LOCK", "batterystats", "白名单"],
+  "chips": [
+    "low_power",
+    "WAKE_LOCK",
+    "batterystats",
+    "白名单"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,11 +31,36 @@
         "verb": "status",
         "interval": 5000,
         "fields": [
-          { "key": "level", "label": "电量", "unit": "%", "bar": true, "icon": "🔋" },
-          { "key": "temp", "label": "温度", "unit": "℃", "icon": "🌡" },
-          { "key": "volt", "label": "电压", "unit": "mV", "icon": "⚡" },
-          { "key": "health", "label": "健康度", "icon": "🩺" },
-          { "key": "trigger", "label": "省电阈值", "unit": "%", "icon": "📉" }
+          {
+            "key": "level",
+            "label": "电量",
+            "unit": "%",
+            "bar": true,
+            "icon": "🔋"
+          },
+          {
+            "key": "temp",
+            "label": "温度",
+            "unit": "℃",
+            "icon": "🌡"
+          },
+          {
+            "key": "volt",
+            "label": "电压",
+            "unit": "mV",
+            "icon": "⚡"
+          },
+          {
+            "key": "health",
+            "label": "健康度",
+            "icon": "🩺"
+          },
+          {
+            "key": "trigger",
+            "label": "省电阈值",
+            "unit": "%",
+            "icon": "📉"
+          }
         ]
       },
       {
@@ -44,21 +74,35 @@
             "icon": "🔋",
             "title": "长续航",
             "desc": "提高省电阈值，限制后台与唤醒锁",
-            "tags": ["阈值 40%", "待机分组 rare", "禁止唤醒锁", "省电最明显"]
+            "tags": [
+              "阈值 40%",
+              "待机分组 rare",
+              "禁止唤醒锁",
+              "省电最明显"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "均衡",
             "desc": "系统默认阈值，允许常规后台活动",
-            "tags": ["阈值 15%", "working_set 分组", "允许唤醒锁"]
+            "tags": [
+              "阈值 15%",
+              "working_set 分组",
+              "允许唤醒锁"
+            ]
           },
           {
             "id": "performance",
             "icon": "🚀",
             "title": "性能优先",
             "desc": "关闭省电与限制，换取流畅度",
-            "tags": ["关闭省电", "active 分组", "关闭冻结器", "耗电增加"]
+            "tags": [
+              "关闭省电",
+              "active 分组",
+              "关闭冻结器",
+              "耗电增加"
+            ]
           }
         ]
       },
@@ -66,9 +110,21 @@
         "type": "actions",
         "title": "诊断",
         "items": [
-          { "icon": "🔋", "label": "电池信息", "verb": "battinfo" },
-          { "icon": "📉", "label": "耗电排行", "verb": "drain" },
-          { "icon": "🔒", "label": "唤醒锁", "verb": "wakelocks" }
+          {
+            "icon": "🔋",
+            "label": "电池信息",
+            "verb": "battinfo"
+          },
+          {
+            "icon": "📉",
+            "label": "耗电排行",
+            "verb": "drain"
+          },
+          {
+            "icon": "🔒",
+            "label": "唤醒锁",
+            "verb": "wakelocks"
+          }
         ]
       }
     ]

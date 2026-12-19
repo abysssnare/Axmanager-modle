@@ -1,8 +1,8 @@
 {
   "id": "game_toolbox_ax",
   "name": "游戏场景工具箱",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统工具",
@@ -11,7 +11,12 @@
   "subtitle": "高性能调度 · 免打扰 · 释放内存 · 温控",
   "accent": "#fb7185",
   "accent2": "#e11d48",
-  "chips": ["fixed perf mode", "DND", "温控覆盖", "一键恢复"],
+  "chips": [
+    "fixed perf mode",
+    "DND",
+    "温控覆盖",
+    "一键恢复"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,30 @@
         "verb": "status",
         "interval": 5000,
         "fields": [
-          { "key": "temp", "label": "电池温度", "unit": "℃", "icon": "🌡" },
-          { "key": "level", "label": "电量", "unit": "%", "bar": true, "icon": "🔋" },
-          { "key": "zen", "label": "免打扰", "icon": "🌙" },
-          { "key": "refresh", "label": "峰值刷新率", "unit": "Hz", "icon": "📺" }
+          {
+            "key": "temp",
+            "label": "电池温度",
+            "unit": "℃",
+            "icon": "🌡"
+          },
+          {
+            "key": "level",
+            "label": "电量",
+            "unit": "%",
+            "bar": true,
+            "icon": "🔋"
+          },
+          {
+            "key": "zen",
+            "label": "免打扰",
+            "icon": "🌙"
+          },
+          {
+            "key": "refresh",
+            "label": "峰值刷新率",
+            "unit": "Hz",
+            "icon": "📺"
+          }
         ]
       },
       {
@@ -43,42 +68,70 @@
             "icon": "🔥",
             "title": "极致性能",
             "desc": "固定高性能调度，解除节流，锁定高亮",
-            "tags": ["固定高性能", "节流 0 档", "亮度最高", "发热明显"]
+            "tags": [
+              "固定高性能",
+              "节流 0 档",
+              "亮度最高",
+              "发热明显"
+            ]
           },
           {
             "id": "balanced",
             "icon": "🎮",
             "title": "均衡游戏",
             "desc": "系统自适应调度，免打扰并释放内存",
-            "tags": ["系统自适应", "免打扰", "释放内存", "推荐"]
+            "tags": [
+              "系统自适应",
+              "免打扰",
+              "释放内存",
+              "推荐"
+            ]
           },
           {
             "id": "eco",
             "icon": "🔋",
             "title": "轻度省电",
             "desc": "适当节流并降低亮度",
-            "tags": ["节流 2 档", "亮度 140", "免打扰"]
+            "tags": [
+              "节流 2 档",
+              "亮度 140",
+              "免打扰"
+            ]
           },
           {
             "id": "silent",
             "icon": "❄️",
             "title": "温控静音",
             "desc": "强力节流控制发热与风扇噪音",
-            "tags": ["节流 4 档", "亮度 110", "温度最低"]
+            "tags": [
+              "节流 4 档",
+              "亮度 110",
+              "温度最低"
+            ]
           },
           {
             "id": "restore",
             "icon": "↩️",
             "title": "退出游戏模式",
             "desc": "恢复免打扰、旋转、亮度与刷新率",
-            "tags": ["关闭免打扰", "恢复自动旋转", "恢复自动亮度"]
+            "tags": [
+              "关闭免打扰",
+              "恢复自动旋转",
+              "恢复自动亮度"
+            ]
           }
         ]
       },
       {
         "type": "actions",
         "title": "诊断",
-        "items": [{ "icon": "🎮", "label": "当前状态", "verb": "gstate" }]
+        "items": [
+          {
+            "icon": "🎮",
+            "label": "当前状态",
+            "verb": "gstate"
+          }
+        ]
       }
     ]
   }

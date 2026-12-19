@@ -1,8 +1,8 @@
 {
   "id": "process_guard_ax",
   "name": "进程查看与清理",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "应用管理",
@@ -11,7 +11,12 @@
   "subtitle": "进程排行 · 结束进程 · 降低回收概率",
   "accent": "#f87171",
   "accent2": "#dc2626",
-  "chips": ["ps 排行", "am kill", "关键进程保护", "OOM 说明"],
+  "chips": [
+    "ps 排行",
+    "am kill",
+    "关键进程保护",
+    "OOM 说明"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,8 +31,18 @@
         "verb": "status",
         "interval": 5000,
         "fields": [
-          { "key": "procs", "label": "进程总数", "icon": "⚙️" },
-          { "key": "mem", "label": "内存占用", "unit": "%", "bar": true, "icon": "🧠" }
+          {
+            "key": "procs",
+            "label": "进程总数",
+            "icon": "⚙️"
+          },
+          {
+            "key": "mem",
+            "label": "内存占用",
+            "unit": "%",
+            "bar": true,
+            "icon": "🧠"
+          }
         ]
       },
       {
@@ -41,21 +56,33 @@
             "icon": "🧹",
             "title": "激进清理",
             "desc": "结束后台进程并收紧进程上限",
-            "tags": ["回收缓存", "结束后台进程", "上限 12", "可能影响体验"]
+            "tags": [
+              "回收缓存",
+              "结束后台进程",
+              "上限 12",
+              "可能影响体验"
+            ]
           },
           {
             "id": "gentle",
             "icon": "⚖️",
             "title": "温和清理",
             "desc": "仅结束后台进程，不影响前台应用",
-            "tags": ["结束后台进程", "保留前台", "推荐"]
+            "tags": [
+              "结束后台进程",
+              "保留前台",
+              "推荐"
+            ]
           },
           {
             "id": "diagnose",
             "icon": "🔍",
             "title": "仅诊断",
             "desc": "只查看，不结束任何进程",
-            "tags": ["纯只读", "查看占用排行"]
+            "tags": [
+              "纯只读",
+              "查看占用排行"
+            ]
           }
         ]
       },

@@ -1,8 +1,8 @@
 {
   "id": "bluetooth_audio_ax",
   "name": "蓝牙与无线音频",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "网络优化",
@@ -11,7 +11,12 @@
   "subtitle": "蓝牙开关 · 音量 · 声道平衡 · 扫描管控",
   "accent": "#818cf8",
   "accent2": "#4f46e5",
-  "chips": ["svc bluetooth", "media volume", "master_balance", "SCO 音量"],
+  "chips": [
+    "svc bluetooth",
+    "media volume",
+    "master_balance",
+    "SCO 音量"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,10 +31,26 @@
         "verb": "status",
         "interval": 8000,
         "fields": [
-          { "key": "bton", "label": "蓝牙", "icon": "📶" },
-          { "key": "music", "label": "媒体音量", "icon": "🎵" },
-          { "key": "sco", "label": "蓝牙通话音量", "icon": "📞" },
-          { "key": "balance", "label": "声道平衡", "icon": "⚖️" }
+          {
+            "key": "bton",
+            "label": "蓝牙",
+            "icon": "📶"
+          },
+          {
+            "key": "music",
+            "label": "媒体音量",
+            "icon": "🎵"
+          },
+          {
+            "key": "sco",
+            "label": "蓝牙通话音量",
+            "icon": "📞"
+          },
+          {
+            "key": "balance",
+            "label": "声道平衡",
+            "icon": "⚖️"
+          }
         ]
       },
       {
@@ -43,21 +64,34 @@
             "icon": "🎧",
             "title": "高音质",
             "desc": "关闭蓝牙后台扫描，抬升媒体与通话音量",
-            "tags": ["关闭后台扫描", "媒体音量 12", "SCO 音量 12", "声道居中"]
+            "tags": [
+              "关闭后台扫描",
+              "媒体音量 12",
+              "SCO 音量 12",
+              "声道居中"
+            ]
           },
           {
             "id": "balanced",
             "icon": "⚖️",
             "title": "标准均衡",
             "desc": "保留扫描能力，音量适中",
-            "tags": ["保留扫描", "媒体音量 8", "SCO 音量 8"]
+            "tags": [
+              "保留扫描",
+              "媒体音量 8",
+              "SCO 音量 8"
+            ]
           },
           {
             "id": "call",
             "icon": "📞",
             "title": "通话优先",
             "desc": "抬升蓝牙通话音量，降低媒体音量",
-            "tags": ["SCO 音量 15", "媒体音量 5", "适合车载与耳机通话"]
+            "tags": [
+              "SCO 音量 15",
+              "媒体音量 5",
+              "适合车载与耳机通话"
+            ]
           }
         ]
       },
@@ -65,10 +99,28 @@
         "type": "actions",
         "title": "快捷控制",
         "items": [
-          { "icon": "📶", "label": "开启蓝牙", "verb": "bton", "showLog": false },
-          { "icon": "📴", "label": "关闭蓝牙", "verb": "btoff", "showLog": false },
-          { "icon": "🔊", "label": "音量明细", "verb": "volinfo" },
-          { "icon": "🔍", "label": "蓝牙状态", "verb": "btdump" }
+          {
+            "icon": "📶",
+            "label": "开启蓝牙",
+            "verb": "bton",
+            "showLog": false
+          },
+          {
+            "icon": "📴",
+            "label": "关闭蓝牙",
+            "verb": "btoff",
+            "showLog": false
+          },
+          {
+            "icon": "🔊",
+            "label": "音量明细",
+            "verb": "volinfo"
+          },
+          {
+            "icon": "🔍",
+            "label": "蓝牙状态",
+            "verb": "btdump"
+          }
         ]
       }
     ]

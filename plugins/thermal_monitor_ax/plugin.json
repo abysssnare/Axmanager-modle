@@ -1,8 +1,8 @@
 {
   "id": "thermal_monitor_ax",
   "name": "温度与节流监控",
-  "version": "2.0.0",
-  "versionCode": 20,
+  "version": "2.2.0",
+  "versionCode": 22,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",
@@ -11,7 +11,12 @@
   "subtitle": "温区温度 · 节流状态 · 手动覆盖",
   "accent": "#fb923c",
   "accent2": "#c2410c",
-  "chips": ["thermalservice", "温区读取", "节流覆盖", "实时刷新"],
+  "chips": [
+    "thermalservice",
+    "温区读取",
+    "节流覆盖",
+    "实时刷新"
+  ],
   "ui": {
     "profileId": "profile",
     "sections": [
@@ -26,9 +31,23 @@
         "verb": "status",
         "interval": 4000,
         "fields": [
-          { "key": "batt", "label": "电池温度", "unit": "℃", "icon": "🔋" },
-          { "key": "cpu", "label": "CPU 温区", "unit": "℃", "icon": "🔥" },
-          { "key": "status", "label": "节流等级", "icon": "📊" }
+          {
+            "key": "batt",
+            "label": "电池温度",
+            "unit": "℃",
+            "icon": "🔋"
+          },
+          {
+            "key": "cpu",
+            "label": "CPU 温区",
+            "unit": "℃",
+            "icon": "🔥"
+          },
+          {
+            "key": "status",
+            "label": "节流等级",
+            "icon": "📊"
+          }
         ]
       },
       {
@@ -42,28 +61,43 @@
             "icon": "⚙️",
             "title": "系统托管",
             "desc": "清除手动覆盖，由系统按原设计节流",
-            "tags": ["恢复系统托管", "安全默认", "推荐日常使用"]
+            "tags": [
+              "恢复系统托管",
+              "安全默认",
+              "推荐日常使用"
+            ]
           },
           {
             "id": "nolimit",
             "icon": "🔥",
             "title": "禁用节流",
             "desc": "覆盖为 0 档，不因温度降功率",
-            "tags": ["节流 0 档", "性能优先", "高温风险"]
+            "tags": [
+              "节流 0 档",
+              "性能优先",
+              "高温风险"
+            ]
           },
           {
             "id": "cool1",
             "icon": "❄️",
             "title": "轻度降温",
             "desc": "覆盖为 2 档，适度降功率",
-            "tags": ["节流 2 档", "平衡温度与性能"]
+            "tags": [
+              "节流 2 档",
+              "平衡温度与性能"
+            ]
           },
           {
             "id": "cool2",
             "icon": "🧊",
             "title": "强力降温",
             "desc": "覆盖为 4 档，明显降功率",
-            "tags": ["节流 4 档", "快速降温", "性能下降"]
+            "tags": [
+              "节流 4 档",
+              "快速降温",
+              "性能下降"
+            ]
           }
         ]
       },
@@ -71,8 +105,16 @@
         "type": "actions",
         "title": "详细信息",
         "items": [
-          { "icon": "🌡", "label": "温控服务状态", "verb": "dump" },
-          { "icon": "📊", "label": "各温区温度", "verb": "zones" }
+          {
+            "icon": "🌡",
+            "label": "温控服务状态",
+            "verb": "dump"
+          },
+          {
+            "icon": "📊",
+            "label": "各温区温度",
+            "verb": "zones"
+          }
         ]
       }
     ]
