@@ -322,6 +322,7 @@ for (const id of ids) {
         });
     }
     const ui = {
+        id: cfg.id,
         title: cfg.name,
         subtitle: cfg.subtitle || '',
         badge: cfg.badge || `${cfg.category || '系统工具'} · 免 Root`,
@@ -332,6 +333,7 @@ for (const id of ids) {
         description: cfg.description || cfg.summary || '',
         category: cfg.category || '其它',
         version: REPO_CFG.version,
+        versionCode: REPO_CFG.versionCode,
         community: REPO_CFG.community,
         capabilities: {
             permission: 'shell (uid 2000)',

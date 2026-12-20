@@ -26,11 +26,18 @@ for (const id of ids) {
   if (!js.includes('axAbout') || !js.includes('axTheme') || !js.includes('ax-capabilities')) {
     throw new Error(`${id}: 缺少 About / 主题 / 能力概览运行时`);
   }
+  if (!js.includes('ax-dock') || !js.includes('ax-hero-mark') || !js.includes('ax-sect-num')) {
+    throw new Error(`${id}: 缺少 v2.5 控制台 / Hero / 编号区块运行时`);
+  }
   if (!css.includes('html[data-theme="light"]') || !css.includes('.ax-about')) {
     throw new Error(`${id}: 缺少浅色主题或 About 样式`);
   }
+  if (!css.includes('.ax-dock') || !css.includes('.ax-hero-mark') || !css.includes('ACID LAB')) {
+    throw new Error(`${id}: 缺少 v2.5 ACID LAB 视觉系统`);
+  }
+  if (!html.includes('data-theme="light"')) throw new Error(`${id}: 默认主题不是纸色模式`);
   if (qr.subarray(0, 8).toString('hex') !== '89504e470d0a1a0a') throw new Error(`${id}: 快手二维码不是有效 PNG`);
-  checks += 6;
+  checks += 10;
 }
 
 console.log(`WebUI 壳层检查通过：${ids.length} 个插件 / ${checks} 项断言`);

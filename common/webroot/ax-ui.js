@@ -77,6 +77,21 @@
         return ((n >> 16) & 255) + ' ' + ((n >> 8) & 255) + ' ' + (n & 255);
     }
 
+    function shadeRgb(rgb, ratio) {
+        var p = String(rgb || '129 140 248').split(/\s+/).map(Number);
+        var r = Math.round((p[0] || 0) * ratio);
+        var g = Math.round((p[1] || 0) * ratio);
+        var b = Math.round((p[2] || 0) * ratio);
+        return r + ' ' + g + ' ' + b;
+    }
+
+    function pad2(n) { return String(n < 10 ? '0' + n : n); }
+
+    function moduleCode(cfg) {
+        var s = String(cfg && cfg.id || 'ax').replace(/_ax$/i, '').replace(/[^a-z0-9]/gi, '');
+        return (s.slice(0, 3) || 'AX').toUpperCase();
+    }
+
     function haptic(ms) {
         try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) { }
     }
@@ -89,7 +104,7 @@
         theme = theme === 'light' ? 'light' : 'dark';
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0b0b12');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f3f1e8' : '#101310');
         var btn = document.getElementById('axTheme');
         if (btn) {
             btn.innerHTML = theme === 'light'
@@ -386,10 +401,13 @@
         ];
         if (Number(c.declaredWrites) > 0) items.push(['写入键声明', String(c.declaredWrites) + ' 项', '']);
         if (Number(c.sharedLibs) > 0) items.push(['共享能力库', String(c.sharedLibs) + ' 个', '']);
-        return '<section class="ax-capabilities" aria-label="能力概览">' + items.map(function (it) {
-            return '<div class="ax-cap"><div class="ax-cap-k">' + esc(it[0]) + '</div>'
-                + '<div class="ax-cap-v ' + esc(it[2]) + '">' + esc(it[1]) + '</div></div>';
-        }).join('') + '</section>';
+        return '<section class="ax-capabilities" aria-label="能力概览">'
+            + '<div class="ax-cap-bar"><span>MODULE SPEC / 能力清单</span><span>AX—' + esc(moduleCode(cfg)) + '</span></div>'
+            + '<div class="ax-cap-grid">' + items.map(function (it, i) {
+                return '<div class="ax-cap"><span class="ax-cap-num">' + pad2(i + 1) + '</span>'
+                    + '<div class="ax-cap-k">' + esc(it[0]) + '</div>'
+                    + '<div class="ax-cap-v ' + esc(it[2]) + '">' + esc(it[1]) + '</div></div>';
+            }).join('') + '</div></section>';
     }
 
     function aboutHtml(cfg) {
@@ -400,11 +418,12 @@
         var chips = ['免 Root', '可回滚', cfg.category || '系统工具'];
         if (cfg.capabilities && cfg.capabilities.boot && cfg.capabilities.boot !== '手动控制') chips.push(cfg.capabilities.boot);
         return '<section class="ax-about" id="axAbout" aria-hidden="true">'
-            + '<div class="ax-about-head"><button class="ax-about-back" id="axAboutBack" type="button" aria-label="返回">←</button><h2>关于本插件</h2></div>'
+            + '<div class="ax-about-head"><button class="ax-about-back" id="axAboutBack" type="button" aria-label="返回">←</button><h2>关于本插件</h2><span class="ax-about-code">AX—' + esc(moduleCode(cfg)) + '</span></div>'
             + '<div class="ax-about-body">'
-            + '<div class="ax-about-profile"><div class="ax-about-logo">' + esc(String(cfg.title || 'A').slice(0, 1)) + '</div>'
-            + '<div><div class="ax-about-name">' + esc(cfg.title) + '</div>'
-            + '<div class="ax-about-meta">v' + esc(cfg.version || '') + ' · ' + esc(cfg.category || 'AxManager 插件') + '</div></div></div>'
+            + '<div class="ax-about-profile"><div class="ax-about-logo">' + esc(moduleCode(cfg)) + '</div>'
+            + '<div><div class="ax-about-kicker">MODULE DOSSIER / 模块档案</div>'
+            + '<div class="ax-about-name">' + esc(cfg.title) + '</div>'
+            + '<div class="ax-about-meta">v' + esc(cfg.version || '') + ' · ' + esc(cfg.category || 'AxManager 插件') + ' · ' + esc(cfg.id || '') + '</div></div></div>'
             + '<div class="ax-about-desc">' + esc(cfg.description || cfg.subtitle || '') + '</div>'
             + '<div class="ax-about-chips">' + chips.map(function (c) { return '<span class="ax-about-chip">' + esc(c) + '</span>'; }).join('') + '</div>'
             + '<div class="ax-about-section"><h3>技术交流</h3>'
@@ -428,12 +447,16 @@
         var accent2 = hexToRgb(cfg.accent2 || cfg.accent || '#a855f7');
         document.documentElement.style.setProperty('--ax-a', accent);
         document.documentElement.style.setProperty('--ax-a2', accent2);
+        document.documentElement.style.setProperty('--ax-a-deep', shadeRgb(accent, .56));
 
+        var code = moduleCode(cfg);
         var h = '';
+        h += '<div class="ax-statusbar"><span><i></i>AXMANAGER / SHELL UID 2000</span><span>MODULE ' + esc(code) + '</span></div>';
         h += '<header class="ax-hero"><div class="ax-tools">'
             + '<button class="ax-tool" id="axTheme" type="button" aria-label="切换主题"></button>'
             + '<button class="ax-tool" id="axAboutOpen" type="button" aria-label="关于本插件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div>'
-            + '<div class="ax-hero-in">';
+            + '<div class="ax-hero-grid"><div class="ax-hero-in">';
+        h += '<div class="ax-hero-kicker"><span>' + esc(cfg.category || 'AXMANAGER PLUGIN') + '</span><span>v' + esc(cfg.version || '') + '</span></div>';
         h += '<div class="ax-hero-badge"><span class="ax-dot"></span>' + esc(cfg.badge || '免 Root · ADB 级') + '</div>';
         h += '<h1>' + esc(cfg.title) + '</h1>';
         if (cfg.subtitle) h += '<div class="ax-sub">' + esc(cfg.subtitle) + '</div>';
@@ -442,7 +465,9 @@
                 return '<span class="ax-chip">' + esc(c) + '</span>';
             }).join('') + '</div>';
         }
-        h += '</div></header>';
+        h += '<div class="ax-hero-meta"><span>' + esc(cfg.id || '') + '</span><span>ROLLBACK READY</span><span>NO ROOT</span></div>';
+        h += '</div><div class="ax-hero-mark" aria-hidden="true"><span class="ax-hero-mark-code">' + esc(code) + '</span>'
+            + '<span class="ax-hero-mark-label">CONTROL<br>MODULE</span><span class="ax-hero-mark-corner">↗</span></div></div></header>';
         h += capabilityHtml(cfg);
         h += '<main id="axBody"></main>';
         h += '<footer class="ax-foot"><b>' + esc(cfg.title) + '</b> · AxManager 插件<br>'
@@ -498,7 +523,9 @@
 
         if (sec.title) {
             var st = el('div', 'ax-sect');
-            st.innerHTML = '<span>' + esc(sec.title) + '</span>';
+            st.innerHTML = '<span class="ax-sect-num">' + pad2(idx + 1) + '</span>'
+                + '<span class="ax-sect-title">' + esc(sec.title) + '</span>'
+                + '<span class="ax-sect-type">' + esc(String(sec.type || '').toUpperCase()) + '</span>';
             frag.appendChild(st);
         }
 
@@ -519,22 +546,24 @@
 
             case 'profiles': {
                 state[sec.id || 'profile'] = sec.value || (sec.items[0] && sec.items[0].id);
-                sec.items.forEach(function (it) {
+                sec.items.forEach(function (it, pi) {
                     var b = el('button', 'ax-opt' + (it.id === state[sec.id || 'profile'] ? ' sel' : ''));
                     b.type = 'button';
                     b.dataset.v = it.id;
-                    b.innerHTML = '<div class="ax-opt-row">'
+                    b.innerHTML = '<span class="ax-opt-index">' + pad2(pi + 1) + '</span>'
+                        + '<div class="ax-opt-row">'
                         + '<div class="ax-opt-ico">' + esc(it.icon || '◆') + '</div>'
                         + '<div class="ax-opt-txt"><div class="ax-opt-t">' + esc(it.title) + '</div>'
                         + '<div class="ax-opt-d">' + esc(it.desc || '') + '</div></div></div>'
                         + '<div class="ax-opt-tags">' + (it.tags || []).map(function (t) {
                             return '<span class="ax-tag">' + esc(t) + '</span>';
                         }).join('') + '</div>'
-                        + '<div class="ax-opt-check"></div>';
+                        + '<div class="ax-opt-check"></div><span class="ax-opt-state">ACTIVE</span>';
                     b.onclick = function () {
                         box.querySelectorAll('.ax-opt').forEach(function (x) { x.classList.remove('sel'); });
                         b.classList.add('sel');
                         state[sec.id || 'profile'] = it.id;
+                        if (UI.updateDock) UI.updateDock();
                     };
                     box.appendChild(b);
                 });
@@ -543,15 +572,17 @@
 
             case 'actions': {
                 var g = el('div', 'ax-grid');
-                sec.items.forEach(function (it) {
+                sec.items.forEach(function (it, ai) {
                     // 危险动作自动识别：回滚/恢复原厂/卸载/清空/编译这类操作
                     // 即使插件配置忘了写 danger/confirm，也强制二次确认并标红。
                     var risky = it.danger === true || /^(revert|restore|restoreall|uninstall|wipe|clear|clean|reset|compile|eraseall)/i
                         .test(String(it.verb || it.id || ''));
                     var b = el('button', 'ax-act' + (risky ? ' danger' : ''));
                     b.type = 'button';
-                    b.innerHTML = '<div class="ax-act-ico">' + esc(it.icon || '⚙') + '</div>'
-                        + '<div class="ax-act-l">' + esc(it.label) + '</div>';
+                    b.innerHTML = '<span class="ax-act-index">' + pad2(ai + 1) + '</span>'
+                        + '<div class="ax-act-ico">' + esc(it.icon || '⚙') + '</div>'
+                        + '<div class="ax-act-l">' + esc(it.label) + '</div>'
+                        + '<span class="ax-act-arrow">↗</span>';
                     b.onclick = function () {
                         var ask = it.confirm || (risky ? '此操作会改动系统设置，可能影响正在运行的应用。确定继续？' : '');
                         (ask ? UI.confirm(it.label, ask, '继续') : Promise.resolve(true))
@@ -576,10 +607,11 @@
             case 'metrics': {
                 var mg = el('div', 'ax-metrics');
                 mg.id = wrapId + 'M';
-                sec.fields.forEach(function (f) {
+                sec.fields.forEach(function (f, mi) {
                     var c = el('div', 'ax-metric');
                     c.dataset.k = f.key;
-                    c.innerHTML = '<div class="ax-metric-h">' + esc(f.icon || '') + '<span>' + esc(f.label) + '</span></div>'
+                    c.innerHTML = '<span class="ax-metric-index">' + pad2(mi + 1) + '</span>'
+                        + '<div class="ax-metric-h">' + esc(f.icon || '') + '<span>' + esc(f.label) + '</span></div>'
                         + '<div class="ax-metric-v"><span class="v">—</span>'
                         + (f.unit ? '<span class="ax-metric-u">' + esc(f.unit) + '</span>' : '') + '</div>'
                         + (f.bar ? '<div class="ax-bar"><div class="ax-bar-f"></div></div>' : '');
@@ -822,12 +854,13 @@
                 }
                 node.innerHTML = '';
                 // 约定格式： 标题 | 副标题 | 徽标 | 徽标类型 | 点击载荷
-                lines.slice(0, sec.limit || 200).forEach(function (l) {
+                lines.slice(0, sec.limit || 200).forEach(function (l, li) {
                     var p = l.split('|');
                     var row = el('div', 'ax-li' + (sec.clickVerb ? ' ax-li-tap' : ''));
                     var pill = p[2] ? '<span class="ax-pill ' + esc((p[3] || 'dim').trim()) + '">'
                         + esc(p[2].trim()) + '</span>' : '';
-                    row.innerHTML = '<div class="ax-li-txt"><div class="ax-li-t">' + esc((p[0] || '').trim())
+                    row.innerHTML = '<span class="ax-li-index">' + pad2(li + 1) + '</span>'
+                        + '<div class="ax-li-txt"><div class="ax-li-t">' + esc((p[0] || '').trim())
                         + '</div>' + (p[1] ? '<div class="ax-li-d">' + esc(p[1].trim()) + '</div>' : '')
                         + '</div>' + pill;
                     if (sec.clickVerb) {
@@ -865,16 +898,25 @@
 
     /* --------------------------------------------------------- 主操作区 */
     function renderCta(cfg) {
-        var body = document.getElementById('axBody');
-        var wrap = el('div', 'ax-cta ax-in');
-        wrap.style.animationDelay = '420ms';
+        var hasApply = cfg.apply !== false;
+        var hasRevert = cfg.revert !== false;
+        var extras = cfg.extraButtons || [];
+        if (!hasApply && !hasRevert && !extras.length) { UI.updateDock = null; return; }
 
-        if (cfg.apply !== false) {
+        var wrap = el('div', 'ax-dock ax-in');
+        wrap.id = 'axDock';
+        wrap.style.animationDelay = '420ms';
+        wrap.innerHTML = '<div class="ax-dock-meta"><span class="ax-dock-dot"></span>'
+            + '<span id="axDockState" aria-live="polite">模块已就绪</span>'
+            + '<span class="ax-dock-code">AX—' + esc(moduleCode(cfg)) + '</span></div><div class="ax-dock-actions"></div>';
+        var actions = wrap.querySelector('.ax-dock-actions');
+
+        if (hasApply) {
             var ap = el('button', 'ax-btn ax-btn-primary');
             ap.type = 'button';
             ap.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
                 + 'stroke-width="2.6" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>'
-                + esc(cfg.applyLabel || '应用所选方案');
+                + '<span>' + esc(cfg.applyLabel || '应用所选方案') + '</span>';
             ap.onclick = function () {
                 var pid = state[cfg.profileId || 'profile'];
                 run({
@@ -885,25 +927,25 @@
                     then: function (r) { refreshAll(); }
                 });
             };
-            wrap.appendChild(ap);
+            actions.appendChild(ap);
         }
 
-        (cfg.extraButtons || []).forEach(function (b) {
+        extras.forEach(function (b) {
             var n = el('button', 'ax-btn ax-btn-tonal');
             n.type = 'button';
             n.textContent = b.label;
             n.onclick = function () {
                 run({ verb: b.verb, args: b.args || [], btn: n, busyLabel: b.label + '…', then: function () { refreshAll(); } });
             };
-            wrap.appendChild(n);
+            actions.appendChild(n);
         });
 
-        if (cfg.revert !== false) {
+        if (hasRevert) {
             var rv = el('button', 'ax-btn ax-btn-ghost');
             rv.type = 'button';
             rv.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
                 + 'stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.7 9.7 0 0 0-6.7 2.7L3 8"/>'
-                + '<path d="M3 3v5h5"/></svg>' + esc(cfg.revertLabel || '一键回滚全部改动');
+                + '<path d="M3 3v5h5"/></svg><span>' + esc(cfg.revertLabel || '一键回滚全部改动') + '</span>';
             rv.onclick = function () {
                 UI.confirm('回滚全部改动',
                     '将依据修改日志把本插件改过的每一项设置恢复到原始值，未被本插件修改的内容不受影响。',
@@ -913,10 +955,23 @@
                     run({ verb: 'revert', btn: rv, busyLabel: '正在回滚…', then: function () { refreshAll(); } });
                 });
             };
-            wrap.appendChild(rv);
+            actions.appendChild(rv);
         }
 
-        body.appendChild(wrap);
+        UI.updateDock = function () {
+            var target = document.getElementById('axDockState');
+            if (!target) return;
+            var pid = state[cfg.profileId || 'profile'];
+            var label = '';
+            (cfg.sections || []).forEach(function (s) {
+                if (s.type !== 'profiles' || (s.id || 'profile') !== (cfg.profileId || 'profile')) return;
+                (s.items || []).forEach(function (it) { if (it.id === pid) label = it.title; });
+            });
+            target.textContent = label ? ('当前方案 · ' + label) : (cfg.category || '模块已就绪');
+        };
+        UI.updateDock();
+        document.body.classList.add('ax-has-dock');
+        document.body.appendChild(wrap);
     }
 
     /* --------------------------------------------------------------- app */
@@ -938,6 +993,7 @@
                     t.parentNode.querySelectorAll('.ax-opt').forEach(function (x) { x.classList.remove('sel'); });
                     t.classList.add('sel');
                     state[cfg.profileId || 'profile'] = v;
+                    if (UI.updateDock) UI.updateDock();
                 });
             }
             if (!bridge) {

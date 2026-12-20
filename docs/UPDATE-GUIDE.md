@@ -42,9 +42,9 @@ updateJson=https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/upd
 
 ```json
 {
-  "version": "2.4.1",
-  "versionCode": 25,
-  "zipUrl": "https://github.com/abysssnare/Axmanager-modle/releases/download/v2.4.1/<id>.zip",
+  "version": "2.5.1",
+  "versionCode": 26,
+  "zipUrl": "https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/<id>.zip",
   "changelog": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/changelog.md"
 }
 ```
