@@ -111,7 +111,12 @@ if [ -f dist/index.json ]; then
     fi
 fi
 
-# 7. ownership baseline 不得包含已不存在的冲突（防止豁免清单腐烂）
+# 7. 原地更新清单：updateJson / versionCode / zipUrl / index 一致性
+if [ -f tools/verify-updates.mjs ]; then
+    node tools/verify-updates.mjs || fail=$((fail + 1))
+fi
+
+# 8. ownership baseline 不得包含已不存在的冲突（防止豁免清单腐烂）
 if [ -f tools/ownership-baseline.json ] && [ -f dist/ownership.json ]; then
     stale=$(python3 - <<'PY' 2>/dev/null
 import json

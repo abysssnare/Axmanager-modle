@@ -1,5 +1,32 @@
 # 变更日志
 
+## v2.4.1（2026-12）— 原地更新与状态镜像回迁
+
+本版不新增插件，解决「下一版本不用移除模块即可更新」的最后一公里问题。
+
+### 原地更新
+
+- `module.prop` 注入 `updateJson`；构建期生成 `updates/<id>.json`、`updates/index.json`
+  与 `updates/changelog.md`，版本与仓库地址全部来自 `repo.json`。
+- AxManager 比较 `versionCode` 后显示「更新」，确认 changelog 即下载 `zipUrl`
+  原地覆盖安装，用户无需先移除模块。
+- 新增 `tools/verify-updates.mjs`，静态校验 `updateJson`、版本、URL 模板与插件清单；
+  设置 `CHECK_UPDATE_URLS=1` 可额外做联网 HEAD 检查。
+
+### 状态镜像
+
+- `axcore.sh` 把回滚日志、档位与用户配置镜像到 `$AXERONDIR/ax_state/<id>/`，
+  显式 `chmod 0700`；日志写入与档位保存都会同步，回滚/卸载后自动清理。
+- `customize.sh` 按 `schema=1` 回迁状态，不回滚、不重写任何系统设置；
+  重复安装保留第一次 `update.info`，未知 schema 拒绝回迁并保留镜像。
+- `uninstall.sh` 同步清理镜像，支持 `AX_MIRROR_DIR` 覆盖路径。
+
+### 验证
+
+- 新增 `tests/upgrade.sh`，按宿主真实时序覆盖「应用 → 删目录 → 覆盖安装 → 回迁 → 回滚」，
+  并加入更新清单静态断言；CI 已纳入必经步骤。
+- 版本升级为 `2.4.1 / 25`，47 个插件清单与发布包同步重建。
+
 ## v2.4.0（2026-12）— 统一 WebUI、About 与社区体验
 
 本版不新增插件，专注把 47 个插件的公共体验与仓库可维护性一起升级。

@@ -1,8 +1,8 @@
 {
   "id": "app_backup_ax",
   "name": "应用备份与恢复",
-  "version": "2.4.0",
-  "versionCode": 24,
+  "version": "2.4.1",
+  "versionCode": 25,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "应用管理",

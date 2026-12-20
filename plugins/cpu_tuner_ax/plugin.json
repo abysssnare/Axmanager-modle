@@ -1,8 +1,8 @@
 {
   "id": "cpu_tuner_ax",
   "name": "CPU 调度与性能模式",
-  "version": "2.4.0",
-  "versionCode": 24,
+  "version": "2.4.1",
+  "versionCode": 25,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",

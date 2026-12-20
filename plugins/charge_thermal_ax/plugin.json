@@ -1,8 +1,8 @@
 {
   "id": "charge_thermal_ax",
   "name": "充电温控与耗电策略",
-  "version": "2.4.0",
-  "versionCode": 24,
+  "version": "2.4.1",
+  "versionCode": 25,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",
