@@ -78,12 +78,67 @@ ax_init() {
         ''|*[!0-9]*) AX_USER=0 ;;
         esac
     fi
+
+    # 跨版本状态镜像：宿主更新插件时会 rm -rf 整个 plugins/<id>，
+    # 且不执行 uninstall.sh，.state 会被整包删掉。镜像放在宿主不会清理的
+    # $AXERONDIR/ax_state/<id>/，由 customize.sh 在安装期回迁。
+    # 非宿主环境（离线回归）不设置 AXERONDIR / AX_MIRROR_DIR 时禁用镜像。
+    AX_MIRROR=''
+    if [ -n "${AX_MIRROR_DIR:-}" ]; then
+        AX_MIRROR="$AX_MIRROR_DIR/$MODID"
+    elif [ -n "${AXERONDIR:-}" ]; then
+        AX_MIRROR="$AXERONDIR/ax_state/$MODID"
+    fi
+    ax_mirror_save
 }
 
 # 读取本模块 module.prop 中的字段
 ax_prop_get_local() {
     [ -f "$MODDIR/module.prop" ] || return 1
     sed -n "s/^$1=//p" "$MODDIR/module.prop" 2>/dev/null | head -1 | tr -d '\r'
+}
+
+# ---------------------------------------------------------------------------
+# 状态镜像：只镜像「回滚日志 / 档位 / 用户配置」这三类可继承状态。
+# PID、守护状态机、受限标记、事件、采集快照都是瞬时状态，刻意不镜像，
+# 更新后由 service.sh / bootstart 重建，避免把过期状态带进新版本。
+# 镜像失败绝不能影响正常写入与回滚，因此所有操作静默且失败不致命。
+# ---------------------------------------------------------------------------
+AX_STATE_SCHEMA=1
+
+ax_mirror_clear() {
+    [ -n "${AX_MIRROR:-}" ] && rm -rf "$AX_MIRROR" 2>/dev/null
+    return 0
+}
+
+ax_mirror_save() {
+    [ -n "${AX_MIRROR:-}" ] || return 0
+    if [ ! -s "$AX_JOURNAL" ] && [ ! -s "$AX_PROFILE" ] &&
+       [ ! -s "${AX_STATE:-}/guard.conf" ]; then
+        rm -rf "$AX_MIRROR" 2>/dev/null
+        return 0
+    fi
+    mkdir -p "$AX_MIRROR" 2>/dev/null || return 0
+    chmod 0700 "$AX_MIRROR" 2>/dev/null
+    printf 'schema=%s\nversion=%s\nversionCode=%s\n' \
+        "$AX_STATE_SCHEMA" "$(ax_prop_get_local version)" "$(ax_prop_get_local versionCode)" \
+        >"$AX_MIRROR/meta" 2>/dev/null || return 0
+    if [ -s "$AX_JOURNAL" ]; then
+        cp "$AX_JOURNAL" "$AX_MIRROR/journal.tsv" 2>/dev/null || return 0
+    else
+        rm -f "$AX_MIRROR/journal.tsv" 2>/dev/null
+    fi
+    if [ -s "$AX_PROFILE" ]; then
+        cp "$AX_PROFILE" "$AX_MIRROR/profile" 2>/dev/null || return 0
+    else
+        rm -f "$AX_MIRROR/profile" 2>/dev/null
+    fi
+    if [ -s "$AX_STATE/guard.conf" ]; then
+        cp "$AX_STATE/guard.conf" "$AX_MIRROR/guard.conf" 2>/dev/null
+    else
+        rm -f "$AX_MIRROR/guard.conf" 2>/dev/null
+    fi
+    return 0
 }
 
 # ---------------------------------------------------------------------------
@@ -140,6 +195,8 @@ _ax_journal_has() {
 _ax_journal_add() {
     _ax_journal_has "$1" "$2" "$3" && return 0
     printf '%s\t%s\t%s\t%s\n' "$1" "$2" "$3" "$4" >>"$AX_JOURNAL"
+    # 守护型插件的降级写入不经过 ax_finish，必须在这里同步镜像
+    ax_mirror_save
 }
 
 # 取日志行的第 N 个字段（1..4）。用 cut 而不是 IFS，避免 tab 语义差异。
@@ -730,6 +787,7 @@ ax_revert_all() {
     if [ ! -s "$AX_JOURNAL" ]; then
         ax_info "没有需要回滚的记录，当前已是原始状态"
         rm -f "$AX_PROFILE" 2>/dev/null
+        ax_mirror_clear
         return 0
     fi
 
@@ -774,6 +832,8 @@ ax_revert_all() {
     fi
 
     rm -f "$AX_JOURNAL" "$AX_PROFILE" 2>/dev/null
+    # 回滚完成即回到原始状态，镜像必须一起清掉，避免下次安装误判成升级
+    ax_mirror_clear
     if [ "$_lost" -gt 0 ]; then
         ax_warn "已回滚 $_n 项；其中 $_lost 项因缺少原始值只能保持现状"
         return 0
@@ -785,7 +845,7 @@ ax_revert_all() {
 # ---------------------------------------------------------------------------
 # 档位状态：记录/读取当前生效的方案，供 WebUI 高亮与开机自恢复使用
 # ---------------------------------------------------------------------------
-ax_profile_save() { echo "$1" >"$AX_PROFILE" 2>/dev/null; }
+ax_profile_save() { echo "$1" >"$AX_PROFILE" 2>/dev/null; ax_mirror_save; }
 ax_profile_load() { cat "$AX_PROFILE" 2>/dev/null | tr -d '\r\n'; }
 
 # 应用收尾：输出统计并保存档位，结果行按三态返回

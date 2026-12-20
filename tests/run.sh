@@ -16,6 +16,8 @@ set -uo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 WORK=$(mktemp -d "${TMPDIR:-/tmp}/ax-mock.XXXXXX")
+# Git Bash 的 TMPDIR 可能是 Windows 路径，转成 POSIX 路径才能放进 PATH
+command -v cygpath >/dev/null 2>&1 && WORK=$(cygpath -u "$WORK")
 BIN="$WORK/bin"
 export MOCK_STATE="$WORK/state"
 export MOCK_BIN="$BIN"

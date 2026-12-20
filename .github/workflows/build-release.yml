@@ -60,6 +60,7 @@ jobs:
           bash tests/core.sh
           bash tests/netprobe.sh
           bash tests/run.sh
+          bash tests/upgrade.sh
           node tests/ui-args.cjs
           node tests/ui-cmd.cjs
           node tests/ui-shell.cjs

@@ -28,6 +28,7 @@ const COMMON = join(ROOT, 'common');
 const LIBS = join(COMMON, 'libs');
 const DIST = join(ROOT, 'dist');
 const RELEASES = join(ROOT, 'releases');
+const UPDATES = join(ROOT, 'updates');
 
 const ID_RE = /^[a-zA-Z][a-zA-Z0-9._-]+$/;
 
@@ -54,6 +55,9 @@ for (const k of ['qqGroup', 'qqLabel', 'kuaishouId', 'kuaishouUrl', 'kuaishouQr'
         process.exit(1);
     }
 }
+
+const REPO_URL = `https://github.com/${REPO_CFG.owner}/${REPO_CFG.repo}`;
+const RAW_BASE = `https://raw.githubusercontent.com/${REPO_CFG.owner}/${REPO_CFG.repo}/main`;
 
 /* 可复现构建：固定时间戳，可用 SOURCE_DATE_EPOCH 覆盖 */
 const EPOCH = Number(process.env.SOURCE_DATE_EPOCH) || 1700000000;
@@ -302,6 +306,9 @@ for (const id of ids) {
         `author=${cfg.author || 'MJH'}`,
         `description=${cfg.description}`,
         `axeronPlugin=${cfg.axeronPlugin}`,
+        // AxManager 定期拉取该 JSON 比较 versionCode，大于已安装版本时显示「更新」；
+        // 确认后走 install_plugin 原地覆盖，无需用户先移除模块。
+        `updateJson=${RAW_BASE}/updates/${cfg.id}.json`,
         ''
     ].join('\n');
 
@@ -490,6 +497,41 @@ writeLF(join(DIST, 'index.json'), JSON.stringify({
     versionCode: REPO_CFG.versionCode,
     plugins: built.map((p) => ({ ...p, affects: affectsOf(p.id) }))
 }, null, 2));
+
+/* ---------------------------------------------------------- 原地更新清单
+ * module.prop 的 updateJson 指向 updates/<id>.json。AxManager 比较 versionCode，
+ * 大于已安装版本时显示「更新」，确认 changelog（Markdown URL）后下载 zipUrl
+ * 并调用 install_plugin 原地覆盖。地址与版本全部来自 repo.json 单一数据源。
+ * ------------------------------------------------------------------------- */
+mkdirSync(UPDATES, { recursive: true });
+for (const id of allIds) {
+    writeLF(join(UPDATES, `${id}.json`), JSON.stringify({
+        version: REPO_CFG.version,
+        versionCode: REPO_CFG.versionCode,
+        zipUrl: `${REPO_URL}/releases/download/v${REPO_CFG.version}/${id}.zip`,
+        changelog: `${RAW_BASE}/updates/changelog.md`
+    }, null, 2));
+}
+writeLF(join(UPDATES, 'index.json'), JSON.stringify({
+    generated: BUILD_DATE,
+    version: REPO_CFG.version,
+    versionCode: REPO_CFG.versionCode,
+    count: allIds.length,
+    updateJsonBase: `${RAW_BASE}/updates`,
+    plugins: allIds.map((id) => ({ id, updateJson: `${RAW_BASE}/updates/${id}.json` }))
+}, null, 2));
+writeLF(join(UPDATES, 'changelog.md'), [
+    `# v${REPO_CFG.version} 更新说明`,
+    '',
+    `- 共 ${allIds.length} 个插件，可直接点「更新」原地升级，**无需先移除模块**。`,
+    '- 升级过程不回滚、不重写任何系统设置；回滚日志与当前档位由状态镜像自动继承，',
+    '  新版本里点「一键回滚」仍可还原到最初状态。',
+    '- 守护型插件的后台进程由开机脚本按单实例锁重建，不会残留多个循环。',
+    '',
+    `完整变更见 [CHANGELOG.md](${REPO_URL}/blob/main/CHANGELOG.md)，`,
+    `发布包见 [Releases](${REPO_URL}/releases/latest)。`,
+    ''
+].join('\n'));
 
 if (rawViolations.length) {
     console.error('✖ 检测到绕过日志的裸 settings 写入（必须改用 ax_set / ax_unset）：');

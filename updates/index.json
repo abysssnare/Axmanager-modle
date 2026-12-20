@@ -1,0 +1,197 @@
+{
+  "generated": "2023-11-14T22:13:20.000Z",
+  "version": "2.5.1",
+  "versionCode": 26,
+  "count": 47,
+  "updateJsonBase": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates",
+  "plugins": [
+    {
+      "id": "ad_block_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/ad_block_ax.json"
+    },
+    {
+      "id": "adb_toolbox_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/adb_toolbox_ax.json"
+    },
+    {
+      "id": "apk_manager_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/apk_manager_ax.json"
+    },
+    {
+      "id": "app_backup_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/app_backup_ax.json"
+    },
+    {
+      "id": "app_freeze_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/app_freeze_ax.json"
+    },
+    {
+      "id": "app_ops_manager_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/app_ops_manager_ax.json"
+    },
+    {
+      "id": "audio_balance_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/audio_balance_ax.json"
+    },
+    {
+      "id": "auto_input_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/auto_input_ax.json"
+    },
+    {
+      "id": "background_optimize_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/background_optimize_ax.json"
+    },
+    {
+      "id": "battery_guardian_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/battery_guardian_ax.json"
+    },
+    {
+      "id": "bluetooth_audio_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/bluetooth_audio_ax.json"
+    },
+    {
+      "id": "boot_control_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/boot_control_ax.json"
+    },
+    {
+      "id": "capability_probe_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/capability_probe_ax.json"
+    },
+    {
+      "id": "carrier_mode_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/carrier_mode_ax.json"
+    },
+    {
+      "id": "cellular_guard_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/cellular_guard_ax.json"
+    },
+    {
+      "id": "charge_thermal_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/charge_thermal_ax.json"
+    },
+    {
+      "id": "cpu_tuner_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/cpu_tuner_ax.json"
+    },
+    {
+      "id": "device_info_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/device_info_ax.json"
+    },
+    {
+      "id": "display_color_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/display_color_ax.json"
+    },
+    {
+      "id": "doze_tuner_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/doze_tuner_ax.json"
+    },
+    {
+      "id": "game_gpu_tune_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/game_gpu_tune_ax.json"
+    },
+    {
+      "id": "game_toolbox_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/game_toolbox_ax.json"
+    },
+    {
+      "id": "gps_optimizer_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/gps_optimizer_ax.json"
+    },
+    {
+      "id": "gpu_tune_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/gpu_tune_ax.json"
+    },
+    {
+      "id": "logcat_toolbox_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/logcat_toolbox_ax.json"
+    },
+    {
+      "id": "memory_cleaner_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/memory_cleaner_ax.json"
+    },
+    {
+      "id": "network_diag_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/network_diag_ax.json"
+    },
+    {
+      "id": "network_optimize_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/network_optimize_ax.json"
+    },
+    {
+      "id": "notification_control_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/notification_control_ax.json"
+    },
+    {
+      "id": "oem_compat_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/oem_compat_ax.json"
+    },
+    {
+      "id": "ota_guard_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/ota_guard_ax.json"
+    },
+    {
+      "id": "process_guard_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/process_guard_ax.json"
+    },
+    {
+      "id": "proxy_switch_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/proxy_switch_ax.json"
+    },
+    {
+      "id": "quick_settings_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/quick_settings_ax.json"
+    },
+    {
+      "id": "reading_mode_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/reading_mode_ax.json"
+    },
+    {
+      "id": "scene_mode_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/scene_mode_ax.json"
+    },
+    {
+      "id": "sensor_tuner_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/sensor_tuner_ax.json"
+    },
+    {
+      "id": "smart_dns_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/smart_dns_ax.json"
+    },
+    {
+      "id": "storage_cleaner_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/storage_cleaner_ax.json"
+    },
+    {
+      "id": "swap_tuner_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/swap_tuner_ax.json"
+    },
+    {
+      "id": "system_monitor_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/system_monitor_ax.json"
+    },
+    {
+      "id": "system_ui_tweak_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/system_ui_tweak_ax.json"
+    },
+    {
+      "id": "thermal_monitor_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/thermal_monitor_ax.json"
+    },
+    {
+      "id": "traffic_stats_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/traffic_stats_ax.json"
+    },
+    {
+      "id": "ui_customizer_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/ui_customizer_ax.json"
+    },
+    {
+      "id": "vpn_stable_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/vpn_stable_ax.json"
+    },
+    {
+      "id": "wifi_boost_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/wifi_boost_ax.json"
+    }
+  ]
+}

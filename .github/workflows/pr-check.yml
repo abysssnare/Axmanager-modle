@@ -1,0 +1,62 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: 构建与回归检查
+    runs-on: ubuntu-latest
+    env:
+      SOURCE_DATE_EPOCH: '1700000000'
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 安装校验依赖
+        run: sudo apt-get update -qq && sudo apt-get install -y unzip
+
+      - name: 文档单一数据源检查
+        run: |
+          node tools/gen-readme.mjs
+          node tools/gen-docs.mjs
+          git diff --exit-code -- README.md docs/index.html docs/assets/data.js
+
+      - name: 构建插件
+        run: node tools/build.mjs
+
+      - name: 静态校验
+        run: bash tools/check.sh
+
+      - name: 回归测试
+        run: |
+          bash tests/core.sh
+          bash tests/netprobe.sh
+          bash tests/run.sh
+          bash tests/upgrade.sh
+          node tests/ui-args.cjs
+          node tests/ui-cmd.cjs
+          node tests/ui-shell.cjs
+
+      - name: 更新清单静态校验
+        run: node tools/verify-updates.mjs
+
+      - name: 构建结果摘要
+        run: |
+          {
+            echo "### PR 检查结果"
+            echo ""
+            echo "- 插件数量：**$(node -p "JSON.parse(require('fs').readFileSync('dist/index.json','utf8')).count")**"
+            echo "- 安装包数量：**$(ls -1 releases/*.zip | wc -l)**"
+            echo "- 静态校验、更新清单校验、核心/共享库/回滚/升级/WebUI 回归全部通过"
+          } >> "$GITHUB_STEP_SUMMARY"

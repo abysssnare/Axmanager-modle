@@ -16,6 +16,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Android%208.0%2B-3ddc84?style=flat-square)](https://www.android.com/)
 [![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 [![Build](https://github.com/abysssnare/Axmanager-modle/actions/workflows/build-release.yml/badge.svg?style=flat-square)](https://github.com/abysssnare/Axmanager-modle/actions/workflows/build-release.yml)
+[![PR Check](https://github.com/abysssnare/Axmanager-modle/actions/workflows/pr-check.yml/badge.svg?style=flat-square)](https://github.com/abysssnare/Axmanager-modle/actions/workflows/pr-check.yml)
 [![WebUI](https://img.shields.io/badge/WebUI-About%20%2B%20Light%2FDark-0ea5e9?style=flat-square)](#v24统一-webui-与社区体验)
 [![Community](https://img.shields.io/badge/%E6%8A%80%E6%9C%AF%E4%BA%A4%E6%B5%81%E7%BE%A4-QQ%20Group-12b7f5?style=flat-square)](#社区与反馈)
 
@@ -230,90 +231,90 @@ WebUI 侧同步修掉了四个交互缺陷：参数按空格切分导致含空�
 <!-- STATS:END -->
 
 <!-- PLUGINS:START -->
-> 点击**模块名**即可下载对应的 zip（当前版本 `v2.5.0`）；
+> 点击**模块名**即可下载对应的 zip（当前版本 `v2.5.1`）；
 > 也可前往 [Releases 页面](https://github.com/abysssnare/Axmanager-modle/releases/latest) 一次性下载全部。
 
 ### ⚙️ 系统调优
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
-| [**capability_probe_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/capability_probe_ax.zip) | 逐项实测本机 shell 能写什么、能不能读回，把「点了没反应」变成四态结论 | `settings` `appops` `cmd` |
-| [**charge_thermal_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/charge_thermal_ax.zip) | 覆盖温控节流档位、省电触发阈值与充电保持唤醒（充电电流需 root） | `thermalservice` `low_power` `实时电流` |
-| [**cpu_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/cpu_tuner_ax.zip) | 以官方 power / thermalservice 接口调节调度与节流，附 ART 预编译提速 | `cmd power` `thermalservice` `冻结器` |
-| [**doze_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/doze_tuner_ax.zip) | 以 standby bucket 与后台运行权限管控待机耗电，通讯应用自动豁免 | `standby bucket` `appops` `白名单` |
-| [**gpu_tune_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/gpu_tune_ax.zip) | 调节屏幕刷新率上限与合成负载，替代无效的免 root GPU 超频 | `peak_refresh_rate` `自适应刷新率` `60/120Hz` |
-| [**memory_cleaner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/memory_cleaner_ax.zip) | trim-caches 回收 + 后台进程清理 + 临时文件清理，含只读分析模式 | `trim-caches` `am kill` `/data/local/tmp` |
-| [**oem_compat_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/oem_compat_ax.zip) | 厂商 × 键矩阵 · 四态写入实测 · PNM 键名替换结论 · 导出兼容性报告 | `OEM 矩阵` `四态实测` `键名替换` |
-| [**sensor_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/sensor_tuner_ax.zip) | 管控调用传感器的体感功能以降低待机耗电（采样率需 root，已说明） | `doze_pulse` `wake_gesture` `省电` |
-| [**swap_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/swap_tuner_ax.zip) | 以缓存进程上限与冻结器调节内存压力（ZRAM 需 root，已如实说明） | `activity_manager` `freezer` `trim-caches` |
+| [**capability_probe_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/capability_probe_ax.zip) | 逐项实测本机 shell 能写什么、能不能读回，把「点了没反应」变成四态结论 | `settings` `appops` `cmd` |
+| [**charge_thermal_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/charge_thermal_ax.zip) | 覆盖温控节流档位、省电触发阈值与充电保持唤醒（充电电流需 root） | `thermalservice` `low_power` `实时电流` |
+| [**cpu_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/cpu_tuner_ax.zip) | 以官方 power / thermalservice 接口调节调度与节流，附 ART 预编译提速 | `cmd power` `thermalservice` `冻结器` |
+| [**doze_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/doze_tuner_ax.zip) | 以 standby bucket 与后台运行权限管控待机耗电，通讯应用自动豁免 | `standby bucket` `appops` `白名单` |
+| [**gpu_tune_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/gpu_tune_ax.zip) | 调节屏幕刷新率上限与合成负载，替代无效的免 root GPU 超频 | `peak_refresh_rate` `自适应刷新率` `60/120Hz` |
+| [**memory_cleaner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/memory_cleaner_ax.zip) | trim-caches 回收 + 后台进程清理 + 临时文件清理，含只读分析模式 | `trim-caches` `am kill` `/data/local/tmp` |
+| [**oem_compat_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/oem_compat_ax.zip) | 厂商 × 键矩阵 · 四态写入实测 · PNM 键名替换结论 · 导出兼容性报告 | `OEM 矩阵` `四态实测` `键名替换` |
+| [**sensor_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/sensor_tuner_ax.zip) | 管控调用传感器的体感功能以降低待机耗电（采样率需 root，已说明） | `doze_pulse` `wake_gesture` `省电` |
+| [**swap_tuner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/swap_tuner_ax.zip) | 以缓存进程上限与冻结器调节内存压力（ZRAM 需 root，已如实说明） | `activity_manager` `freezer` `trim-caches` |
 
 ### 🌐 网络优化
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
-| [**bluetooth_audio_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/bluetooth_audio_ax.zip) | 蓝牙开关、后台扫描、媒体与 SCO 音量、声道平衡（编解码需 root） | `svc bluetooth` `media volume` `master_balance` |
-| [**carrier_mode_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/carrier_mode_ax.zip) | AOSP RILConstants 权威数值表 · 运营商自动识别 · 双卡同步 · 游戏锁 LTE Only | `RILConstants` `preferred_network_mode` `LTE Only` |
-| [**cellular_guard_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/cellular_guard_ax.zip) | 120 秒检测 RSRP/SINR/Ping · 假满格自动降 4G · 冷却防振荡 · 无网死锁回退 | `RSRP / SINR` `假满格判定` `防振荡冷却` |
-| [**network_optimize_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/network_optimize_ax.zip) | 私有 DNS (DoT) / 息屏网络策略 / 后台扫描管控（TCP 参数需 root） | `Private DNS` `DoT` `wifi_sleep_policy` |
-| [**proxy_switch_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/proxy_switch_ax.zip) | 系统级 HTTP 代理切换与排除列表管理，支持自定义与一键直连 | `http_proxy` `排除列表` `抓包` |
-| [**scene_mode_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/scene_mode_ax.zip) | 视频 / 游戏 / 社交 / 下载 / 恢复默认 · DNS 预热 · 游戏锁 LTE + Data Saver | `场景模式` `DNS 预热` `Data Saver` |
-| [**smart_dns_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/smart_dns_ax.zip) | 6 家 DoT 测速优选 · private_dns_specifier 正确键 · 853 自检 · 场景域名预热 | `Private DNS` `DoT 853` `6 家测速` |
-| [**vpn_stable_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/vpn_stable_ax.zip) | 代理稳定模式 · LTE 锁定防隧道断流 · Data Saver 白名单可回滚 · 语音副作用告知 | `代理稳定` `LTE Only` `Data Saver` |
-| [**wifi_boost_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/wifi_boost_ax.zip) | 减少系统断网与自动切网行为，提升实际可用体验（信号强度需 root） | `wifi_sleep_policy` `watchdog` `avoid_bad_wifi` |
+| [**bluetooth_audio_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/bluetooth_audio_ax.zip) | 蓝牙开关、后台扫描、媒体与 SCO 音量、声道平衡（编解码需 root） | `svc bluetooth` `media volume` `master_balance` |
+| [**carrier_mode_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/carrier_mode_ax.zip) | AOSP RILConstants 权威数值表 · 运营商自动识别 · 双卡同步 · 游戏锁 LTE Only | `RILConstants` `preferred_network_mode` `LTE Only` |
+| [**cellular_guard_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/cellular_guard_ax.zip) | 120 秒检测 RSRP/SINR/Ping · 假满格自动降 4G · 冷却防振荡 · 无网死锁回退 | `RSRP / SINR` `假满格判定` `防振荡冷却` |
+| [**network_optimize_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/network_optimize_ax.zip) | 私有 DNS (DoT) / 息屏网络策略 / 后台扫描管控（TCP 参数需 root） | `Private DNS` `DoT` `wifi_sleep_policy` |
+| [**proxy_switch_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/proxy_switch_ax.zip) | 系统级 HTTP 代理切换与排除列表管理，支持自定义与一键直连 | `http_proxy` `排除列表` `抓包` |
+| [**scene_mode_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/scene_mode_ax.zip) | 视频 / 游戏 / 社交 / 下载 / 恢复默认 · DNS 预热 · 游戏锁 LTE + Data Saver | `场景模式` `DNS 预热` `Data Saver` |
+| [**smart_dns_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/smart_dns_ax.zip) | 6 家 DoT 测速优选 · private_dns_specifier 正确键 · 853 自检 · 场景域名预热 | `Private DNS` `DoT 853` `6 家测速` |
+| [**vpn_stable_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/vpn_stable_ax.zip) | 代理稳定模式 · LTE 锁定防隧道断流 · Data Saver 白名单可回滚 · 语音副作用告知 | `代理稳定` `LTE Only` `Data Saver` |
+| [**wifi_boost_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/wifi_boost_ax.zip) | 减少系统断网与自动切网行为，提升实际可用体验（信号强度需 root） | `wifi_sleep_policy` `watchdog` `avoid_bad_wifi` |
 
 ### 🎨 显示与音频
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
-| [**audio_balance_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/audio_balance_ax.zip) | 各音频流音量、左右声道平衡与触感反馈控制 | `media volume` `master_balance` `7 个音频流` |
-| [**display_color_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/display_color_ax.zip) | 亮度 / 自动亮度 / 夜间色温 / 灰度 / 色彩反转（饱和度需 root） | `night_display` `灰度` `色彩反转` |
-| [**reading_mode_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/reading_mode_ax.zip) | 灰度显示、夜间色温、色彩反转与亮度组合的护眼方案 | `灰度显示` `night_display` `色彩反转` |
-| [**ui_customizer_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/ui_customizer_ax.zip) | 状态栏图标显隐、字号与字重、暗色模式与通知/铃声/闹钟音效选择，全部可逆 | `icon_blacklist` `font_scale` `ui_night_mode` |
+| [**audio_balance_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/audio_balance_ax.zip) | 各音频流音量、左右声道平衡与触感反馈控制 | `media volume` `master_balance` `7 个音频流` |
+| [**display_color_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/display_color_ax.zip) | 亮度 / 自动亮度 / 夜间色温 / 灰度 / 色彩反转（饱和度需 root） | `night_display` `灰度` `色彩反转` |
+| [**reading_mode_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/reading_mode_ax.zip) | 灰度显示、夜间色温、色彩反转与亮度组合的护眼方案 | `灰度显示` `night_display` `色彩反转` |
+| [**ui_customizer_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/ui_customizer_ax.zip) | 状态栏图标显隐、字号与字重、暗色模式与通知/铃声/闹钟音效选择，全部可逆 | `icon_blacklist` `font_scale` `ui_night_mode` |
 
 ### 📦 应用管理
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
-| [**apk_manager_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/apk_manager_ax.zip) | 导出已安装 APK、审计危险权限、查看应用清单（系统应用卸载需 root） | `pm path` `权限审计` `批量导出` |
-| [**app_backup_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/app_backup_ax.zip) | 备份 APK 与公共存储数据，恢复时重新安装并还原（私有数据需 root） | `pm path` `tar 打包` `单应用/全量` |
-| [**app_freeze_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/app_freeze_ax.zip) | 扫描并冻结厂商/运营商预装与广告上报组件，关键系统组件受保护 | `pm disable-user` `保护名单` `可逆` |
-| [**boot_control_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/boot_control_ax.zip) | 组件级停用 BOOT_COMPLETED 接收器，应用仍可手动打开，可一键恢复 | `query-intent-receivers` `组件级` `白名单` |
-| [**notification_control_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/notification_control_ax.zip) | 悬浮通知 / 免打扰 / 单应用通知权限批量管控，通讯应用豁免 | `set_dnd` `POST_NOTIFICATION` `API 33+` |
-| [**process_guard_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/process_guard_ax.zip) | 进程占用排行、按 PID/包名结束进程、降低回收概率（锁定 OOM 需 root） | `ps 排行` `am kill` `关键进程保护` |
-| [**storage_cleaner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/storage_cleaner_ax.zip) | 缓存回收、临时文件清理与占用分析（私有缓存需 root，已说明） | `trim-caches` `占用分析` `日志清理` |
+| [**apk_manager_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/apk_manager_ax.zip) | 导出已安装 APK、审计危险权限、查看应用清单（系统应用卸载需 root） | `pm path` `权限审计` `批量导出` |
+| [**app_backup_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/app_backup_ax.zip) | 备份 APK 与公共存储数据，恢复时重新安装并还原（私有数据需 root） | `pm path` `tar 打包` `单应用/全量` |
+| [**app_freeze_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/app_freeze_ax.zip) | 扫描并冻结厂商/运营商预装与广告上报组件，关键系统组件受保护 | `pm disable-user` `保护名单` `可逆` |
+| [**boot_control_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/boot_control_ax.zip) | 组件级停用 BOOT_COMPLETED 接收器，应用仍可手动打开，可一键恢复 | `query-intent-receivers` `组件级` `白名单` |
+| [**notification_control_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/notification_control_ax.zip) | 悬浮通知 / 免打扰 / 单应用通知权限批量管控，通讯应用豁免 | `set_dnd` `POST_NOTIFICATION` `API 33+` |
+| [**process_guard_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/process_guard_ax.zip) | 进程占用排行、按 PID/包名结束进程、降低回收概率（锁定 OOM 需 root） | `ps 排行` `am kill` `关键进程保护` |
+| [**storage_cleaner_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/storage_cleaner_ax.zip) | 缓存回收、临时文件清理与占用分析（私有缓存需 root，已说明） | `trim-caches` `占用分析` `日志清理` |
 
 ### 🛠 系统工具
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
-| [**adb_toolbox_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/adb_toolbox_ax.zip) | 截图、录屏、DPI/分辨率、网络开关、重启 SystemUI 与设备信息 | `screencap` `screenrecord` `wm` |
-| [**game_toolbox_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/game_toolbox_ax.zip) | 为游戏准备运行环境：高性能调度、节流、免打扰、释放内存（画质由游戏决定） | `fixed perf mode` `DND` `温控覆盖` |
-| [**gps_optimizer_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/gps_optimizer_ax.zip) | 定位模式、定位源与扫描辅助开关（GPS 更新频率需 root，已说明） | `location_mode` `providers` `扫描辅助` |
-| [**logcat_toolbox_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/logcat_toolbox_ax.zip) | 按级别/标签/关键词过滤日志，导出日志与系统诊断信息 | `logcat` `标签过滤` `导出文件` |
-| [**network_diag_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/network_diag_ax.zip) | 只读采集 NR 信号 / 制式 / 运营商 / 延迟 / 实时速率，导出可粘贴诊断报告 | `telephony.registry` `RSRP / SINR` `JSON` |
-| [**ota_guard_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/ota_guard_ax.zip) | 扫描并停用系统与厂商的 OTA / FOTA 更新组件，可随时恢复 | `pm disable-user` `GMS 组件级` `保护名单` |
-| [**system_monitor_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/system_monitor_ax.zip) | CPU / 内存 / 电池 / 存储 / 网络速率实时仪表盘，含截图与缓存回收 | `/proc 采样` `dumpsys` `3s 刷新` |
+| [**adb_toolbox_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/adb_toolbox_ax.zip) | 截图、录屏、DPI/分辨率、网络开关、重启 SystemUI 与设备信息 | `screencap` `screenrecord` `wm` |
+| [**game_toolbox_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/game_toolbox_ax.zip) | 为游戏准备运行环境：高性能调度、节流、免打扰、释放内存（画质由游戏决定） | `fixed perf mode` `DND` `温控覆盖` |
+| [**gps_optimizer_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/gps_optimizer_ax.zip) | 定位模式、定位源与扫描辅助开关（GPS 更新频率需 root，已说明） | `location_mode` `providers` `扫描辅助` |
+| [**logcat_toolbox_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/logcat_toolbox_ax.zip) | 按级别/标签/关键词过滤日志，导出日志与系统诊断信息 | `logcat` `标签过滤` `导出文件` |
+| [**network_diag_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/network_diag_ax.zip) | 只读采集 NR 信号 / 制式 / 运营商 / 延迟 / 实时速率，导出可粘贴诊断报告 | `telephony.registry` `RSRP / SINR` `JSON` |
+| [**ota_guard_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/ota_guard_ax.zip) | 扫描并停用系统与厂商的 OTA / FOTA 更新组件，可随时恢复 | `pm disable-user` `GMS 组件级` `保护名单` |
+| [**system_monitor_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/system_monitor_ax.zip) | CPU / 内存 / 电池 / 存储 / 网络速率实时仪表盘，含截图与缓存回收 | `/proc 采样` `dumpsys` `3s 刷新` |
 
 ### 🧩 扩展插件
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
-| [**ad_block_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/ad_block_ax.zip) | 过滤型私有 DNS 拦截 + 停用广告追踪组件（hosts 需 root，已说明） | `DoT 拦截` `组件停用` `自定义 DNS` |
-| [**background_optimize_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/background_optimize_ax.zip) | 待机分组、后台运行与唤醒锁管控，通讯应用白名单豁免 | `standby bucket` `WAKE_LOCK` `白名单` |
-| [**game_gpu_tune_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/game_gpu_tune_ax.zip) | 识别已安装游戏并做 AOT 编译与豁免，配合刷新率与温控策略 | `speed 编译` `自动识别` `刷新率` |
-| [**system_ui_tweak_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/system_ui_tweak_ax.zip) | 沉浸全屏、显示密度、导航栏布局与状态栏微调，全部可逆 | `immersive` `wm density` `nav_bar` |
+| [**ad_block_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/ad_block_ax.zip) | 过滤型私有 DNS 拦截 + 停用广告追踪组件（hosts 需 root，已说明） | `DoT 拦截` `组件停用` `自定义 DNS` |
+| [**background_optimize_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/background_optimize_ax.zip) | 待机分组、后台运行与唤醒锁管控，通讯应用白名单豁免 | `standby bucket` `WAKE_LOCK` `白名单` |
+| [**game_gpu_tune_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/game_gpu_tune_ax.zip) | 识别已安装游戏并做 AOT 编译与豁免，配合刷新率与温控策略 | `speed 编译` `自动识别` `刷新率` |
+| [**system_ui_tweak_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/system_ui_tweak_ax.zip) | 沉浸全屏、显示密度、导航栏布局与状态栏微调，全部可逆 | `immersive` `wm density` `nav_bar` |
 
 ### ✨ 新增玩法
 
 | 模块 | 说明 | 技术点 |
 |------|------|--------|
-| [**app_ops_manager_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/app_ops_manager_ax.zip) | 基于 appops 对单个应用的单项操作授权进行查询、拒绝与恢复 | `appops` `单项管控` `操作名速查` |
-| [**auto_input_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/auto_input_ax.zip) | 文本输入、按键事件、坐标点击与滑动，实现免 root 的简易自动化 | `input text` `keyevent` `tap/swipe` |
-| [**battery_guardian_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/battery_guardian_ax.zip) | 省电阈值、自适应电池、唤醒锁与待机分组组合的续航方案 | `low_power` `WAKE_LOCK` `batterystats` |
-| [**device_info_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/device_info_ax.zip) | 只读汇总机型、系统、硬件、电池与运行环境信息，可导出存档 | `只读` `getprop` `传感器` |
-| [**quick_settings_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/quick_settings_ax.zip) | Wi-Fi / 数据 / 蓝牙 / NFC / 飞行模式 / 旋转等系统开关集中控制 | `svc` `飞行模式` `自动旋转` |
-| [**thermal_monitor_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/thermal_monitor_ax.zip) | 读取真实温区温度与节流状态，支持手动覆盖节流档位 | `thermalservice` `温区读取` `节流覆盖` |
-| [**traffic_stats_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/traffic_stats_ax.zip) | 接口级流量统计、实时速率与按 UID 用量排行（统计无法重置） | `/proc/net/dev` `netstats` `实时速率` |
+| [**app_ops_manager_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/app_ops_manager_ax.zip) | 基于 appops 对单个应用的单项操作授权进行查询、拒绝与恢复 | `appops` `单项管控` `操作名速查` |
+| [**auto_input_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/auto_input_ax.zip) | 文本输入、按键事件、坐标点击与滑动，实现免 root 的简易自动化 | `input text` `keyevent` `tap/swipe` |
+| [**battery_guardian_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/battery_guardian_ax.zip) | 省电阈值、自适应电池、唤醒锁与待机分组组合的续航方案 | `low_power` `WAKE_LOCK` `batterystats` |
+| [**device_info_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/device_info_ax.zip) | 只读汇总机型、系统、硬件、电池与运行环境信息，可导出存档 | `只读` `getprop` `传感器` |
+| [**quick_settings_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/quick_settings_ax.zip) | Wi-Fi / 数据 / 蓝牙 / NFC / 飞行模式 / 旋转等系统开关集中控制 | `svc` `飞行模式` `自动旋转` |
+| [**thermal_monitor_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/thermal_monitor_ax.zip) | 读取真实温区温度与节流状态，支持手动覆盖节流档位 | `thermalservice` `温区读取` `节流覆盖` |
+| [**traffic_stats_ax**](https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.1/traffic_stats_ax.zip) | 接口级流量统计、实时速率与按 UID 用量排行（统计无法重置） | `/proc/net/dev` `netstats` `实时速率` |
 
 <!-- PLUGINS:END -->
 
