@@ -25,6 +25,7 @@ import { deflateRawSync, crc32 } from 'node:zlib';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGINS = join(ROOT, 'plugins');
 const COMMON = join(ROOT, 'common');
+const LIBS = join(COMMON, 'libs');
 const DIST = join(ROOT, 'dist');
 const RELEASES = join(ROOT, 'releases');
 
@@ -155,6 +156,29 @@ function validate(id, cfg, api) {
     }
     if (cfg.versionCode !== REPO_CFG.versionCode) {
         errs.push(`versionCode ${cfg.versionCode} 与 repo.json 的 ${REPO_CFG.versionCode} 不一致`);
+    }
+
+    // 共享层声明：libs 必须是 common/libs/ 下真实存在的 .sh，
+    // 避免插件 source 一个不存在的库，运行时才静默失效。
+    if (cfg.libs !== undefined) {
+        if (!Array.isArray(cfg.libs)) errs.push('libs 必须是文件名数组');
+        else for (const lib of cfg.libs) {
+            if (!/^[a-zA-Z0-9_.-]+\.sh$/.test(lib)) errs.push(`libs 文件名不合法：${lib}`);
+            else if (!existsSync(join(LIBS, lib))) errs.push(`libs 声明的 ${lib} 不存在于 common/libs/`);
+        }
+    }
+
+    // 声明式写入键清单：动态键（由变量拼出）无法被静态正则捕获，
+    // 因此要求插件显式列出会写的键，归属门禁才能覆盖全部写入。
+    if (cfg.writes !== undefined) {
+        if (!Array.isArray(cfg.writes)) errs.push('writes 必须是键名数组');
+        else for (const k of cfg.writes) {
+            if (!/^(settings:)?(global|system|secure)\/[A-Za-z0-9_.\-]+$/.test(k) &&
+                !/^devcfg:[A-Za-z0-9_.\-]+\/[A-Za-z0-9_.\-]+$/.test(k) &&
+                !/^appops:[A-Z_]+$/.test(k)) {
+                errs.push(`writes 条目格式不合法：${k}（应为 global/键、devcfg:ns/键 或 appops:OP）`);
+            }
+        }
     }
 
     const secs = cfg.ui?.sections || [];
@@ -294,10 +318,13 @@ for (const id of ids) {
     put('customize.sh', tpl('customize.sh'));
     put('action.sh', tpl('action.sh'));
     put('uninstall.sh', tpl('uninstall.sh'));
-    if (cfg.bootRestore !== false) put('service.sh', tpl('service.sh'));
+    // bootService：守护型插件开机后除重放档位外，还要拉起单实例后台调度器
+    if (cfg.bootService === true) put('service.sh', tpl('service-daemon.sh'));
+    else if (cfg.bootRestore !== false) put('service.sh', tpl('service.sh'));
     put('scripts/axcore.sh', axcore);
     put('scripts/dispatch.sh', dispatch);
     put('scripts/api.sh', api);
+    for (const lib of cfg.libs || []) put(`scripts/${lib}`, read(join(LIBS, lib)));
     put('webroot/ax-ui.css', uiCss);
     put('webroot/ax-args.js', argsJs);
     put('webroot/ax-ui.js', uiJs);
@@ -363,6 +390,20 @@ const rawViolations = [];
 const rawExempt = [];
 for (const id of allIds) {
     const api = read(join(PLUGINS, id, 'api.sh'));
+    const cfg = JSON.parse(read(join(PLUGINS, id, 'plugin.json')));
+    // 声明式键清单并入归属表：动态写入（变量拼键）也要参与跨插件冲突门禁
+    for (const w of cfg.writes || []) {
+        if (w.startsWith('devcfg:')) {
+            const k = w.slice(7);
+            (ownership.devcfg[k] ||= []).includes(id) || ownership.devcfg[k].push(id);
+        } else if (w.startsWith('appops:')) {
+            const k = w.slice(7);
+            (ownership.appops[k] ||= []).includes(id) || ownership.appops[k].push(id);
+        } else {
+            const k = w.replace(/^settings:/, '');
+            (ownership.settings[k] ||= []).includes(id) || ownership.settings[k].push(id);
+        }
+    }
     const lines = api.split('\n');
     for (const { re, map, ns, key } of OWN_RE) {
         re.lastIndex = 0;

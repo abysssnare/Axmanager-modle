@@ -60,6 +60,23 @@ for d in dist/*/; do
         fi
     fi
 
+    # 5b. plugin.json 声明的共享库 / 守护模板必须出现在构建产物里
+    if [ -f "plugins/$id/plugin.json" ]; then
+        _libs=$(node -e "const c=require('./plugins/$id/plugin.json');console.log((c.libs||[]).join(' '))" 2>/dev/null)
+        for _l in $_libs; do
+            [ -f "$d/scripts/$_l" ] || {
+                echo "✖ [$id] 缺少声明的共享库 scripts/$_l"
+                fail=$((fail + 1))
+            }
+        done
+        if node -e "process.exit(require('./plugins/$id/plugin.json').bootService===true?0:1)" 2>/dev/null; then
+            grep -q 'bootstart' "$d/service.sh" 2>/dev/null || {
+                echo "✖ [$id] bootService=true 但未生成守护型 service.sh"
+                fail=$((fail + 1))
+            }
+        fi
+    fi
+
     # 5. index.html：脚本标签必须成套，内联配置不得含裸 </script>
     if [ -f "$d/webroot/index.html" ]; then
         _open=$(grep -o '<script' "$d/webroot/index.html" | wc -l | tr -d ' ')

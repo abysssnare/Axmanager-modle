@@ -1,0 +1,110 @@
+{
+  "id": "smart_dns_ax",
+  "name": "智能 DoT 与 DNS 预热",
+  "version": "2.3.0",
+  "versionCode": 23,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "6 家 DoT 测速优选 · private_dns_specifier 正确键 · 853 自检 · 场景域名预热",
+  "description": "免root智能私有DNS 对阿里腾讯360 AdGuard DNSPod 苏宁六家DoT逐家测速自动选延迟最低 使用AOSP正确键private_dns_specifier而非失效的private_dns_spec DoT 853端口自检 失败不硬写不可达主机 场景域名预热 全部写入可回滚",
+  "subtitle": "测速优选 · 正确键名 · 失败不假装成功",
+  "accent": "#38bdf8",
+  "accent2": "#0284c7",
+  "chips": [
+    "Private DNS",
+    "DoT 853",
+    "6 家测速",
+    "DNS 预热"
+  ],
+  "libs": [
+    "net_probe.sh"
+  ],
+  "writes": [
+    "global/private_dns_mode",
+    "global/private_dns_specifier"
+  ],
+  "ui": {
+    "profileId": "profile",
+    "sections": [
+      {
+        "type": "note",
+        "heading": "修正了一个常见错误",
+        "text": "指定 Private DNS 主机应使用 settings global private_dns_specifier。不少模块仍在写 private_dns_spec，这个旧键在新版 Android 上不被读取，界面显示「已启用」但完全不生效。本插件只用正确键，并在写入后回读校验；测速时若 6 家全部不可达，会退回 opportunistic（自动 DoT）而不是硬写一个连不上的主机。"
+      },
+      {
+        "type": "metrics",
+        "title": "DNS 状态",
+        "verb": "status",
+        "interval": 10000,
+        "fields": [
+          { "key": "mode", "label": "DNS 模式", "icon": "🔐" },
+          { "key": "host", "label": "DoT 主机", "icon": "🌐" },
+          { "key": "provider", "label": "提供商", "icon": "🏷" },
+          { "key": "latency", "label": "实测延迟", "unit": "ms", "icon": "⏱" },
+          { "key": "spec", "label": "生效键", "icon": "🔑" }
+        ]
+      },
+      {
+        "type": "profiles",
+        "title": "DoT 方案",
+        "id": "profile",
+        "value": "auto",
+        "items": [
+          {
+            "id": "auto",
+            "icon": "⚡",
+            "title": "智能优选",
+            "desc": "逐家测速 6 个 DoT 提供商，选延迟最低",
+            "tags": ["6 家测速", "自动择优", "推荐"]
+          },
+          { "id": "ali", "icon": "🅰️", "title": "阿里 DNS", "desc": "dns.alidns.com", "tags": ["国内推荐"] },
+          { "id": "tencent", "icon": "🐧", "title": "腾讯 DNS", "desc": "dot.pub", "tags": ["国内"] },
+          { "id": "360", "icon": "🛡", "title": "360 DNS", "desc": "dns.360.cn", "tags": ["国内"] },
+          { "id": "adguard", "icon": "🚫", "title": "AdGuard", "desc": "dns.adguard.com · 去广告", "tags": ["过滤型"] },
+          { "id": "dnspod", "icon": "📮", "title": "DNSPod", "desc": "dns.pub", "tags": ["国内"] },
+          { "id": "suning", "icon": "🛒", "title": "苏宁 DNS", "desc": "dnshand.suning.com", "tags": ["国内"] },
+          {
+            "id": "opportunistic",
+            "icon": "🔄",
+            "title": "自动 DoT（防泄漏）",
+            "desc": "系统 opportunistic 模式，不指定主机",
+            "tags": ["防 DNS 泄漏"]
+          },
+          {
+            "id": "off",
+            "icon": "⭕",
+            "title": "关闭 Private DNS",
+            "desc": "mode=off 并删除指定主机键",
+            "tags": ["可回滚"]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "DoT 提供商",
+        "verb": "providers",
+        "interval": 60000,
+        "empty": "提供商表读取失败"
+      },
+      {
+        "type": "input",
+        "label": "自定义 DoT 主机名",
+        "placeholder": "dns.example.com",
+        "buttonLabel": "设置",
+        "verb": "setdns",
+        "id": "dnsInput"
+      },
+      {
+        "type": "actions",
+        "title": "诊断",
+        "items": [
+          { "icon": "📊", "label": "重新测速", "verb": "bench" },
+          { "icon": "🔎", "label": "853 端口自检", "verb": "check" },
+          { "icon": "⚡", "label": "预热场景域名", "verb": "prefetch" },
+          { "icon": "📋", "label": "导出状态", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "scene_mode_ax",
+  "name": "弱网场景模式",
+  "version": "2.3.0",
+  "versionCode": 23,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "视频 / 游戏 / 社交 / 下载 / 恢复默认 · DNS 预热 · 游戏锁 LTE + Data Saver",
+  "description": "免root弱网场景模式 视频游戏社交下载四档场景 游戏档锁定LTE Only关闭ENDC开启DataSaver并提示语音副作用 DNS预热对应平台域名 场景激活期间5G守护严格让位 切档与恢复默认由回滚日志精确还原 不残留后台数据限制",
+  "subtitle": "五档场景 · 自动让位 · 切档即精确回滚",
+  "accent": "#f59e0b",
+  "accent2": "#ea580c",
+  "chips": [
+    "场景模式",
+    "DNS 预热",
+    "Data Saver",
+    "LTE Only"
+  ],
+  "libs": [
+    "oem_matrix.sh",
+    "net_probe.sh"
+  ],
+  "writes": [
+    "global/wifi_framework_scan_interval_ms",
+    "global/wifi_suspend_optimizations_enabled",
+    "global/wifi_scan_throttle_enabled",
+    "global/wifi_bad_rssi_threshold",
+    "global/wifi_bad_rssi_threshold_2g",
+    "global/wifi_bad_rssi_threshold_5g",
+    "global/wifi_idle_ms",
+    "global/wifi_networks_score_enabled",
+    "global/wifi_batched_scan_results_ms",
+    "global/wifi_persistent_group_remove_delay_ms",
+    "global/mobile_data_always_on",
+    "global/mobile_data_auto_handover",
+    "global/mobile_data_preferred",
+    "global/data_stall_alarm_aggressive",
+    "global/data_stall_alarm_non_aggressive",
+    "global/data_stall_alarm_interval",
+    "global/data_stall_alarm_interval_long",
+    "global/mobile_data_auto_switch",
+    "global/volte_vt_enabled",
+    "global/preferred_network_mode",
+    "global/preferred_network_mode1",
+    "global/endc_capability"
+  ],
+  "ui": {
+    "profileId": "profile",
+    "sections": [
+      {
+        "type": "note",
+        "heading": "切档即回滚",
+        "text": "每次切换场景，分发器会先按回滚日志把上一档的每一项改动精确还原，再应用新档位；「恢复默认」只需清理场景标志，不需要手写几十条 se_del 兜底。Data Saver、LTE Only、ENDC 这类系统级开关全部记录在日志里，一键回滚即可恢复，不会留下「后台应用全部断网」的残留。"
+      },
+      {
+        "type": "note",
+        "heading": "游戏档的语音副作用",
+        "text": "锁定 LTE Only（mode=11）+ 关闭 ENDC 可降低 4G+ 载波聚合跳频带来的断流，但非 VoLTE 来电可能无法接通；Data Saver 也会影响所有应用的后台数据。游戏结束请切回「恢复默认」或点「一键回滚」。场景激活期间 5G 假满格守护严格让位，不碰 PNM。"
+      },
+      {
+        "type": "metrics",
+        "title": "场景状态",
+        "verb": "status",
+        "interval": 8000,
+        "fields": [
+          { "key": "scene", "label": "当前场景", "icon": "🎬" },
+          { "key": "saver", "label": "Data Saver", "icon": "🚫" },
+          { "key": "pnm", "label": "制式值", "icon": "📶" },
+          { "key": "brand", "label": "厂商", "icon": "🏷" },
+          { "key": "net", "label": "网络制式", "icon": "🌐" }
+        ]
+      },
+      {
+        "type": "profiles",
+        "title": "场景选择",
+        "id": "profile",
+        "value": "normal",
+        "items": [
+          {
+            "id": "video",
+            "icon": "🎬",
+            "title": "视频模式",
+            "desc": "弱信号容忍 + 扫描 10s，预热抖音/B站/快手/爱奇艺/优酷",
+            "tags": ["RSSI -95", "扫描 10s", "视频域名预热"]
+          },
+          {
+            "id": "game",
+            "icon": "🎮",
+            "title": "游戏模式",
+            "desc": "LTE Only + ENDC=0 + Data Saver，预热腾讯/网易/米哈游",
+            "tags": ["MODE 11", "禁后台带宽", "语音副作用"]
+          },
+          {
+            "id": "social",
+            "icon": "💬",
+            "title": "社交模式",
+            "desc": "保 Wi-Fi、消息链路优先，预热微信/QQ/DNSPod",
+            "tags": ["数据保活", "消息优先"]
+          },
+          {
+            "id": "download",
+            "icon": "📥",
+            "title": "下载模式",
+            "desc": "Wi-Fi idle 6h，预热电商/网盘/CDN 域名",
+            "tags": ["长连接", "大文件"]
+          },
+          {
+            "id": "normal",
+            "icon": "↩️",
+            "title": "恢复默认",
+            "desc": "清除场景标志，由回滚日志还原上一档全部改动",
+            "tags": ["精确回滚", "守护接管", "推荐收尾"]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "场景域名清单",
+        "verb": "domains",
+        "interval": 60000,
+        "empty": "未选择场景"
+      },
+      {
+        "type": "actions",
+        "title": "工具",
+        "items": [
+          { "icon": "⚡", "label": "DNS 预热当前场景", "verb": "prefetch" },
+          { "icon": "⚠️", "label": "语音副作用提示", "verb": "voicewarning" },
+          { "icon": "📋", "label": "导出状态", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

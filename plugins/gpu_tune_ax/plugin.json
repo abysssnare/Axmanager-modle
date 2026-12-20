@@ -1,8 +1,8 @@
 {
   "id": "gpu_tune_ax",
   "name": "渲染与帧率调度",
-  "version": "2.2.0",
-  "versionCode": 22,
+  "version": "2.3.0",
+  "versionCode": 23,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",

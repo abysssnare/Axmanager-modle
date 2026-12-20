@@ -1,8 +1,8 @@
 {
   "id": "process_guard_ax",
   "name": "进程查看与清理",
-  "version": "2.2.0",
-  "versionCode": 22,
+  "version": "2.3.0",
+  "versionCode": 23,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "应用管理",

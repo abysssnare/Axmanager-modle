@@ -1,0 +1,68 @@
+{
+  "id": "network_diag_ax",
+  "name": "网络链路诊断",
+  "version": "2.3.0",
+  "versionCode": 23,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "系统工具",
+  "summary": "只读采集 NR 信号 / 制式 / 运营商 / 延迟 / 实时速率，导出可粘贴诊断报告",
+  "description": "免root网络诊断 只读采集dumpsys telephony.registry与connectivity cmd wifi status NR RSRP SINR RSRQ Ping RSSI 链路速率 运营商与MCCMNC AOSP制式常量 输出结构化JSON与可粘贴Markdown报告 不写任何系统设置",
+  "subtitle": "纯只读 · 结构化 JSON · 一键导出报告",
+  "accent": "#a78bfa",
+  "accent2": "#7c3aed",
+  "chips": [
+    "telephony.registry",
+    "RSRP / SINR",
+    "JSON",
+    "诊断导出"
+  ],
+  "libs": [
+    "oem_matrix.sh",
+    "net_probe.sh"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "纯只读",
+        "text": "本插件不写任何 settings、属性或系统开关，全部数据来自 dumpsys / getprop / cmd wifi status / ping 的只读采集，因此没有回滚按钮。一次采集只拉一遍 telephony.registry，避免页面刷新变成高频轮询。"
+      },
+      {
+        "type": "metrics",
+        "title": "实时链路",
+        "verb": "status",
+        "interval": 6000,
+        "fields": [
+          { "key": "net", "label": "网络制式", "icon": "📶" },
+          { "key": "carrier", "label": "运营商", "icon": "📇" },
+          { "key": "rsrp", "label": "NR RSRP", "unit": "dBm", "icon": "📡" },
+          { "key": "sinr", "label": "NR SINR", "unit": "dB", "icon": "📈" },
+          { "key": "ping", "label": "公网延迟", "unit": "ms", "icon": "⏱" },
+          { "key": "rssi", "label": "Wi-Fi RSSI", "unit": "dBm", "icon": "📶" },
+          { "key": "speed", "label": "链路速率", "unit": "Mbps", "icon": "🚀" },
+          { "key": "brand", "label": "厂商 / SoC", "icon": "🏷" }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "逐项结论",
+        "verb": "items",
+        "interval": 15000,
+        "empty": "暂无采集数据"
+      },
+      {
+        "type": "actions",
+        "title": "诊断输出",
+        "items": [
+          { "icon": "🩺", "label": "全量诊断", "verb": "full" },
+          { "icon": "🧾", "label": "结构化 JSON", "verb": "json" },
+          { "icon": "📶", "label": "制式与常量", "verb": "rat" },
+          { "icon": "📋", "label": "导出报告", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

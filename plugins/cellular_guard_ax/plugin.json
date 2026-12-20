@@ -1,0 +1,103 @@
+{
+  "id": "cellular_guard_ax",
+  "name": "5G 假满格守护与智能调度",
+  "version": "2.3.0",
+  "versionCode": 23,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "120 秒检测 RSRP/SINR/Ping · 假满格自动降 4G · 冷却防振荡 · 无网死锁回退",
+  "description": "免root 5G假满格自救 每120秒采集NR RSRP SINR与公网延迟 信号强但延迟高丢包或信噪比差时自动降级4G mode9 降级后强制冷却30分钟 连续3次正常才恢复5G 降级后2次完全断网自动回退 单实例守护与跨插件互斥 全部PNM写入可回滚",
+  "subtitle": "检测 → 降级 → 冷却 → 恢复 · 状态机可解释",
+  "accent": "#34d399",
+  "accent2": "#059669",
+  "chips": [
+    "RSRP / SINR",
+    "假满格判定",
+    "防振荡冷却",
+    "死锁回退"
+  ],
+  "libs": [
+    "oem_matrix.sh",
+    "net_probe.sh"
+  ],
+  "writes": [
+    "global/preferred_network_mode",
+    "global/preferred_network_mode1"
+  ],
+  "bootService": true,
+  "ui": {
+    "apply": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "它在解决什么",
+        "text": "5G 状态栏满格但网页转圈、游戏跳 Ping，通常是信号强度（RSRP）很好、信噪比（SINR）或实际链路质量很差。守护每 120 秒采集一次 RSRP / SINR / Ping，判定为假满格时把 preferred_network_mode 降到 4G 优先（mode=9）；降级后强制冷却 30 分钟，冷却结束且连续 3 次正常才恢复 5G；若降级后连续 2 次完全 Ping 不通，则立即回退避免死锁。"
+      },
+      {
+        "type": "note",
+        "heading": "边界与互斥",
+        "text": "PNM 写入可能被厂商 ROM 忽略，此时会标记受限并停止反复尝试；LTE/5G 制式切换不能突破系统限制。场景模式插件激活时守护自动让位，绝不与游戏/视频档位抢写同一把钥匙。守护不写任何 Wi-Fi 参数键，避免与其它插件互相覆盖。降级与恢复的每一次写入都记入回滚日志，一键回滚即精确还原。"
+      },
+      {
+        "type": "metrics",
+        "title": "守护状态",
+        "verb": "status",
+        "interval": 6000,
+        "fields": [
+          { "key": "state", "label": "守护进程", "icon": "🛡" },
+          { "key": "phase", "label": "状态机", "icon": "🔄" },
+          { "key": "level", "label": "链路等级", "icon": "📊" },
+          { "key": "net", "label": "网络制式", "icon": "📶" },
+          { "key": "rsrp", "label": "NR RSRP", "unit": "dBm", "icon": "📡" },
+          { "key": "sinr", "label": "NR SINR", "unit": "dB", "icon": "📈" },
+          { "key": "ping", "label": "公网延迟", "unit": "ms", "icon": "⏱" },
+          { "key": "cooldown", "label": "剩余冷却", "unit": "s", "icon": "❄️" }
+        ]
+      },
+      {
+        "type": "actions",
+        "title": "守护控制",
+        "items": [
+          {
+            "icon": "▶️",
+            "label": "启动守护",
+            "verb": "start",
+            "confirm": "将启动一个每 120 秒检测一次的单实例后台循环，期间可能自动切换网络制式。确定开始？"
+          },
+          { "icon": "⏹", "label": "停止守护", "verb": "stop" },
+          { "icon": "🔍", "label": "立即检测一次", "verb": "once" },
+          { "icon": "📋", "label": "导出状态", "verb": "export" }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "最近事件",
+        "verb": "events",
+        "interval": 10000,
+        "empty": "还没有事件，点「立即检测一次」或启动守护"
+      },
+      {
+        "type": "input",
+        "label": "热更新阈值（无需重启守护）",
+        "placeholder": "interval 120",
+        "buttonLabel": "更新",
+        "verb": "setconfig",
+        "id": "cfgInput"
+      },
+      {
+        "type": "actions",
+        "title": "阈值与维护",
+        "items": [
+          { "icon": "⚙️", "label": "查看阈值", "verb": "config" },
+          {
+            "icon": "🧹",
+            "label": "清除受限标记",
+            "verb": "reset",
+            "confirm": "将清除状态机与 PNM 受限标记，不会改动任何系统设置。确定继续？"
+          }
+        ]
+      }
+    ]
+  }
+}

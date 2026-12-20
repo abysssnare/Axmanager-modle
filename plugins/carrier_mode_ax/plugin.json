@@ -1,0 +1,133 @@
+{
+  "id": "carrier_mode_ax",
+  "name": "运营商制式与 LTE 锁定",
+  "version": "2.3.0",
+  "versionCode": 23,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "AOSP RILConstants 权威数值表 · 运营商自动识别 · 双卡同步 · 游戏锁 LTE Only",
+  "description": "免root运营商网络制式优化 按AOSP RILConstants修正电信27移动32联通26广电33 preferred_network_mode与mode1双卡同步 厂商键名替换与跳过 华为荣耀三星写入验证 LTE Only语音副作用明示",
+  "subtitle": "AOSP 权威数值 · 双卡同步 · 写入可验证",
+  "accent": "#818cf8",
+  "accent2": "#6366f1",
+  "chips": [
+    "RILConstants",
+    "preferred_network_mode",
+    "LTE Only",
+    "OEM 矩阵"
+  ],
+  "libs": [
+    "oem_matrix.sh",
+    "net_probe.sh"
+  ],
+  "writes": [
+    "global/preferred_network_mode",
+    "global/preferred_network_mode1",
+    "global/nr_sa_mode",
+    "global/nr_mode",
+    "global/endc_capability",
+    "global/enable_nr_dc",
+    "global/nr_handover_enabled",
+    "global/vonr_enabled",
+    "global/volte_vt_enabled"
+  ],
+  "ui": {
+    "profileId": "profile",
+    "sections": [
+      {
+        "type": "note",
+        "heading": "能力边界",
+        "text": "preferred_network_mode 是 SettingsProvider 中的系统键，shell 可写并会被 telephony 读取；但厂商 ROM 有权忽略它，也可能把 5G NR 私有键换成自家实现。本插件按厂商矩阵跳过或替换键名，写入后回读校验，被忽略时如实提示，不假装成功。LTE Only 下非 VoLTE 来电可能无法接通。"
+      },
+      {
+        "type": "metrics",
+        "title": "本机状态",
+        "verb": "status",
+        "interval": 8000,
+        "fields": [
+          { "key": "carrier", "label": "识别运营商", "icon": "📇" },
+          { "key": "brand", "label": "厂商 / SoC", "icon": "🏷" },
+          { "key": "pnm", "label": "当前制式值", "icon": "📶" },
+          { "key": "mode", "label": "推荐数值", "icon": "🎯" },
+          { "key": "const", "label": "AOSP 常量", "icon": "📖" },
+          { "key": "verify", "label": "写入验证", "icon": "🔎" }
+        ]
+      },
+      {
+        "type": "profiles",
+        "title": "网络制式",
+        "id": "profile",
+        "value": "auto",
+        "items": [
+          {
+            "id": "auto",
+            "icon": "🔎",
+            "title": "自动识别运营商",
+            "desc": "按 MCC-MNC 与运营商名称识别，套用 AOSP 权威数值",
+            "tags": ["双卡支持", "权威数值", "推荐"]
+          },
+          {
+            "id": "telecom",
+            "icon": "📞",
+            "title": "中国电信 · 27",
+            "desc": "NR/LTE/CDMA/EvDo/GSM/WCDMA，含 CDMA 保语音",
+            "tags": ["修正旧值 26", "避免失语音"]
+          },
+          {
+            "id": "mobile",
+            "icon": "📱",
+            "title": "中国移动 · 32",
+            "desc": "NR/LTE/TD-SCDMA/GSM/WCDMA，保留 4G 回退",
+            "tags": ["修正旧值 23", "5G SA"]
+          },
+          {
+            "id": "unicom",
+            "icon": "🌐",
+            "title": "中国联通 · 26",
+            "desc": "NR/LTE/GSM/WCDMA",
+            "tags": ["常用默认值"]
+          },
+          {
+            "id": "ctn",
+            "icon": "📡",
+            "title": "中国广电 · 33",
+            "desc": "全制式兼容，含 TD-SCDMA 与 CDMA/EvDo",
+            "tags": ["修正旧值 26", "5G SA"]
+          },
+          {
+            "id": "lte_only",
+            "icon": "🎮",
+            "title": "锁定 LTE Only · 11",
+            "desc": "游戏防 4G+ 跳频；非 VoLTE 来电可能无法接通",
+            "tags": ["MODE 11", "关闭 ENDC", "语音副作用"]
+          },
+          {
+            "id": "lte_pref",
+            "icon": "⬇️",
+            "title": "4G 优先降级 · 9",
+            "desc": "5G 假满格自救档，允许 3G 回退",
+            "tags": ["MODE 9", "保留语音"]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "AOSP 权威数值表",
+        "verb": "table",
+        "interval": 60000,
+        "empty": "数值表读取失败"
+      },
+      {
+        "type": "actions",
+        "title": "诊断与导出",
+        "items": [
+          { "icon": "🔎", "label": "识别结果", "verb": "detect" },
+          { "icon": "🧩", "label": "OEM 矩阵", "verb": "matrix" },
+          { "icon": "✅", "label": "制式验证", "verb": "verify" },
+          { "icon": "📋", "label": "导出报告", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

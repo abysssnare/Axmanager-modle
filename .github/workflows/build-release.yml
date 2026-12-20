@@ -53,6 +53,7 @@ jobs:
           # 「应用档位 → 回滚 → 系统状态与运行前逐字节一致」。任何未记日志的
           # 写入、写错原值、错拆日志字段都会在这里暴露。
           bash tests/core.sh
+          bash tests/netprobe.sh
           bash tests/run.sh
           node tests/ui-args.cjs
           node tests/ui-cmd.cjs
@@ -70,7 +71,7 @@ jobs:
             echo "- 安装包数量：**$(ls -1 releases/*.zip | wc -l)**"
             echo ""
             echo "静态校验已通过：POSIX 语法 / LF 换行 / 文件完整性 / zip 可解压 / 版本单一数据源"
-            echo "回归测试已通过：apply→revert 状态逐字节复原（含 appops / 待机分组 / 音量 / 密度 / 温控）"
+            echo "回归测试已通过：apply→revert 状态逐字节复原（含 appops / 待机分组 / 音量 / 密度 / 温控 / Data Saver / 白名单 / PNM 降级）＋共享库 37 项、核心库 27 项纯逻辑断言"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 上传构建产物

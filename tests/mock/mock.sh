@@ -125,12 +125,32 @@ pm_list() {
         done <"$S/packages"
         ;;
     '')
-        [ -f "$S/packages" ] && while IFS= read -r _p; do
-            [ -n "$_p" ] && echo "package:$_p"
-        done <"$S/packages"
+        # 第二参数是包名过滤，第三参数是 -U 标志（输出 uid:<n>）
+        if [ -n "${2:-}" ]; then
+            # 与 Android 一致：已禁用（冻结）的包仍应被 `pm list packages <pkg>` 列出，
+            # 否则 ax_pkg_exists 在回滚阶段会误判「包不存在」而拒绝重新启用。
+            if [ -f "$S/packages" ] && grep -qxF "$2" "$S/packages"; then
+                if [ "${3:-0}" = "1" ]; then
+                    echo "package:$2 uid:$(cat "$S/uid.$2" 2>/dev/null || echo 10200)"
+                else
+                    echo "package:$2"
+                fi
+            fi
+        else
+            [ -f "$S/packages" ] && while IFS= read -r _p; do
+                [ -n "$_p" ] && echo "package:$_p"
+            done <"$S/packages"
+        fi
         ;;
     *)
-        has_pkg "$1" && echo "package:$1"
+        if has_pkg "$1"; then
+            # -U 返回 `package:<pkg> uid:<n>`，UID 可由用例用 $S/uid.<pkg> 指定
+            if [ "${3:-0}" = "1" ]; then
+                echo "package:$1 uid:$(cat "$S/uid.$1" 2>/dev/null || echo 10200)"
+            else
+                echo "package:$1"
+            fi
+        fi
         ;;
     esac
 }
@@ -143,11 +163,13 @@ pm_main() {
         ;;
     list)
         shift
-        # 真实语法是 `pm list packages [-3|-d]`，也可带包名过滤
+        # 真实语法是 `pm list packages [-U] [-3|-d]`，也可带包名过滤
         [ "${1:-}" = "packages" ] && shift
+        _uid=0
+        [ "${1:-}" = "-U" ] && { _uid=1; shift; }
         _mode=""
         case "${1:-}" in -3|-d) _mode=$1; shift ;; esac
-        pm_list "$_mode" "${1:-}"
+        pm_list "$_mode" "${1:-}" "$_uid"
         ;;
     disable-user|disable)
         shift
@@ -218,6 +240,29 @@ cmd_main() {
         case "$2" in
         override-status) echo "$3" >"$S/thermal" ;;
         reset) rm -f "$S/thermal" ;;
+        esac
+        ;;
+    netpolicy)
+        # cmd netpolicy get|set restrict-background：状态落在 $S/netpolicy，
+        # 参与「应用 → 回滚 → 快照逐字节比对」，证明 Data Saver 也被精确还原
+        case "$2" in
+        get) cat "$S/netpolicy" 2>/dev/null || echo false ;;
+        set) [ "$3" = "restrict-background" ] && echo "$4" >"$S/netpolicy" ;;
+        add)
+            [ "$3" = "restrict-background-whitelist" ] || exit 0
+            grep -qxF "$4" "$S/netpolicy.wl" 2>/dev/null || echo "$4" >>"$S/netpolicy.wl"
+            ;;
+        remove)
+            [ "$3" = "restrict-background-whitelist" ] || exit 0
+            [ -f "$S/netpolicy.wl" ] || exit 0
+            grep -vxF "$4" "$S/netpolicy.wl" >"$S/netpolicy.wl.t" 2>/dev/null ||
+                : >"$S/netpolicy.wl.t"
+            mv "$S/netpolicy.wl.t" "$S/netpolicy.wl"
+            ;;
+        list)
+            [ "$3" = "restrict-background-whitelist" ] || exit 0
+            cat "$S/netpolicy.wl" 2>/dev/null || :
+            ;;
         esac
         ;;
     notification)
@@ -388,6 +433,11 @@ setprop)
     ;;
 id) echo 2000 ;;
 svc) echo "$*" >>"$S/svc.log" ;;
+ping)
+    # 可控延迟替身：MOCK_PING_MS 指定毫秒数，MOCK_PING_FAIL=1 模拟完全丢包
+    [ "${MOCK_PING_FAIL:-}" = "1" ] && exit 1
+    echo "64 bytes from mock: icmp_seq=1 ttl=64 time=${MOCK_PING_MS:-40} ms"
+    ;;
 *) die "未知命令 $CMD" ;;
 esac
 exit 0

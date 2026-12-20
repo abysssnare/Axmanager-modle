@@ -535,6 +535,92 @@ ax_wm_reset() {
 }
 
 # ---------------------------------------------------------------------------
+# Data Saver（cmd netpolicy restrict-background）：v3.1 新增的可回滚封装
+#   这是系统级开关，会影响所有应用的后台数据。裸 `cmd netpolicy set` 不记录
+#   原值，回滚后会残留「后台应用全部断网」，是最危险的不可逆改动之一。
+#   这里写入前读回真实原值、写入后再回读校验，并记入日志供 ax_revert_all 还原。
+# ---------------------------------------------------------------------------
+_ax_netpolicy_get() {
+    cmd netpolicy get restrict-background 2>/dev/null | tr -d '\r' |
+        grep -oE 'true|false' | head -1
+}
+
+ax_netpolicy() {
+    _v="$1"
+    case "$_v" in true|false) ;; *) ax_warn "Data Saver 只接受 true/false"; return 1 ;; esac
+    _old=$(_ax_netpolicy_get)
+    [ -z "$_old" ] && _old="false"
+    if cmd netpolicy set restrict-background "$_v" >/dev/null 2>&1; then
+        _now=$(_ax_netpolicy_get)
+        if [ "$_now" = "$_v" ]; then
+            _ax_journal_add netpolicy restrict-background '-' "$_old"
+            AX_TOUCHED=$((AX_TOUCHED + 1))
+            return 0
+        fi
+        ax_warn "Data Saver 写入后回读为「${_now:-空}」，ROM 可能忽略了本次调用"
+        AX_FAILED=$((AX_FAILED + 1))
+        return 1
+    fi
+    ax_warn "Data Saver 开关不被本机支持（部分 ROM 限制 shell 调用 netpolicy）"
+    AX_SKIPPED=$((AX_SKIPPED + 1))
+    return 1
+}
+
+# ---------------------------------------------------------------------------
+# Data Saver 白名单（cmd netpolicy add/remove restrict-background-whitelist）
+#   v3.1：白名单同样是系统级持久状态。裸 add/remove 不记录原状态，回滚后
+#   代理类应用要么继续被放行、要么永久失去后台流量。这里按 UID 记录改动前的
+#   在表状态（1/0），由 ax_revert_all 精确还原，并同样做写入后回读校验。
+# ---------------------------------------------------------------------------
+_ax_netpolicy_wl_has() {
+    cmd netpolicy list restrict-background-whitelist 2>/dev/null |
+        tr -d '\r' | grep -oE '[0-9]+' | grep -qx "$1"
+}
+
+ax_netpolicy_wl() {
+    _act="$1"; _u="$2"
+    case "$_act" in add|remove) ;; *) ax_warn "白名单只接受 add/remove"; return 1 ;; esac
+    case "$_u" in ''|*[!0-9]*) ax_warn "UID 必须是纯数字：${_u:-空}"; return 1 ;; esac
+    _old=0
+    _ax_netpolicy_wl_has "$_u" && _old=1
+    case "$_act:$_old" in
+    add:1|remove:0) ax_info "UID=$_u 已处于目标状态，无需写入"; return 0 ;;
+    esac
+    if cmd netpolicy "$_act" restrict-background-whitelist "$_u" >/dev/null 2>&1; then
+        _want=0; [ "$_act" = add ] && _want=1
+        _now=0
+        _ax_netpolicy_wl_has "$_u" && _now=1
+        if [ "$_now" = "$_want" ]; then
+            _ax_journal_add netpolicywl "$_u" '-' "$_old"
+            AX_TOUCHED=$((AX_TOUCHED + 1))
+            return 0
+        fi
+        ax_warn "白名单写入后回读不符（UID=$_u），ROM 可能忽略了本次调用"
+        AX_FAILED=$((AX_FAILED + 1))
+        return 1
+    fi
+    ax_warn "白名单写入不被本机支持（部分 ROM 限制 shell 调用 netpolicy）"
+    AX_SKIPPED=$((AX_SKIPPED + 1))
+    return 1
+}
+
+# ---------------------------------------------------------------------------
+# 通知：瞬时副作用，没有可回滚的持久状态，因此刻意不写回滚日志。
+#   调用方不应把它当作「已生效的设置」，它只负责把状态变化告知用户。
+# ---------------------------------------------------------------------------
+ax_notify() {
+    [ -n "$1" ] || return 0
+    cmd notification post -S bigtext -t "$1" "${AX_NOTIFY_TAG:-axmanager}" \
+        "${2:- }" >/dev/null 2>&1
+    return 0
+}
+
+ax_notify_cancel() {
+    cmd notification cancel "${AX_NOTIFY_TAG:-axmanager}" >/dev/null 2>&1
+    return 0
+}
+
+# ---------------------------------------------------------------------------
 # ax_revert_all — 按日志逆序回滚全部改动
 #   返回 0：全部还原成功，日志已清空
 #   返回 1：存在失败项，日志保留并输出失败清单（用户可手动补救）
@@ -586,6 +672,19 @@ _ax_restore_one() {
         ;;
     thermal)
         cmd thermalservice reset >/dev/null 2>&1 || return 1
+        ;;
+    netpolicy)
+        cmd netpolicy set restrict-background "$_ov" >/dev/null 2>&1 || return 1
+        [ "$(_ax_netpolicy_get)" = "$_ov" ] || return 1
+        ;;
+    netpolicywl)
+        if [ "$_ov" = "1" ]; then
+            cmd netpolicy add restrict-background-whitelist "$_a1" >/dev/null 2>&1 || return 1
+            _ax_netpolicy_wl_has "$_a1" || return 1
+        else
+            cmd netpolicy remove restrict-background-whitelist "$_a1" >/dev/null 2>&1 || return 1
+            _ax_netpolicy_wl_has "$_a1" && return 1
+        fi
         ;;
     meta)
         case "$_a1" in
