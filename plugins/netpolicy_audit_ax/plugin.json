@@ -1,0 +1,55 @@
+{
+  "id": "netpolicy_audit_ax",
+  "name": "Data Saver 白名单审计",
+  "version": "2.6.0",
+  "versionCode": 27,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "只读反查 Data Saver 白名单 UID 到包名，看清哪些应用绕过后台流量限制",
+  "description": "免root只读审计 cmd netpolicy list restrict-background-whitelist 取UID pm list packages -U反查包名 输出可导出Markdown报告 不写白名单 不更改Data Saver开关 与vpn_stable_ax写入能力互补",
+  "subtitle": "UID 反查包名 · 只读审计 · 可导出",
+  "accent": "#22d3ee",
+  "accent2": "#0891b2",
+  "chips": [
+    "Data Saver",
+    "白名单",
+    "UID→包名",
+    "只读"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "只读审计",
+        "text": "本模块只读取系统已有的 Data Saver 白名单，并把 UID 反查成包名。增删白名单请使用 vpn_stable_ax 或系统设置；这里不会偷偷改动任何UID。"
+      },
+      {
+        "type": "metrics",
+        "title": "白名单概况",
+        "verb": "status",
+        "interval": 12000,
+        "fields": [
+          { "key": "count", "label": "白名单 UID 数", "icon": "🧾" }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "绕过 Data Saver 的应用",
+        "verb": "items",
+        "interval": 20000,
+        "empty": "白名单为空或 ROM 不支持读取"
+      },
+      {
+        "type": "actions",
+        "title": "审计输出",
+        "items": [
+          { "icon": "🔍", "label": "立即审计", "verb": "audit" },
+          { "icon": "📋", "label": "导出报告", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 /* Generated from plugins/*/plugin.json — do not edit by hand. */
 window.AX_DATA = {
-  "version": "v2.5.1",
-  "count": 47,
+  "version": "v2.6.0",
+  "count": 53,
   "categories": [
     {
       "name": "系统调优",
@@ -13,7 +13,7 @@ window.AX_DATA = {
       "name": "网络优化",
       "en": "Network",
       "intro": "蜂窝信号、制式、运营商、场景、诊断与代理稳定的完整链路。",
-      "count": 9
+      "count": 11
     },
     {
       "name": "显示与音频",
@@ -25,7 +25,7 @@ window.AX_DATA = {
       "name": "应用管理",
       "en": "Applications",
       "intro": "导出、备份、冻结与通知管控，关键系统组件受保护名单约束。",
-      "count": 7
+      "count": 9
     },
     {
       "name": "系统工具",
@@ -43,7 +43,7 @@ window.AX_DATA = {
       "name": "新增玩法",
       "en": "New Playground",
       "intro": "appops 单项授权、简易自动化、只读信息与流量统计。",
-      "count": 7
+      "count": 9
     }
   ],
   "plugins": [
@@ -60,7 +60,7 @@ window.AX_DATA = {
         "可逆"
       ],
       "accent": "#f472b6",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "adb_toolbox_ax",
@@ -75,7 +75,7 @@ window.AX_DATA = {
         "svc"
       ],
       "accent": "#4ade80",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "apk_manager_ax",
@@ -90,7 +90,7 @@ window.AX_DATA = {
         "只读安全"
       ],
       "accent": "#22d3ee",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "app_backup_ax",
@@ -105,7 +105,7 @@ window.AX_DATA = {
         "可恢复"
       ],
       "accent": "#60a5fa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "app_freeze_ax",
@@ -120,7 +120,7 @@ window.AX_DATA = {
         "不卸载"
       ],
       "accent": "#34d399",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "app_ops_manager_ax",
@@ -135,7 +135,22 @@ window.AX_DATA = {
         "可重置"
       ],
       "accent": "#34d399",
-      "version": "2.5.1"
+      "version": "2.6.0"
+    },
+    {
+      "id": "appops_privacy_preset_ax",
+      "name": "隐私一键收紧",
+      "category": "应用管理",
+      "summary": "对单个第三方应用批量收紧相机、麦克风、定位、剪贴板等敏感 appops，可精确回滚",
+      "subtitle": "单包预设 · 逐条记录 · 精确回滚",
+      "chips": [
+        "appops",
+        "隐私预设",
+        "单包收紧",
+        "可回滚"
+      ],
+      "accent": "#fb7185",
+      "version": "2.6.0"
     },
     {
       "id": "audio_balance_ax",
@@ -150,7 +165,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#f472b6",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "auto_input_ax",
@@ -165,7 +180,7 @@ window.AX_DATA = {
         "自定义"
       ],
       "accent": "#a78bfa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "background_optimize_ax",
@@ -180,7 +195,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#a78bfa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "battery_guardian_ax",
@@ -195,7 +210,7 @@ window.AX_DATA = {
         "白名单"
       ],
       "accent": "#4ade80",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "bluetooth_audio_ax",
@@ -210,7 +225,7 @@ window.AX_DATA = {
         "SCO 音量"
       ],
       "accent": "#818cf8",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "boot_control_ax",
@@ -225,7 +240,7 @@ window.AX_DATA = {
         "可恢复"
       ],
       "accent": "#f472b6",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "capability_probe_ax",
@@ -240,7 +255,7 @@ window.AX_DATA = {
         "回读验证"
       ],
       "accent": "#22d3ee",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "carrier_mode_ax",
@@ -255,7 +270,7 @@ window.AX_DATA = {
         "OEM 矩阵"
       ],
       "accent": "#818cf8",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "cellular_guard_ax",
@@ -270,7 +285,7 @@ window.AX_DATA = {
         "死锁回退"
       ],
       "accent": "#34d399",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "charge_thermal_ax",
@@ -285,7 +300,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#fbbf24",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "cpu_tuner_ax",
@@ -300,7 +315,7 @@ window.AX_DATA = {
         "ART 编译"
       ],
       "accent": "#fb7185",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "device_info_ax",
@@ -315,7 +330,7 @@ window.AX_DATA = {
         "导出"
       ],
       "accent": "#22d3ee",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "display_color_ax",
@@ -330,7 +345,22 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#fb923c",
-      "version": "2.5.1"
+      "version": "2.6.0"
+    },
+    {
+      "id": "dns_health_ax",
+      "name": "DNS 健康体检",
+      "category": "网络优化",
+      "summary": "只读检查 Private DNS 是否真开启、DoT 主机可达性与延迟，导出健康报告",
+      "subtitle": "严格 DoT 校验 · 延迟探测 · 只读报告",
+      "chips": [
+        "Private DNS",
+        "DoT",
+        "只读",
+        "导出"
+      ],
+      "accent": "#38bdf8",
+      "version": "2.6.0"
     },
     {
       "id": "doze_tuner_ax",
@@ -345,7 +375,22 @@ window.AX_DATA = {
         "Doze 状态"
       ],
       "accent": "#818cf8",
-      "version": "2.5.1"
+      "version": "2.6.0"
+    },
+    {
+      "id": "game_focus_ax",
+      "name": "游戏专注会话",
+      "category": "新增玩法",
+      "summary": "对单个游戏包开启专注会话：前台优先、后台运行、免打扰；结束即按日志精确还原",
+      "subtitle": "单包会话 · 显式结束 · 精确还原",
+      "chips": [
+        "单包会话",
+        "standby",
+        "appops",
+        "可回滚"
+      ],
+      "accent": "#a3e635",
+      "version": "2.6.0"
     },
     {
       "id": "game_gpu_tune_ax",
@@ -360,7 +405,22 @@ window.AX_DATA = {
         "温控"
       ],
       "accent": "#f97316",
-      "version": "2.5.1"
+      "version": "2.6.0"
+    },
+    {
+      "id": "game_netcheck_ax",
+      "name": "游戏链路体检",
+      "category": "新增玩法",
+      "summary": "只读 ping 游戏服与 CDN 域名，区分游戏卡顿是链路问题还是设备性能问题",
+      "subtitle": "游戏服测速 · CDN 可达性 · 只读",
+      "chips": [
+        "游戏链路",
+        "CDN",
+        "ping",
+        "只读"
+      ],
+      "accent": "#facc15",
+      "version": "2.6.0"
     },
     {
       "id": "game_toolbox_ax",
@@ -375,7 +435,7 @@ window.AX_DATA = {
         "一键恢复"
       ],
       "accent": "#fb7185",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "gps_optimizer_ax",
@@ -390,7 +450,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#34d399",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "gpu_tune_ax",
@@ -405,7 +465,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#a78bfa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "logcat_toolbox_ax",
@@ -420,7 +480,7 @@ window.AX_DATA = {
         "诊断包"
       ],
       "accent": "#818cf8",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "memory_cleaner_ax",
@@ -435,7 +495,22 @@ window.AX_DATA = {
         "只读分析"
       ],
       "accent": "#4ade80",
-      "version": "2.5.1"
+      "version": "2.6.0"
+    },
+    {
+      "id": "netpolicy_audit_ax",
+      "name": "Data Saver 白名单审计",
+      "category": "网络优化",
+      "summary": "只读反查 Data Saver 白名单 UID 到包名，看清哪些应用绕过后台流量限制",
+      "subtitle": "UID 反查包名 · 只读审计 · 可导出",
+      "chips": [
+        "Data Saver",
+        "白名单",
+        "UID→包名",
+        "只读"
+      ],
+      "accent": "#22d3ee",
+      "version": "2.6.0"
     },
     {
       "id": "network_diag_ax",
@@ -450,7 +525,7 @@ window.AX_DATA = {
         "诊断导出"
       ],
       "accent": "#a78bfa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "network_optimize_ax",
@@ -465,7 +540,7 @@ window.AX_DATA = {
         "ping 测试"
       ],
       "accent": "#60a5fa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "notification_control_ax",
@@ -480,7 +555,7 @@ window.AX_DATA = {
         "白名单"
       ],
       "accent": "#c084fc",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "oem_compat_ax",
@@ -495,7 +570,7 @@ window.AX_DATA = {
         "兼容报告"
       ],
       "accent": "#fb923c",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "ota_guard_ax",
@@ -510,7 +585,22 @@ window.AX_DATA = {
         "可逆"
       ],
       "accent": "#f87171",
-      "version": "2.5.1"
+      "version": "2.6.0"
+    },
+    {
+      "id": "privacy_audit_ax",
+      "name": "隐私态势审计",
+      "category": "应用管理",
+      "summary": "只读汇总广告 ID、定位、敏感 appops 与运行时权限，导出可粘贴隐私报告",
+      "subtitle": "只读态势 · 敏感 appops · 权限报告",
+      "chips": [
+        "隐私审计",
+        "appops",
+        "权限报告",
+        "只读"
+      ],
+      "accent": "#f472b6",
+      "version": "2.6.0"
     },
     {
       "id": "process_guard_ax",
@@ -525,7 +615,7 @@ window.AX_DATA = {
         "OOM 说明"
       ],
       "accent": "#f87171",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "proxy_switch_ax",
@@ -540,7 +630,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#facc15",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "quick_settings_ax",
@@ -555,7 +645,7 @@ window.AX_DATA = {
         "实时状态"
       ],
       "accent": "#4ade80",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "reading_mode_ax",
@@ -570,7 +660,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#a3e635",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "scene_mode_ax",
@@ -585,7 +675,7 @@ window.AX_DATA = {
         "LTE Only"
       ],
       "accent": "#f59e0b",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "sensor_tuner_ax",
@@ -600,7 +690,7 @@ window.AX_DATA = {
         "sensorservice"
       ],
       "accent": "#2dd4bf",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "smart_dns_ax",
@@ -615,7 +705,7 @@ window.AX_DATA = {
         "DNS 预热"
       ],
       "accent": "#38bdf8",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "storage_cleaner_ax",
@@ -630,7 +720,7 @@ window.AX_DATA = {
         "只读分析"
       ],
       "accent": "#f59e0b",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "swap_tuner_ax",
@@ -645,7 +735,7 @@ window.AX_DATA = {
         "实时水位"
       ],
       "accent": "#38bdf8",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "system_monitor_ax",
@@ -660,7 +750,7 @@ window.AX_DATA = {
         "只读安全"
       ],
       "accent": "#22d3ee",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "system_ui_tweak_ax",
@@ -675,7 +765,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#38bdf8",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "thermal_monitor_ax",
@@ -690,7 +780,7 @@ window.AX_DATA = {
         "实时刷新"
       ],
       "accent": "#fb923c",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "traffic_stats_ax",
@@ -705,7 +795,7 @@ window.AX_DATA = {
         "只读"
       ],
       "accent": "#60a5fa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "ui_customizer_ax",
@@ -720,7 +810,7 @@ window.AX_DATA = {
         "音效选择"
       ],
       "accent": "#f472b6",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "vpn_stable_ax",
@@ -735,7 +825,7 @@ window.AX_DATA = {
         "白名单回滚"
       ],
       "accent": "#a78bfa",
-      "version": "2.5.1"
+      "version": "2.6.0"
     },
     {
       "id": "wifi_boost_ax",
@@ -750,7 +840,7 @@ window.AX_DATA = {
         "实时 RSSI"
       ],
       "accent": "#34d399",
-      "version": "2.5.1"
+      "version": "2.6.0"
     }
   ]
 };
