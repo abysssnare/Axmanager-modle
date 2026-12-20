@@ -1,6 +1,13 @@
 {
   "owner": "abysssnare",
   "repo": "Axmanager-modle",
-  "version": "2.3.0",
-  "versionCode": 23
+  "version": "2.4.0",
+  "versionCode": 24,
+  "community": {
+    "qqGroup": "https://qm.qq.com/q/BXKm6dNDYk",
+    "qqLabel": "点击加入QQ群",
+    "kuaishouId": "5202863139",
+    "kuaishouUrl": "https://v.kuaishou.com/f/YgJDGE4K1",
+    "kuaishouQr": "assets/kuaishou-qr.png"
+  }
 }

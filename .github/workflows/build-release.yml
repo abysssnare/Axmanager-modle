@@ -41,6 +41,11 @@ jobs:
       - name: 安装校验依赖
         run: sudo apt-get update -qq && sudo apt-get install -y unzip
 
+      - name: 同步文档索引
+        run: |
+          node tools/gen-readme.mjs
+          node tools/gen-docs.mjs
+
       - name: 构建插件
         run: node tools/build.mjs
 
@@ -57,6 +62,7 @@ jobs:
           bash tests/run.sh
           node tests/ui-args.cjs
           node tests/ui-cmd.cjs
+          node tests/ui-shell.cjs
 
       - name: 生成校验和与发布说明
         run: |
@@ -71,7 +77,7 @@ jobs:
             echo "- 安装包数量：**$(ls -1 releases/*.zip | wc -l)**"
             echo ""
             echo "静态校验已通过：POSIX 语法 / LF 换行 / 文件完整性 / zip 可解压 / 版本单一数据源"
-            echo "回归测试已通过：apply→revert 状态逐字节复原（含 appops / 待机分组 / 音量 / 密度 / 温控 / Data Saver / 白名单 / PNM 降级）＋共享库 37 项、核心库 27 项纯逻辑断言"
+            echo "回归测试已通过：apply→revert 状态逐字节复原（含 appops / 待机分组 / 音量 / 密度 / 温控 / Data Saver / 白名单 / PNM 降级）＋共享库 37 项、核心库 27 项、WebUI 壳层与社区资产检查"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 上传构建产物

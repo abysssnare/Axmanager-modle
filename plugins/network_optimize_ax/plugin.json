@@ -1,8 +1,8 @@
 {
   "id": "network_optimize_ax",
   "name": "网络参数与私有 DNS",
-  "version": "2.3.0",
-  "versionCode": 23,
+  "version": "2.4.0",
+  "versionCode": 24,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "网络优化",

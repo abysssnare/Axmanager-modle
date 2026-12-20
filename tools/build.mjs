@@ -48,6 +48,12 @@ for (const k of ['owner', 'repo', 'version', 'versionCode']) {
         process.exit(1);
     }
 }
+for (const k of ['qqGroup', 'qqLabel', 'kuaishouId', 'kuaishouUrl', 'kuaishouQr']) {
+    if (!REPO_CFG.community?.[k]) {
+        console.error(`✖ repo.json 缺少 community.${k}`);
+        process.exit(1);
+    }
+}
 
 /* 可复现构建：固定时间戳，可用 SOURCE_DATE_EPOCH 覆盖 */
 const EPOCH = Number(process.env.SOURCE_DATE_EPOCH) || 1700000000;
@@ -300,19 +306,41 @@ for (const id of ids) {
     ].join('\n');
 
     /* ---- WebUI 配置 ---- */
+    const sections = [...(cfg.ui?.sections || [])];
+    if (!sections.some((s) => s.type === 'note')) {
+        sections.unshift({
+            type: 'note',
+            heading: '使用须知',
+            text: '本插件仅使用 shell (uid 2000) 权限下真实可用的接口，不需要 Root。所有写入都会记录原值并回读校验；若系统或厂商 ROM 拒绝执行，界面会如实提示，不会假装成功。'
+        });
+    }
     const ui = {
         title: cfg.name,
         subtitle: cfg.subtitle || '',
-        badge: cfg.badge || '免 Root · ADB 级',
+        badge: cfg.badge || `${cfg.category || '系统工具'} · 免 Root`,
         accent: cfg.accent || '#818cf8',
         accent2: cfg.accent2 || cfg.accent || '#a855f7',
         chips: cfg.chips || [],
         footer: cfg.footer || '仅使用 shell 级接口 · 无需 root · 全部改动可一键回滚',
-        ...cfg.ui
+        description: cfg.description || cfg.summary || '',
+        category: cfg.category || '其它',
+        version: REPO_CFG.version,
+        community: REPO_CFG.community,
+        capabilities: {
+            permission: 'shell (uid 2000)',
+            root: false,
+            rollback: true,
+            boot: cfg.bootService === true ? '守护开机拉起' : (cfg.bootRestore !== false ? '开机重放档位' : '手动控制'),
+            declaredWrites: (cfg.writes || []).length,
+            sharedLibs: (cfg.libs || []).length
+        },
+        ...cfg.ui,
+        sections
     };
 
     const files = new Map();
-    const put = (name, data) => files.set(name, lf(String(data)));
+    // 文本统一转 LF；图片等二进制资源原样写入，避免 String(Buffer) 破坏内容。
+    const put = (name, data) => files.set(name, Buffer.isBuffer(data) ? data : lf(String(data)));
 
     put('module.prop', prop);
     put('customize.sh', tpl('customize.sh'));
@@ -328,9 +356,17 @@ for (const id of ids) {
     put('webroot/ax-ui.css', uiCss);
     put('webroot/ax-args.js', argsJs);
     put('webroot/ax-ui.js', uiJs);
+    // 所有插件共享的社区素材（QQ 群 / 快手二维码）随包注入，About 页离线可用。
+    const sharedAssets = join(COMMON, 'webroot', 'assets');
+    if (existsSync(sharedAssets)) {
+        for (const rel of walk(sharedAssets)) {
+            put(`webroot/assets/${rel}`, readFileSync(join(sharedAssets, rel)));
+        }
+    }
     put('webroot/index.html',
         htmlTpl
             .replace('__TITLE__', cfg.name.replace(/[<>&]/g, ''))
+            .replace('__DESCRIPTION__', String(cfg.summary || cfg.description || '').replace(/[<>&"]/g, ''))
             // 把 </script> 转义掉：配置里一旦出现该字面量（描述、选项标题、
             // 用户可填的 HTML 区块）就会提前闭合脚本标签，导致整页白屏。
             .replace('__CONFIG__', JSON.stringify(ui, null, 0).replace(/<\//g, '<\\/'))
@@ -339,17 +375,21 @@ for (const id of ids) {
     // 插件可携带额外资源（如 assets/ 数据文件）
     const extraDir = join(src, 'extra');
     if (existsSync(extraDir)) {
-        for (const rel of walk(extraDir)) put(rel, read(join(extraDir, rel)));
+        for (const rel of walk(extraDir)) put(rel, readFileSync(join(extraDir, rel)));
     }
 
     /* ---- 写 dist ---- */
-    for (const [name, data] of files) writeLF(join(DIST, id, name), data);
+    for (const [name, data] of files) {
+        const out = join(DIST, id, name);
+        mkdirSync(dirname(out), { recursive: true });
+        writeFileSync(out, data);
+    }
 
     /* ---- 打 zip ---- */
     if (!skipZip) {
         const entries = [...files.entries()]
             .sort(([a], [b]) => a.localeCompare(b))
-            .map(([name, data]) => ({ name, data: Buffer.from(lf(data), 'utf8') }));
+            .map(([name, data]) => ({ name, data: Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8') }));
         writeFileSync(join(RELEASES, `${id}.zip`), zip(entries));
     }
 

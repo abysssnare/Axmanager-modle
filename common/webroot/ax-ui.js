@@ -81,6 +81,37 @@
         try { if (navigator.vibrate) navigator.vibrate(ms || 8); } catch (e) { }
     }
 
+    function storedTheme() {
+        try { return localStorage.getItem('ax-ui-theme'); } catch (e) { return null; }
+    }
+
+    function setTheme(theme) {
+        theme = theme === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f7fb' : '#0b0b12');
+        var btn = document.getElementById('axTheme');
+        if (btn) {
+            btn.innerHTML = theme === 'light'
+                ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8Z"/></svg>'
+                : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+            btn.setAttribute('aria-label', theme === 'light' ? '切换到深色模式' : '切换到浅色模式');
+        }
+        try { localStorage.setItem('ax-ui-theme', theme); } catch (e) { }
+    }
+
+    function initTheme() {
+        var saved = storedTheme();
+        var prefersLight = false;
+        try { prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches; } catch (e) { }
+        setTheme(saved || (prefersLight ? 'light' : 'dark'));
+    }
+
+    function safeUrl(u, fallback) {
+        u = String(u || '').trim();
+        return /^https?:\/\//i.test(u) ? u : (fallback || '#');
+    }
+
     /* ----------------------------------------------------------- 模块目录 */
     var _moddir = null;
     function moddir() {
@@ -345,6 +376,50 @@
     /* =====================================================================
        声明式渲染
        ===================================================================== */
+    function capabilityHtml(cfg) {
+        var c = cfg.capabilities || {};
+        var items = [
+            ['权限模式', c.permission || 'shell (uid 2000)', c.root ? '' : 'ok'],
+            ['Root 需求', c.root ? '需要' : '不需要', c.root ? '' : 'ok'],
+            ['回滚日志', c.rollback === false ? '未声明' : '已启用', c.rollback === false ? '' : 'ok'],
+            ['开机行为', c.boot || '手动控制', '']
+        ];
+        if (Number(c.declaredWrites) > 0) items.push(['写入键声明', String(c.declaredWrites) + ' 项', '']);
+        if (Number(c.sharedLibs) > 0) items.push(['共享能力库', String(c.sharedLibs) + ' 个', '']);
+        return '<section class="ax-capabilities" aria-label="能力概览">' + items.map(function (it) {
+            return '<div class="ax-cap"><div class="ax-cap-k">' + esc(it[0]) + '</div>'
+                + '<div class="ax-cap-v ' + esc(it[2]) + '">' + esc(it[1]) + '</div></div>';
+        }).join('') + '</section>';
+    }
+
+    function aboutHtml(cfg) {
+        var community = cfg.community || {};
+        var qq = safeUrl(community.qqGroup, '#');
+        var ks = safeUrl(community.kuaishouUrl, '#');
+        var qr = String(community.kuaishouQr || 'assets/kuaishou-qr.png');
+        var chips = ['免 Root', '可回滚', cfg.category || '系统工具'];
+        if (cfg.capabilities && cfg.capabilities.boot && cfg.capabilities.boot !== '手动控制') chips.push(cfg.capabilities.boot);
+        return '<section class="ax-about" id="axAbout" aria-hidden="true">'
+            + '<div class="ax-about-head"><button class="ax-about-back" id="axAboutBack" type="button" aria-label="返回">←</button><h2>关于本插件</h2></div>'
+            + '<div class="ax-about-body">'
+            + '<div class="ax-about-profile"><div class="ax-about-logo">' + esc(String(cfg.title || 'A').slice(0, 1)) + '</div>'
+            + '<div><div class="ax-about-name">' + esc(cfg.title) + '</div>'
+            + '<div class="ax-about-meta">v' + esc(cfg.version || '') + ' · ' + esc(cfg.category || 'AxManager 插件') + '</div></div></div>'
+            + '<div class="ax-about-desc">' + esc(cfg.description || cfg.subtitle || '') + '</div>'
+            + '<div class="ax-about-chips">' + chips.map(function (c) { return '<span class="ax-about-chip">' + esc(c) + '</span>'; }).join('') + '</div>'
+            + '<div class="ax-about-section"><h3>技术交流</h3>'
+            + '<a class="ax-community-card" href="' + esc(qq) + '" target="_blank" rel="noopener"><span class="ax-community-ico">QQ</span>'
+            + '<span class="ax-community-txt"><span class="ax-community-t">' + esc(community.qqLabel || '点击加入QQ群') + '</span>'
+            + '<span class="ax-community-d">【技术交流群】 · 问题反馈 / 玩法分享 / 版本通知</span></span><span class="ax-community-arrow">↗</span></a>'
+            + '<a class="ax-qr-card" href="' + esc(ks) + '" target="_blank" rel="noopener"><img src="' + esc(qr) + '" alt="快手创作者二维码">'
+            + '<span><span class="ax-qr-title">关注创作者快手</span><span class="ax-qr-desc" style="display:block">点击查看二维码<br>快手号：' + esc(community.kuaishouId || '') + '</span>'
+            + '<span class="ax-qr-id" style="display:block">KUAISHOU CREATOR ↗</span></span></a>'
+            + '<a class="ax-community-card kuaishou" href="' + esc(qr) + '" target="_blank" rel="noopener"><span class="ax-community-ico">快手</span>'
+            + '<span class="ax-community-txt"><span class="ax-community-t">点击查看二维码</span><span class="ax-community-d">快手号 ' + esc(community.kuaishouId || '') + ' · 长按或扫码关注</span></span><span class="ax-community-arrow">↗</span></a>'
+            + '</div><div class="ax-about-foot">AXManager Plugin Suite · v' + esc(cfg.version || '') + '<br>仅使用 shell 级接口，所有改动均记录原值并可回滚。</div>'
+            + '</div></section>';
+    }
+
     function renderShell(cfg) {
         document.title = cfg.title;
         var root = document.getElementById('ax-root') || document.body;
@@ -355,7 +430,10 @@
         document.documentElement.style.setProperty('--ax-a2', accent2);
 
         var h = '';
-        h += '<header class="ax-hero"><div class="ax-hero-in">';
+        h += '<header class="ax-hero"><div class="ax-tools">'
+            + '<button class="ax-tool" id="axTheme" type="button" aria-label="切换主题"></button>'
+            + '<button class="ax-tool" id="axAboutOpen" type="button" aria-label="关于本插件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button></div>'
+            + '<div class="ax-hero-in">';
         h += '<div class="ax-hero-badge"><span class="ax-dot"></span>' + esc(cfg.badge || '免 Root · ADB 级') + '</div>';
         h += '<h1>' + esc(cfg.title) + '</h1>';
         if (cfg.subtitle) h += '<div class="ax-sub">' + esc(cfg.subtitle) + '</div>';
@@ -365,9 +443,11 @@
             }).join('') + '</div>';
         }
         h += '</div></header>';
+        h += capabilityHtml(cfg);
         h += '<main id="axBody"></main>';
         h += '<footer class="ax-foot"><b>' + esc(cfg.title) + '</b> · AxManager 插件<br>'
-            + esc(cfg.footer || '仅使用 shell 级接口 · 无需 root · 全部改动可一键回滚') + '</footer>';
+            + esc(cfg.footer || '仅使用 shell 级接口 · 无需 root · 全部改动可一键回滚')
+            + '<br><button class="ax-about-link" id="axAboutFoot" type="button">关于与社区</button></footer>';
 
         // 全局部件
         h += '<div class="ax-snack" id="axSnack"><div class="ax-snack-i"></div>'
@@ -382,12 +462,23 @@
             + '<div class="ax-dlg-t"></div><div class="ax-dlg-m"></div>'
             + '<div class="ax-dlg-a"><button class="ax-dlg-cancel" type="button">取消</button>'
             + '<button class="ax-dlg-ok" type="button">确认</button></div></div></div>';
+        h += aboutHtml(cfg);
 
         root.innerHTML = h;
 
         document.querySelector('.ax-snack-more').onclick = function () { UI.sheet(true); };
         document.querySelector('.ax-sheet-x').onclick = function () { UI.sheet(false); };
         document.getElementById('axScrim').onclick = function () { UI.sheet(false); };
+        document.getElementById('axTheme').onclick = function () {
+            setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
+        };
+        var about = document.getElementById('axAbout');
+        function openAbout() { about.classList.add('open'); about.setAttribute('aria-hidden', 'false'); document.body.classList.add('ax-about-open'); }
+        function closeAbout() { about.classList.remove('open'); about.setAttribute('aria-hidden', 'true'); document.body.classList.remove('ax-about-open'); }
+        document.getElementById('axAboutOpen').onclick = openAbout;
+        document.getElementById('axAboutFoot').onclick = openAbout;
+        document.getElementById('axAboutBack').onclick = closeAbout;
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAbout(); });
 
         // 全局波纹
         document.addEventListener('click', function (e) {
@@ -467,7 +558,7 @@
                         .then(function (go) {
                             if (!go) return;
                             run({
-                                verb: it.verb, args: it.args || [], btn: null,
+                                verb: it.verb, args: it.args || [], btn: b,
                                 busyLabel: it.label + '…',
                                 then: function (r, ok) {
                                     if (it.showLog !== false && (r.stdout || '').split('\n').length > 3) UI.sheet(true);
@@ -668,15 +759,36 @@
     }
 
     function registerPoll(sec, node) {
+        var status = el('div', 'ax-poll-state');
+        status.innerHTML = '<span class="ax-dot"></span><span>等待首次刷新…</span>';
+        node.parentNode.insertBefore(status, node);
+        function mark(text, err) {
+            status.classList.toggle('err', !!err);
+            status.innerHTML = '<span class="ax-dot"></span><span>' + esc(text) + '</span>';
+            if (err) {
+                var retry = el('button', 'ax-retry', '重试');
+                retry.type = 'button';
+                retry.style.margin = '0 0 0 6px';
+                retry.style.padding = '3px 10px';
+                retry.onclick = function () { tick().catch(function () {}); };
+                status.appendChild(retry);
+            }
+        }
         function tick() {
             return call(sec.verb || 'status').then(function (r) {
                 var data;
-                try { data = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch (e) { return; }
+                try { data = JSON.parse((r.stdout || '').trim().split('\n').pop()); } catch (e) {
+                    mark('状态数据解析失败 · 点击重试', true);
+                    throw e;
+                }
                 sec.fields.forEach(function (f) {
                     var card = node.querySelector('[data-k="' + f.key + '"]');
                     if (!card) return;
                     var v = data[f.key];
                     card.querySelector('.v').textContent = (v == null || v === '') ? '—' : v;
+                    var tone = String(v == null ? '' : v).toLowerCase();
+                    card.classList.toggle('bad', /受限|失败|严重|断网|error|fail|denied|critical/.test(tone));
+                    card.classList.toggle('good', /正常|可用|成功|ok|ready|strong|active/.test(tone));
                     var bar = card.querySelector('.ax-bar-f');
                     if (bar) {
                         var pct = Math.max(0, Math.min(100, parseFloat(data[f.barKey || f.key]) || 0));
@@ -685,10 +797,14 @@
                 });
                 lastStatus = data;
                 applySync(data);
+                mark('实时 · ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }), false);
+            }).catch(function (e) {
+                mark('刷新失败 · 点击重试', true);
+                throw e;
             });
         }
         polls.push(tick);
-        tick();
+        tick().catch(function () {});
         if (sec.interval) schedule(tick, sec.interval);
     }
 
@@ -728,13 +844,24 @@
                     }
                     node.appendChild(row);
                 });
+            }).catch(function () {
+                node.innerHTML = '<div class="ax-empty">列表刷新失败<br><button class="ax-retry" type="button">点击重试</button></div>';
+                var retry = node.querySelector('.ax-retry');
+                if (retry) retry.onclick = load;
             });
         }
         polls.push(load);
         load();
     }
 
-    function refreshAll() { polls.forEach(function (f) { try { f(); } catch (e) { } }); }
+    function refreshAll() {
+        polls.forEach(function (f) {
+            try {
+                var r = f();
+                if (r && typeof r.catch === 'function') r.catch(function () {});
+            } catch (e) { }
+        });
+    }
 
     /* --------------------------------------------------------- 主操作区 */
     function renderCta(cfg) {
@@ -796,7 +923,9 @@
     function app(cfg) {
         UI.cfg = cfg;
         function boot() {
+            initTheme();
             renderShell(cfg);
+            setTheme(document.documentElement.dataset.theme || 'dark');
             (cfg.sections || []).forEach(renderSection);
             renderCta(cfg);
             // 同步设备端当前生效档位，让界面反映真实状态而非默认值

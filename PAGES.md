@@ -4,11 +4,12 @@
 
 ```
 docs/
-├── index.html          完整静态页面（39 个插件已写入 HTML，无 JS 也能阅读）
+├── index.html          完整静态页面（47 个插件已写入 HTML，无 JS 也能阅读）
 ├── assets/
 │   ├── style.css       设计系统：纸色 / 墨色 / 细线 / 衬线大字
 │   ├── app.js          搜索、分类筛选、日夜切换、阅读进度、滚动显现
 │   ├── data.js         从 plugin.json 生成的原始数据（备份，可按此重建索引）
+│   ├── kuaishou-qr.png 快手创作者二维码
 │   └── favicon.svg
 └── .nojekyll           跳过 Jekyll 处理
 ```
@@ -26,10 +27,15 @@ docs/
 
 ## 更新插件索引
 
-索引直接写在 `index.html` 里（利于 SEO 与无 JS 访问）。新增插件后，可按
-`assets/data.js` 的数据结构重新生成 `.row` 片段，或用仓库自带的
-`node tools/gen-readme.mjs` 同步 README，再手动补一行。
+索引直接写在 `index.html` 里（利于 SEO 与无 JS 访问）。新增插件或升级版本后运行：
+
+```bash
+node tools/gen-readme.mjs
+node tools/gen-docs.mjs
+```
+
+两者都会从 `repo.json` 与 `plugins/*/plugin.json` 读取单一数据源，自动同步数量、
+分类、版本、下载链接与社区入口，不需要手工补行。
 
 下载链接统一指向 Releases：
-`https://github.com/abysssnare/Axmanager-modle/releases/download/v2.1.0/<plugin_id>.zip`
-升版本时批量替换 `v2.1.0` 即可。
+`https://github.com/abysssnare/Axmanager-modle/releases/download/v2.4.0/<plugin_id>.zip`

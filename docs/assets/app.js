@@ -130,7 +130,7 @@
 
   /* ---- reveal on scroll ---- */
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var targets = document.querySelectorAll('.sec-head, .fact, .limit-col, .cat-head, .principle-left, .principle-right, .steps, .cta-row');
+    var targets = document.querySelectorAll('.sec-head, .fact, .limit-col, .cat-head, .principle-left, .principle-right, .steps, .cta-row, .community-grid');
     Array.prototype.forEach.call(targets, function (el) { el.classList.add('reveal'); });
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {

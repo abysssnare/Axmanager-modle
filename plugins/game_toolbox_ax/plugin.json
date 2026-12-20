@@ -1,8 +1,8 @@
 {
   "id": "game_toolbox_ax",
   "name": "游戏场景工具箱",
-  "version": "2.3.0",
-  "versionCode": 23,
+  "version": "2.4.0",
+  "versionCode": 24,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统工具",
