@@ -25,6 +25,7 @@ import { deflateRawSync, crc32 } from 'node:zlib';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGINS = join(ROOT, 'plugins');
 const COMMON = join(ROOT, 'common');
+const LIBS = join(COMMON, 'libs');
 const DIST = join(ROOT, 'dist');
 const RELEASES = join(ROOT, 'releases');
 
@@ -44,6 +45,12 @@ const REPO_CFG = JSON.parse(read(join(ROOT, 'repo.json')));
 for (const k of ['owner', 'repo', 'version', 'versionCode']) {
     if (!REPO_CFG[k]) {
         console.error(`✖ repo.json 缺少字段 ${k}`);
+        process.exit(1);
+    }
+}
+for (const k of ['qqGroup', 'qqLabel', 'kuaishouId', 'kuaishouUrl', 'kuaishouQr']) {
+    if (!REPO_CFG.community?.[k]) {
+        console.error(`✖ repo.json 缺少 community.${k}`);
         process.exit(1);
     }
 }
@@ -155,6 +162,29 @@ function validate(id, cfg, api) {
     }
     if (cfg.versionCode !== REPO_CFG.versionCode) {
         errs.push(`versionCode ${cfg.versionCode} 与 repo.json 的 ${REPO_CFG.versionCode} 不一致`);
+    }
+
+    // 共享层声明：libs 必须是 common/libs/ 下真实存在的 .sh，
+    // 避免插件 source 一个不存在的库，运行时才静默失效。
+    if (cfg.libs !== undefined) {
+        if (!Array.isArray(cfg.libs)) errs.push('libs 必须是文件名数组');
+        else for (const lib of cfg.libs) {
+            if (!/^[a-zA-Z0-9_.-]+\.sh$/.test(lib)) errs.push(`libs 文件名不合法：${lib}`);
+            else if (!existsSync(join(LIBS, lib))) errs.push(`libs 声明的 ${lib} 不存在于 common/libs/`);
+        }
+    }
+
+    // 声明式写入键清单：动态键（由变量拼出）无法被静态正则捕获，
+    // 因此要求插件显式列出会写的键，归属门禁才能覆盖全部写入。
+    if (cfg.writes !== undefined) {
+        if (!Array.isArray(cfg.writes)) errs.push('writes 必须是键名数组');
+        else for (const k of cfg.writes) {
+            if (!/^(settings:)?(global|system|secure)\/[A-Za-z0-9_.\-]+$/.test(k) &&
+                !/^devcfg:[A-Za-z0-9_.\-]+\/[A-Za-z0-9_.\-]+$/.test(k) &&
+                !/^appops:[A-Z_]+$/.test(k)) {
+                errs.push(`writes 条目格式不合法：${k}（应为 global/键、devcfg:ns/键 或 appops:OP）`);
+            }
+        }
     }
 
     const secs = cfg.ui?.sections || [];
@@ -276,34 +306,67 @@ for (const id of ids) {
     ].join('\n');
 
     /* ---- WebUI 配置 ---- */
+    const sections = [...(cfg.ui?.sections || [])];
+    if (!sections.some((s) => s.type === 'note')) {
+        sections.unshift({
+            type: 'note',
+            heading: '使用须知',
+            text: '本插件仅使用 shell (uid 2000) 权限下真实可用的接口，不需要 Root。所有写入都会记录原值并回读校验；若系统或厂商 ROM 拒绝执行，界面会如实提示，不会假装成功。'
+        });
+    }
     const ui = {
         title: cfg.name,
         subtitle: cfg.subtitle || '',
-        badge: cfg.badge || '免 Root · ADB 级',
+        badge: cfg.badge || `${cfg.category || '系统工具'} · 免 Root`,
         accent: cfg.accent || '#818cf8',
         accent2: cfg.accent2 || cfg.accent || '#a855f7',
         chips: cfg.chips || [],
         footer: cfg.footer || '仅使用 shell 级接口 · 无需 root · 全部改动可一键回滚',
-        ...cfg.ui
+        description: cfg.description || cfg.summary || '',
+        category: cfg.category || '其它',
+        version: REPO_CFG.version,
+        community: REPO_CFG.community,
+        capabilities: {
+            permission: 'shell (uid 2000)',
+            root: false,
+            rollback: true,
+            boot: cfg.bootService === true ? '守护开机拉起' : (cfg.bootRestore !== false ? '开机重放档位' : '手动控制'),
+            declaredWrites: (cfg.writes || []).length,
+            sharedLibs: (cfg.libs || []).length
+        },
+        ...cfg.ui,
+        sections
     };
 
     const files = new Map();
-    const put = (name, data) => files.set(name, lf(String(data)));
+    // 文本统一转 LF；图片等二进制资源原样写入，避免 String(Buffer) 破坏内容。
+    const put = (name, data) => files.set(name, Buffer.isBuffer(data) ? data : lf(String(data)));
 
     put('module.prop', prop);
     put('customize.sh', tpl('customize.sh'));
     put('action.sh', tpl('action.sh'));
     put('uninstall.sh', tpl('uninstall.sh'));
-    if (cfg.bootRestore !== false) put('service.sh', tpl('service.sh'));
+    // bootService：守护型插件开机后除重放档位外，还要拉起单实例后台调度器
+    if (cfg.bootService === true) put('service.sh', tpl('service-daemon.sh'));
+    else if (cfg.bootRestore !== false) put('service.sh', tpl('service.sh'));
     put('scripts/axcore.sh', axcore);
     put('scripts/dispatch.sh', dispatch);
     put('scripts/api.sh', api);
+    for (const lib of cfg.libs || []) put(`scripts/${lib}`, read(join(LIBS, lib)));
     put('webroot/ax-ui.css', uiCss);
     put('webroot/ax-args.js', argsJs);
     put('webroot/ax-ui.js', uiJs);
+    // 所有插件共享的社区素材（QQ 群 / 快手二维码）随包注入，About 页离线可用。
+    const sharedAssets = join(COMMON, 'webroot', 'assets');
+    if (existsSync(sharedAssets)) {
+        for (const rel of walk(sharedAssets)) {
+            put(`webroot/assets/${rel}`, readFileSync(join(sharedAssets, rel)));
+        }
+    }
     put('webroot/index.html',
         htmlTpl
             .replace('__TITLE__', cfg.name.replace(/[<>&]/g, ''))
+            .replace('__DESCRIPTION__', String(cfg.summary || cfg.description || '').replace(/[<>&"]/g, ''))
             // 把 </script> 转义掉：配置里一旦出现该字面量（描述、选项标题、
             // 用户可填的 HTML 区块）就会提前闭合脚本标签，导致整页白屏。
             .replace('__CONFIG__', JSON.stringify(ui, null, 0).replace(/<\//g, '<\\/'))
@@ -312,17 +375,21 @@ for (const id of ids) {
     // 插件可携带额外资源（如 assets/ 数据文件）
     const extraDir = join(src, 'extra');
     if (existsSync(extraDir)) {
-        for (const rel of walk(extraDir)) put(rel, read(join(extraDir, rel)));
+        for (const rel of walk(extraDir)) put(rel, readFileSync(join(extraDir, rel)));
     }
 
     /* ---- 写 dist ---- */
-    for (const [name, data] of files) writeLF(join(DIST, id, name), data);
+    for (const [name, data] of files) {
+        const out = join(DIST, id, name);
+        mkdirSync(dirname(out), { recursive: true });
+        writeFileSync(out, data);
+    }
 
     /* ---- 打 zip ---- */
     if (!skipZip) {
         const entries = [...files.entries()]
             .sort(([a], [b]) => a.localeCompare(b))
-            .map(([name, data]) => ({ name, data: Buffer.from(lf(data), 'utf8') }));
+            .map(([name, data]) => ({ name, data: Buffer.isBuffer(data) ? data : Buffer.from(data, 'utf8') }));
         writeFileSync(join(RELEASES, `${id}.zip`), zip(entries));
     }
 
@@ -363,6 +430,20 @@ const rawViolations = [];
 const rawExempt = [];
 for (const id of allIds) {
     const api = read(join(PLUGINS, id, 'api.sh'));
+    const cfg = JSON.parse(read(join(PLUGINS, id, 'plugin.json')));
+    // 声明式键清单并入归属表：动态写入（变量拼键）也要参与跨插件冲突门禁
+    for (const w of cfg.writes || []) {
+        if (w.startsWith('devcfg:')) {
+            const k = w.slice(7);
+            (ownership.devcfg[k] ||= []).includes(id) || ownership.devcfg[k].push(id);
+        } else if (w.startsWith('appops:')) {
+            const k = w.slice(7);
+            (ownership.appops[k] ||= []).includes(id) || ownership.appops[k].push(id);
+        } else {
+            const k = w.replace(/^settings:/, '');
+            (ownership.settings[k] ||= []).includes(id) || ownership.settings[k].push(id);
+        }
+    }
     const lines = api.split('\n');
     for (const { re, map, ns, key } of OWN_RE) {
         re.lastIndex = 0;

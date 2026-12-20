@@ -1,8 +1,8 @@
 {
-  "note": "已知的跨插件 settings 键冲突。新增冲突会让 tools/build.mjs 失败；确需共享同一键时在此登记并说明同步/回滚策略。",
+  "note": "已知的跨插件 settings 键冲突。新增冲突会让 tools/build.mjs 失败；确需共享同一键时在此登记并说明同步/回滚策略。网络制式类共享键（preferred_network_mode* / endc_capability / volte_vt_enabled）由 scene_mode_ax / vpn_stable_ax 共用的跨插件标志与 cellular_guard_ax 的让位逻辑保证同一时刻只有一个写入者（代理档复用同一标志，profile=vpn_stable 同样触发让位）；WiFi 节流与数据保活类共享键建议用户择一启用同组插件，各插件独立日志仍可精确回滚自身改动；Data Saver 白名单由 ax_netpolicy_wl 逐 UID 记录原状态，按日志逆序还原。",
   "conflicts": [
-    "settings/global/private_dns_mode ← ad_block_ax, network_optimize_ax",
-    "settings/global/private_dns_specifier ← ad_block_ax, network_optimize_ax",
+    "settings/global/private_dns_mode ← ad_block_ax, network_optimize_ax, smart_dns_ax",
+    "settings/global/private_dns_specifier ← ad_block_ax, network_optimize_ax, smart_dns_ax",
     "settings/system/master_balance ← audio_balance_ax, bluetooth_audio_ax",
     "settings/global/low_power_trigger_level ← battery_guardian_ax, charge_thermal_ax",
     "settings/global/adaptive_battery_management_enabled ← battery_guardian_ax, charge_thermal_ax, cpu_tuner_ax, game_gpu_tune_ax, swap_tuner_ax",
@@ -26,6 +26,15 @@
     "settings/global/wifi_scan_always_enabled ← gps_optimizer_ax, network_optimize_ax, wifi_boost_ax",
     "settings/global/wifi_sleep_policy ← network_optimize_ax, wifi_boost_ax",
     "settings/global/wifi_watchdog_on ← network_optimize_ax, wifi_boost_ax",
-    "settings/secure/status_bar_show_battery_percent ← system_ui_tweak_ax, ui_customizer_ax"
+    "settings/secure/status_bar_show_battery_percent ← system_ui_tweak_ax, ui_customizer_ax",
+    "settings/global/preferred_network_mode ← carrier_mode_ax, cellular_guard_ax, scene_mode_ax, vpn_stable_ax",
+    "settings/global/preferred_network_mode1 ← carrier_mode_ax, cellular_guard_ax, scene_mode_ax, vpn_stable_ax",
+    "settings/global/endc_capability ← carrier_mode_ax, scene_mode_ax, vpn_stable_ax",
+    "settings/global/volte_vt_enabled ← carrier_mode_ax, scene_mode_ax, vpn_stable_ax",
+    "settings/global/mobile_data_always_on ← network_optimize_ax, scene_mode_ax, vpn_stable_ax",
+    "settings/global/wifi_suspend_optimizations_enabled ← scene_mode_ax, vpn_stable_ax",
+    "settings/global/wifi_scan_throttle_enabled ← scene_mode_ax, vpn_stable_ax",
+    "settings/global/wifi_networks_score_enabled ← scene_mode_ax, vpn_stable_ax",
+    "settings/global/wifi_persistent_group_remove_delay_ms ← scene_mode_ax, vpn_stable_ax"
   ]
 }

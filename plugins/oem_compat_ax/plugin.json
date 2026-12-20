@@ -1,0 +1,81 @@
+{
+  "id": "oem_compat_ax",
+  "name": "OEM 兼容性探针",
+  "version": "2.4.0",
+  "versionCode": 24,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "系统调优",
+  "summary": "厂商 × 键矩阵 · 四态写入实测 · PNM 键名替换结论 · 导出兼容性报告",
+  "description": "免root厂商兼容性探测 自动识别品牌SoC与API 逐键给出可写跳过或键名替换结论 对临时自建键做写入回读还原四态实测 小米nr_sa_mode替换nr_mode vivo跳过崩溃键 华为荣耀三星需写入验证 结果可导出Markdown兼容性报告",
+  "subtitle": "哪把钥匙能拧，实测给你看",
+  "accent": "#fb923c",
+  "accent2": "#c2410c",
+  "chips": [
+    "OEM 矩阵",
+    "四态实测",
+    "键名替换",
+    "兼容报告"
+  ],
+  "libs": [
+    "oem_matrix.sh"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "为什么需要矩阵",
+        "text": "settings put 对 shell 开放，但写完有没有系统组件去读由 ROM 决定：小米把 nr_sa_mode 换成 nr_mode，vivo 写 nr_sa_mode 可能让 telephony 崩溃，三星/华为/荣耀会静默忽略一批 5G NR 私有键。本页先给静态矩阵结论，再对一枚自建临时键做「写入 → 回读 → 立即删除」实测，把「点了没反应」变成四态结论。"
+      },
+      {
+        "type": "metrics",
+        "title": "本机环境",
+        "verb": "status",
+        "interval": 15000,
+        "fields": [
+          { "key": "brand", "label": "品牌", "icon": "🏷" },
+          { "key": "soc", "label": "SoC", "icon": "🧠" },
+          { "key": "api", "label": "Android API", "icon": "🤖" },
+          { "key": "verify", "label": "写入验证", "icon": "🔎" },
+          { "key": "pnm", "label": "PNM 支持", "icon": "📶" },
+          { "key": "ok", "label": "实测可用", "unit": "项", "icon": "✔" }
+        ]
+      },
+      {
+        "type": "actions",
+        "title": "运行探测",
+        "items": [
+          {
+            "icon": "🧪",
+            "label": "开始实测",
+            "verb": "probe",
+            "confirm": "会依次写入一枚临时 settings 键并立即删除，全程约 3–10 秒。不影响其它应用，确定开始？"
+          },
+          { "icon": "🧩", "label": "查看矩阵", "verb": "matrix" },
+          { "icon": "📋", "label": "导出报告", "verb": "export" }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "厂商 × 键 结论",
+        "verb": "keys",
+        "interval": 15000,
+        "empty": "还没有记录，点上面的「开始实测」"
+      },
+      {
+        "type": "actions",
+        "title": "维护",
+        "items": [
+          {
+            "icon": "🧹",
+            "label": "清除探测记录",
+            "verb": "clear",
+            "confirm": "仅清除本插件保存的探测结果，不改动任何系统设置。确定继续？"
+          }
+        ]
+      }
+    ]
+  }
+}

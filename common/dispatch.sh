@@ -71,6 +71,9 @@ apply)
 
 revert)
     ax_head "回滚全部改动"
+    # 可选钩子：常驻守护类插件需要在回滚前先停掉后台循环，
+    # 否则守护下一轮会立刻把刚还原的键重新写回去（v3.1）。
+    if ax_has_func ax_before_revert; then ax_before_revert; fi
     if ax_revert_all; then
         ax_result ok
         exit 0
@@ -97,6 +100,8 @@ reapply)
     # 不做 revert（重启后系统已自行重置，revert 会写回过期的旧值）
     rm -f "$AX_JOURNAL" 2>/dev/null
     ax_check_privilege
+    # 无档位插件（ui.apply=false）没有 apply_profile，直接跳过重放
+    ax_has_func apply_profile || exit 0
     apply_profile "$_p" >/dev/null 2>&1
     ax_profile_save "$_p"
     ;;

@@ -1,5 +1,75 @@
 # 变更日志
 
+## v2.4.0（2026-12）— 统一 WebUI、About 与社区体验
+
+本版不新增插件，专注把 47 个插件的公共体验与仓库可维护性一起升级。
+
+### WebUI
+
+- 新增统一 **About 页**：插件信息、版本、能力概览、QQ 技术交流群、快手创作者二维码与快手号。
+- 新增 **浅色 / 深色主题**：首次跟随系统，之后记住用户选择；卡片、开关、日志、对话框全部适配。
+- 新增 **能力概览卡**：权限模式、Root 需求、回滚日志、开机行为、写入键声明与共享能力库。
+- 指标轮询显示最后更新时间，失败提供重试；状态值自动标记正常 / 受限 / 失败。
+- 动作按钮执行期间进入忙碌态，避免连点造成重复写入。
+
+### 社区与素材
+
+- QQ 群：`https://qm.qq.com/q/BXKm6dNDYk`，About 页显示蓝色「点击加入QQ群」。
+- 快手号：`5202863139`，二维码裁剪压缩后作为本地资源注入每个插件包。
+- README 增加 Capsule Render 动态头图、GitHub Stats 与 Top Languages 卡片，以及社区入口。
+
+### 构建与校验
+
+- 构建器支持二进制资源，插件 `extra/` 与共享 `assets/` 均可原样打包。
+- `repo.json` 新增社区单一数据源，所有插件 WebUI 自动注入同一组链接与二维码。
+- `tools/check.sh` 与新增 `tests/ui-shell.cjs` 校验 About、主题、能力卡、QQ 链接、快手号与 PNG 资产。
+- 版本升级为 `2.4.0 / 24`，47 个插件清单与发布包同步重建。
+
+## v2.3.0（2026-12）— 网络能力补齐：从「网络参数」到「链路守护」
+
+本版新增 **7 个插件**（40 → 47），把原先只有「私有 DNS / 代理 / WiFi 策略」的
+网络优化分类，补齐为覆盖蜂窝信号、制式、运营商、场景与诊断的完整链路，
+并把守护型插件与可回滚白名单纳入共享层契约。
+
+### 新增插件
+
+| 插件 | 对应能力 |
+|------|----------|
+| `cellular_guard_ax` | 120s 检测 RSRP/SINR/Ping，5G 假满格自动降 4G，30 分钟冷却防振荡，连续 3 次正常才恢复，无网死锁自动回退 5G；单实例 PID 锁 + 开机幂等拉起 |
+| `carrier_mode_ax` | AOSP `RILConstants.java` 权威数值表（电信 27 / 移动 32 / 联通 26 / 广电 33），运营商自动识别、双卡同步、LTE Only 锁定与语音副作用告知 |
+| `scene_mode_ax` | 视频 / 游戏 / 社交 / 下载 / 恢复默认 5 场景，游戏锁 LTE + ENDC=0 + Data Saver，按场景 DNS 预热，跨插件让位标志 |
+| `smart_dns_ax` | 6 家 DoT 逐家测速优选，`private_dns_specifier` 正确键（不用失效的 `private_dns_spec`），853 自检，全部不可达时退回 opportunistic |
+| `oem_compat_ax` | 6 厂商 × 键矩阵、四态写入实测、PNM 键名替换结论、可粘贴兼容性报告 |
+| `network_diag_ax` | 只读采集 NR 信号 / 制式 / 运营商 / 延迟 / 实时速率，导出结构化 JSON 与诊断 Markdown |
+| `vpn_stable_ax` | 代理稳定模式（锁 LTE + 数据保活 + 后台压制 + 域名预热），Data Saver 白名单按包名增删，**逐 UID 记录原状态、可精确回滚**，语音副作用通知 |
+
+### 共享层
+
+- `common/libs/net_probe.sh`：信号解析（RSRP/SINR/RSRQ 合法区间校验）、制式常量表、
+  四级判定（含 SINR 维度）、假满格判定、DoT 表与测速、场景 DNS 预热域名表。
+- `common/libs/oem_matrix.sh`：厂商 / SoC 识别、PNM 支持矩阵、键 skip / replace 结论、
+  Android API 门限。
+- `plugin.json` 新增 `libs` 与 `writes` 声明：共享库由构建器注入插件包，
+  动态拼接的写入键也参与跨插件归属门禁。
+- `common/templates/service-daemon.sh` + `bootService`：守护型插件开机后
+  除重放档位外，还会拉起单实例后台调度器；`ax_before_revert` 钩子保证
+  回滚前先停守护，避免下一轮把刚还原的键写回去。
+- `axcore.sh` 新增 `ax_netpolicy`（Data Saver 开关）与 `ax_netpolicy_wl`
+  （白名单逐 UID）封装：真实原值 + 写入后回读校验 + 日志精确还原；
+  `_ax_restore_one` 对应新增 `netpolicy` / `netpolicywl` 分派。
+- `tools/ownership-baseline.json` 登记网络制式与 WiFi 节流类共享键，
+  同一时刻只有一个写入者（场景 / 代理档共用让位标志，5G 守护完全让位）。
+
+### 回归测试（CI 必经）
+
+- `tests/netprobe.sh`：37 项共享库纯逻辑断言（信号范围、四级判定、OEM 矩阵、键替换）。
+- `tests/core.sh`：27 项，新增 Data Saver 与白名单「记录真实原值 → 回滚还原」断言。
+- `tests/run.sh`：34 个「应用档位 / 自定义动作 → 回滚 → 状态快照逐字节复原」用例，
+  新增 `AX_EXPECT_JOURNAL=1` 防止「什么都没写却假通过」；离线注入
+  `telephony.registry` 快照与可控 ping 替身，无需真机与公网。
+- `tests/mock/mock.sh` 补齐 `cmd netpolicy` 白名单状态、`pm list packages -U` UID 解析
+  与 `ping` 延迟替身，全部状态文件参与快照比对。
+
 ## v2.2.0（2026-12）
 
 本版不新增插件，专注兑现 v2 README 里那条被夸大的承诺：**「所有改动均可一键精确回滚」**。

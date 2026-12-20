@@ -34,7 +34,7 @@ for d in dist/*/; do
     fi
 
     # 3. 必要文件
-    for need in module.prop webroot/index.html webroot/ax-ui.js webroot/ax-args.js scripts/api.sh scripts/axcore.sh scripts/dispatch.sh; do
+    for need in module.prop webroot/index.html webroot/ax-ui.js webroot/ax-args.js webroot/assets/kuaishou-qr.png scripts/api.sh scripts/axcore.sh scripts/dispatch.sh; do
         if [ ! -f "$d$need" ]; then
             echo "✖ [$id] 缺少 $need"
             fail=$((fail + 1))
@@ -60,8 +60,38 @@ for d in dist/*/; do
         fi
     fi
 
-    # 5. index.html：脚本标签必须成套，内联配置不得含裸 </script>
+    # 5b. plugin.json 声明的共享库 / 守护模板必须出现在构建产物里
+    if [ -f "plugins/$id/plugin.json" ]; then
+        _libs=$(node -e "const c=require('./plugins/$id/plugin.json');console.log((c.libs||[]).join(' '))" 2>/dev/null)
+        for _l in $_libs; do
+            [ -f "$d/scripts/$_l" ] || {
+                echo "✖ [$id] 缺少声明的共享库 scripts/$_l"
+                fail=$((fail + 1))
+            }
+        done
+        if node -e "process.exit(require('./plugins/$id/plugin.json').bootService===true?0:1)" 2>/dev/null; then
+            grep -q 'bootstart' "$d/service.sh" 2>/dev/null || {
+                echo "✖ [$id] bootService=true 但未生成守护型 service.sh"
+                fail=$((fail + 1))
+            }
+        fi
+    fi
+
+    # 5. index.html：脚本标签必须成套，内联配置不得含裸 </script；
+    #    同时确认统一 About 页所需社区链接与二维码资产已注入。
     if [ -f "$d/webroot/index.html" ]; then
+        grep -q 'https://qm.qq.com/q/BXKm6dNDYk' "$d/webroot/index.html" || {
+            echo "✖ [$id] WebUI 缺少 QQ 群链接"
+            fail=$((fail + 1))
+        }
+        grep -q '5202863139' "$d/webroot/index.html" || {
+            echo "✖ [$id] WebUI 缺少快手号"
+            fail=$((fail + 1))
+        }
+        grep -q 'axAbout' "$d/webroot/ax-ui.js" || {
+            echo "✖ [$id] WebUI 缺少统一 About 页"
+            fail=$((fail + 1))
+        }
         _open=$(grep -o '<script' "$d/webroot/index.html" | wc -l | tr -d ' ')
         _close=$(grep -o '</script>' "$d/webroot/index.html" | wc -l | tr -d ' ')
         if [ "$_open" != "$_close" ]; then

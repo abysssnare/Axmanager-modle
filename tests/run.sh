@@ -21,13 +21,21 @@ export MOCK_STATE="$WORK/state"
 export MOCK_BIN="$BIN"
 MOCK="$ROOT/tests/mock/mock.sh"
 
+# 离线回归：注入一段 telephony.registry 快照与制式/延迟，覆盖「假满格 → 降级
+# → 回滚」与 NR 数值范围校验，无需真机 dumpsys / 真实公网 ping。
+export AXNP_TEST_REG='ssRsrp = -80 ssRsrq = -11 ssSinr = -5'
+export AXNP_TEST_TYPE=5G
+export AXNP_PING=260
+export AXNP_SKIP_PREFETCH=1
+export MOCK_PING_MS=40
+
 if [ ! -d "$ROOT/dist" ] || [ -z "$(ls -A "$ROOT/dist" 2>/dev/null)" ]; then
     echo "· dist/ 为空，先执行构建"
     node "$ROOT/tools/build.mjs" >/dev/null || { echo "✖ 构建失败"; exit 1; }
 fi
 
 mkdir -p "$BIN" "$MOCK_STATE"
-for c in settings appops pm am cmd media wm device_config getprop setprop dumpsys id svc; do
+for c in settings appops pm am cmd media wm device_config getprop setprop dumpsys id svc ping; do
     # 用包装脚本而不是软链：这样不依赖 mock.sh 的可执行位，检出权限不一致也不会误判
     cat >"$BIN/$c" <<EOF
 #!/bin/sh
@@ -62,6 +70,7 @@ com.tencent.mobileqq
 com.example.game
 com.example.shop
 com.example.news
+com.example.vpn
 com.example.msa.analytics
 EOF
     while IFS= read -r p; do echo 1 >"$MOCK_STATE/pkg.$p"; echo working_set >"$MOCK_STATE/bucket.$p"; done \
@@ -82,6 +91,9 @@ EOF
     done
 
     printf 'false\n' >"$MOCK_STATE/perf"
+    printf 'false\n' >"$MOCK_STATE/netpolicy"
+    printf '10100\n' >"$MOCK_STATE/netpolicy.wl"
+    printf '10200\n' >"$MOCK_STATE/uid.com.example.vpn"
     printf 'off\n' >"$MOCK_STATE/dnd"
 
     cat >"$MOCK_STATE/comps" <<'EOF'
@@ -115,6 +127,11 @@ app_freeze_ax:deep
 boot_control_ax:smart
 gpu_tune_ax:performance
 proxy_switch_ax:capture
+carrier_mode_ax:auto
+carrier_mode_ax:lte_only
+scene_mode_ax:game
+smart_dns_ax:auto
+vpn_stable_ax:stable
 "
 
 pass=0
@@ -184,6 +201,12 @@ run_custom() {
     _out="$WORK/$_id.custom.out"
 
     sh "$_api" "$@" >"$_out" 2>&1
+    # AX_EXPECT_JOURNAL=1：该动作必须真的产生可回滚的写入，
+    # 否则「apply → revert 状态一致」会在什么都没改的情况下假通过
+    if [ -n "${AX_EXPECT_JOURNAL:-}" ] && [ ! -s "$ROOT/dist/$_id/.state/journal.tsv" ]; then
+        report_fail "$_label" "动作未产生回滚日志，说明降级等关键写入没有发生"
+        return
+    fi
     if ! grep -q '::result:ok' "$_out"; then
         report_fail "$_label" "自定义动作未返回 ok：
 $(tail -6 "$_out")"
@@ -259,6 +282,24 @@ fi
 if [ -z "$filter" ] || case "capability_probe" in *"$filter"*) true ;; *) false ;; esac; then
     run_custom capability_probe_ax probe
     run_custom capability_probe_ax export
+fi
+
+if [ -z "$filter" ] || case "network_suite" in *"$filter"*) true ;; *) false ;; esac; then
+    # 注入的 RSRP=-80 / SINR=-5 / Ping=260 会触发假满格降级，
+    # 随后 revert 必须按日志把 PNM 双键精确还原。
+    # 先清掉上一次运行可能残留的受限标记/状态机，保证用例幂等。
+    rm -f "$ROOT/dist/cellular_guard_ax/.state/pnm_restricted" \
+          "$ROOT/dist/cellular_guard_ax/.state/guard.state" \
+          "$ROOT/dist/cellular_guard_ax/.state/journal.tsv" \
+          "$ROOT/dist/cellular_guard_ax/.state/guard.pid" 2>/dev/null
+    AX_EXPECT_JOURNAL=1 run_custom cellular_guard_ax once
+    run_custom oem_compat_ax probe
+    run_custom network_diag_ax full
+    run_custom smart_dns_ax bench
+    # 白名单 addwl 必须真的产生可回滚写入，否则回滚往返会假通过
+    AX_EXPECT_JOURNAL=1 run_custom vpn_stable_ax addwl com.example.vpn
+    run_custom vpn_stable_ax wllist
+    run_custom vpn_stable_ax export
 fi
 
 echo ""

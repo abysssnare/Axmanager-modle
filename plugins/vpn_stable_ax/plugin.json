@@ -1,0 +1,113 @@
+{
+  "id": "vpn_stable_ax",
+  "name": "代理稳定模式与白名单",
+  "version": "2.4.0",
+  "versionCode": 24,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "代理稳定模式 · LTE 锁定防隧道断流 · Data Saver 白名单可回滚 · 语音副作用告知",
+  "description": "免root代理稳定模式 锁定LTE Only避免5G与4G切换导致VPN隧道断流 移动数据保活 压制后台抢网 低电量与WiFi扫描节流关闭 代理软件可按包名加入Data Saver白名单且白名单UID逐条记录原状态可精确回滚 跨插件让位标志与语音副作用通知 全部写入有回滚日志",
+  "subtitle": "隧道不断流 · 白名单可回滚 · 写入后回读校验",
+  "accent": "#a78bfa",
+  "accent2": "#7c3aed",
+  "chips": [
+    "代理稳定",
+    "LTE Only",
+    "Data Saver",
+    "白名单回滚"
+  ],
+  "libs": [
+    "oem_matrix.sh",
+    "net_probe.sh"
+  ],
+  "writes": [
+    "global/preferred_network_mode",
+    "global/preferred_network_mode1",
+    "global/endc_capability",
+    "global/volte_vt_enabled",
+    "global/mobile_data_always_on",
+    "global/low_power_mode",
+    "global/low_power_sticky",
+    "global/wifi_suspend_optimizations_enabled",
+    "global/wifi_scan_throttle_enabled",
+    "global/wifi_networks_score_enabled",
+    "global/wifi_persistent_group_remove_delay_ms"
+  ],
+  "ui": {
+    "profileId": "profile",
+    "sections": [
+      {
+        "type": "note",
+        "heading": "为什么单独做一个代理档",
+        "text": "VPN / 代理类应用最怕制式切换与后台带宽争抢：5G↔4G 重选会重建隧道，后台应用会抢走本就不宽的上行。本档锁定 LTE Only、关闭 ENDC、开启 Data Saver，并把代理软件本身加入白名单放行。与单体模块不同，白名单的每一次 UID 变更都记入 .state/journal.tsv，一键回滚可精确还原到加白之前的状态，不会留下永久放行的后门。LTE Only 下非 VoLTE 来电可能无法接通，用完请切回「恢复默认」。"
+      },
+      {
+        "type": "metrics",
+        "title": "链路状态",
+        "verb": "status",
+        "interval": 10000,
+        "fields": [
+          { "key": "scene", "label": "当前档位", "icon": "🎛" },
+          { "key": "saver", "label": "Data Saver", "icon": "📶" },
+          { "key": "pnm", "label": "网络制式", "icon": "📡" },
+          { "key": "wl", "label": "白名单 UID", "icon": "🧾" },
+          { "key": "brand", "label": "厂商 / 平台", "icon": "🏷" }
+        ]
+      },
+      {
+        "type": "profiles",
+        "title": "代理档位",
+        "id": "profile",
+        "value": "stable",
+        "items": [
+          {
+            "id": "stable",
+            "icon": "🔒",
+            "title": "代理稳定模式",
+            "desc": "锁 LTE + 移动数据保活 + 后台压制 + 域名预热",
+            "tags": ["推荐", "可回滚", "守护让位"]
+          },
+          {
+            "id": "default",
+            "icon": "↩️",
+            "title": "恢复默认",
+            "desc": "按回滚日志精确还原全部设置与白名单",
+            "tags": ["精确还原"]
+          }
+        ]
+      },
+      {
+        "type": "input",
+        "label": "加入白名单的包名",
+        "placeholder": "com.example.vpn",
+        "buttonLabel": "放行",
+        "verb": "addwl",
+        "id": "wlAddInput"
+      },
+      {
+        "type": "input",
+        "label": "移出白名单的包名",
+        "placeholder": "com.example.vpn",
+        "buttonLabel": "移出",
+        "verb": "rmwl",
+        "id": "wlRmInput"
+      },
+      {
+        "type": "list",
+        "title": "当前 Data Saver 白名单",
+        "verb": "wllist",
+        "interval": 60000,
+        "empty": "白名单为空，或本机 ROM 不提供读取接口"
+      },
+      {
+        "type": "actions",
+        "title": "工具",
+        "items": [
+          { "icon": "🧾", "label": "刷新白名单", "verb": "wllist" },
+          { "icon": "📋", "label": "导出诊断报告", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

@@ -123,6 +123,32 @@ printf 'weird\ta\tb\tc\n' >>"$AX_JOURNAL"
 ax_revert_all >"$WORK/out2.txt" 2>&1
 check_eq "未知类型如实告警" "1" "$(grep -c '无法精确还原' "$WORK/out2.txt")"
 
+# ---------------------------------------------------- 10. netpolicy（Data Saver）
+# 把原值设成 true（用户本来开着省流量），回滚必须精确写回 true 而不是硬编码 false
+fresh
+printf 'true\n' >"$MOCK_STATE/netpolicy"
+ax_netpolicy false >/dev/null
+check_eq "netpolicy 记录真实原值" "true" "$(_ax_jfield "$(head -1 "$AX_JOURNAL")" 4)"
+check_eq "netpolicy 写入后回读" "false" "$(_ax_netpolicy_get)"
+ax_revert_all >/dev/null
+check_eq "netpolicy 回滚为原值" "true" "$(_ax_netpolicy_get)"
+
+# ---------------------------------------------------- 11. netpolicywl（白名单逐 UID）
+fresh
+: >"$MOCK_STATE/netpolicy.wl"
+ax_netpolicy_wl add 10200 >/dev/null
+check_eq "白名单 UID 已写入" "10200" "$(cat "$MOCK_STATE/netpolicy.wl" 2>/dev/null | tr -d '\n')"
+check_eq "白名单记录真实原状态" "0" "$(_ax_jfield "$(head -1 "$AX_JOURNAL")" 4)"
+ax_revert_all >/dev/null
+check_eq "白名单回滚为原状态" "" "$(cat "$MOCK_STATE/netpolicy.wl" 2>/dev/null | tr -d '\n')"
+
+fresh
+printf '10200\n' >"$MOCK_STATE/netpolicy.wl"
+ax_netpolicy_wl remove 10200 >/dev/null
+check_eq "移出白名单记录原状态" "1" "$(_ax_jfield "$(head -1 "$AX_JOURNAL")" 4)"
+ax_revert_all >/dev/null
+check_eq "移出后回滚为放行" "10200" "$(cat "$MOCK_STATE/netpolicy.wl" 2>/dev/null | tr -d '\n')"
+
 echo ""
 if [ "$fail" -gt 0 ]; then
     echo "单元回归失败：$pass 通过 / $fail 失败"
