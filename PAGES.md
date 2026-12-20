@@ -38,4 +38,4 @@ node tools/gen-docs.mjs
 分类、版本、下载链接与社区入口，不需要手工补行。
 
 下载链接统一指向 Releases：
-`https://github.com/abysssnare/Axmanager-modle/releases/download/v2.4.0/<plugin_id>.zip`
+`https://github.com/abysssnare/Axmanager-modle/releases/download/v2.5.0/<plugin_id>.zip`
