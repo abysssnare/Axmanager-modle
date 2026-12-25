@@ -1,8 +1,8 @@
 {
   "id": "app_ops_manager_ax",
   "name": "应用行为精细管控",
-  "version": "2.7.1",
-  "versionCode": 29,
+  "version": "2.7.2",
+  "versionCode": 30,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",

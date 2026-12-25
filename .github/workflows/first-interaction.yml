@@ -1,0 +1,35 @@
+name: First Interaction
+
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  welcome:
+    name: 欢迎首次贡献
+    runs-on: ubuntu-latest
+    steps:
+      - name: 欢迎首次提交 issue / PR 的贡献者
+        uses: actions/first-interaction@v1
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          issue-message: |
+            感谢首次提交 Issue！为了更快定位问题，建议补充：设备机型 / Android 版本、插件 ID、复现步骤，以及 WebUI 或执行输出中的 `::result:` 结果行。
+
+            技术交流可加入 QQ 群：https://qm.qq.com/q/BXKm6dNDYk
+            更新机制与回滚契约见 [更新指南](https://github.com/abysssnare/Axmanager-modle/blob/main/docs/UPDATE-GUIDE.md)。
+          pr-message: |
+            感谢首次提交 PR！CI 会自动执行文档单一数据源检查、构建、静态校验、更新清单校验与全套回归，并由 PR Review 发布审查清单。
+
+            提交前请确认：
+            1. 变更 `repo.json` 版本时同步 `CHANGELOG.md` 并运行 `node tools/build.mjs` 重建产物；
+            2. 所有系统写入走 `ax_set` / `ax_appops` 等封装，保证可精确回滚；
+            3. 模块内部 About 页保留开发者 GitHub 与仓库地址。
+
+            技术交流：https://qm.qq.com/q/BXKm6dNDYk

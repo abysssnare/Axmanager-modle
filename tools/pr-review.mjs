@@ -82,7 +82,11 @@ if (repoChanged) {
                 `版本 ${cfg.version}/${cfg.versionCode} 与 repo.json 的 ${repo.version}/${repo.versionCode} 不一致`);
         }
     }
-    if (!files.includes('CHANGELOG.md')) warn('changelog', 'CHANGELOG.md', '版本变更建议同步更新 CHANGELOG.md');
+    const versionBumped = old && (old.version !== repo.version || old.versionCode !== repo.versionCode);
+    if (!files.includes('CHANGELOG.md')) {
+        const msg = '版本变更必须同步更新 CHANGELOG.md（每次发布都要有新增/变更说明）';
+        versionBumped ? err('changelog', 'CHANGELOG.md', msg) : warn('changelog', 'CHANGELOG.md', msg);
+    }
     if (!files.includes('updates/index.json')) warn('update-manifest', 'updates/index.json', '版本变更建议同步重建 updates/ 更新清单');
 } else {
     const changedPluginJson = files.filter((f) => /^plugins\/[^/]+\/plugin\.json$/.test(f));
@@ -156,9 +160,35 @@ const badRepoRefs = files.filter((f) => f.endsWith('.json') || f.endsWith('.sh')
     .filter((f) => read(f).includes('AceGuru-mjh/'));
 for (const f of badRepoRefs) err('wrong-repo', f, `引用了旧仓库地址，应为 ${repoUrl}`);
 
-// 6. 输出 PR 评论
-const marker = '<!-- ax-pr-review -->';
+// 6. Danger 风格协作规则：PR 描述与体积
 const pr = process.env.PR_NUMBER;
+if (pr && process.env.GH_TOKEN) {
+    try {
+        const body = JSON.parse(execFileSync('gh', [
+            'api', `repos/${repo.owner}/${repo.repo}/pulls/${pr}`, '--jq', '.body'
+        ], { encoding: 'utf8' })) || '';
+        if (body.trim().length < 20) {
+            warn('pr-description', 'PR', 'PR 描述过短，建议说明改动目的与验证方式');
+        }
+    } catch (e) {
+        console.warn('读取 PR 描述失败：', e.message);
+    }
+}
+const diffStat = (() => {
+    const base = process.env.BASE_SHA;
+    const head = process.env.HEAD_SHA;
+    if (!base || !head) return '';
+    try { return git('diff', '--shortstat', `${base}...${head}`).trim(); } catch { return ''; }
+})();
+const changed = /(\d+) insertions/.exec(diffStat);
+const deleted = /(\d+) deletions/.exec(diffStat);
+const linesChanged = Number(changed?.[1] || 0) + Number(deleted?.[1] || 0);
+if (linesChanged > 1500) {
+    INFO.push(`PR 变更 ${linesChanged} 行，体积较大，建议拆分以便审查（size/* 标签已同步标记）`);
+}
+
+// 7. 输出 PR 评论
+const marker = '<!-- ax-pr-review -->';
 const hasToken = !!process.env.GH_TOKEN && !!pr;
 const body = [
     marker,
@@ -171,6 +201,8 @@ const body = [
     BLOCKING.length ? '' : '',
     WARNINGS.length ? '#### 提醒' : '',
     ...WARNINGS.map((x) => `- **${x.rule}** \`${x.file}\` — ${x.msg}`),
+    INFO.length ? '#### 提示' : '',
+    ...INFO.map((x) => `- ${x}`),
     '',
     `> 审查范围：${files.length} 个变更文件 · ${allPlugins.length} 个插件 · 版本 ${repo.version}/${repo.versionCode}`,
     ''

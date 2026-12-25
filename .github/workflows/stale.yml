@@ -1,0 +1,32 @@
+name: Stale Issues
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+# 只清理长期无活动的 issue；PR 不自动关闭，避免未完成的贡献被误杀
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    name: 标记并关闭陈旧 issue
+    runs-on: ubuntu-latest
+    steps:
+      - name: 执行 stale 清理
+        uses: actions/stale@v9
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+          days-before-issue-stale: 60
+          days-before-issue-close: 14
+          days-before-pr-stale: -1
+          days-before-pr-close: -1
+          stale-issue-label: 'stale'
+          exempt-issue-labels: 'pinned,security,bug,help wanted'
+          stale-issue-message: |
+            该 issue 已 60 天无活动，已标记为 `stale`。如问题仍存在，请补充最新机型 / Android 版本与复现信息；14 天内无回复将自动关闭。
+          close-issue-message: |
+            因长期无活动已自动关闭。若问题仍可复现，欢迎补充信息后重新打开。
+          operations-per-run: 30
