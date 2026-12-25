@@ -1,8 +1,8 @@
 {
   "generated": "2023-11-14T22:13:20.000Z",
-  "version": "2.5.1",
-  "versionCode": 26,
-  "count": 47,
+  "version": "2.6.0",
+  "versionCode": 27,
+  "count": 53,
   "updateJsonBase": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates",
   "plugins": [
     {
@@ -28,6 +28,10 @@
     {
       "id": "app_ops_manager_ax",
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/app_ops_manager_ax.json"
+    },
+    {
+      "id": "appops_privacy_preset_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/appops_privacy_preset_ax.json"
     },
     {
       "id": "audio_balance_ax",
@@ -82,12 +86,24 @@
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/display_color_ax.json"
     },
     {
+      "id": "dns_health_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/dns_health_ax.json"
+    },
+    {
       "id": "doze_tuner_ax",
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/doze_tuner_ax.json"
     },
     {
+      "id": "game_focus_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/game_focus_ax.json"
+    },
+    {
       "id": "game_gpu_tune_ax",
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/game_gpu_tune_ax.json"
+    },
+    {
+      "id": "game_netcheck_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/game_netcheck_ax.json"
     },
     {
       "id": "game_toolbox_ax",
@@ -110,6 +126,10 @@
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/memory_cleaner_ax.json"
     },
     {
+      "id": "netpolicy_audit_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/netpolicy_audit_ax.json"
+    },
+    {
       "id": "network_diag_ax",
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/network_diag_ax.json"
     },
@@ -128,6 +148,10 @@
     {
       "id": "ota_guard_ax",
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/ota_guard_ax.json"
+    },
+    {
+      "id": "privacy_audit_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/privacy_audit_ax.json"
     },
     {
       "id": "process_guard_ax",

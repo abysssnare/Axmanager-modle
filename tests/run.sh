@@ -297,11 +297,25 @@ if [ -z "$filter" ] || case "network_suite" in *"$filter"*) true ;; *) false ;; 
     AX_EXPECT_JOURNAL=1 run_custom cellular_guard_ax once
     run_custom oem_compat_ax probe
     run_custom network_diag_ax full
+    run_custom dns_health_ax full
+    run_custom netpolicy_audit_ax audit
     run_custom smart_dns_ax bench
     # 白名单 addwl 必须真的产生可回滚写入，否则回滚往返会假通过
     AX_EXPECT_JOURNAL=1 run_custom vpn_stable_ax addwl com.example.vpn
     run_custom vpn_stable_ax wllist
     run_custom vpn_stable_ax export
+fi
+
+if [ -z "$filter" ] || case "privacy_suite" in *"$filter"*) true ;; *) false ;; esac; then
+    run_custom privacy_audit_ax scan com.example.game
+    run_custom privacy_audit_ax items
+    AX_EXPECT_JOURNAL=1 run_custom appops_privacy_preset_ax applypreset com.example.game
+    run_custom appops_privacy_preset_ax query com.example.game
+fi
+
+if [ -z "$filter" ] || case "game_suite" in *"$filter"*) true ;; *) false ;; esac; then
+    run_custom game_netcheck_ax bench
+    AX_EXPECT_JOURNAL=1 run_custom game_focus_ax start com.example.game
 fi
 
 echo ""

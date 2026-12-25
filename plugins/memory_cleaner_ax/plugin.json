@@ -1,8 +1,8 @@
 {
   "id": "memory_cleaner_ax",
   "name": "缓存回收与进程清理",
-  "version": "2.5.1",
-  "versionCode": 26,
+  "version": "2.6.0",
+  "versionCode": 27,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "系统调优",

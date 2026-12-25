@@ -1,0 +1,63 @@
+{
+  "id": "game_focus_ax",
+  "name": "游戏专注会话",
+  "version": "2.6.0",
+  "versionCode": 27,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "新增玩法",
+  "summary": "对单个游戏包开启专注会话：前台优先、后台运行、免打扰；结束即按日志精确还原",
+  "description": "免root游戏专注会话 对单包设置standby active appops允许WAKE_LOCK与RUN_IN_BACKGROUND 并开启免打扰 所有写入走axcore日志 结束或回滚时逐项还原到原始值 不碰AOT编译与刷新率 系统关键组件拒绝操作",
+  "subtitle": "单包会话 · 显式结束 · 精确还原",
+  "accent": "#a3e635",
+  "accent2": "#4d7c0f",
+  "chips": [
+    "单包会话",
+    "standby",
+    "appops",
+    "可回滚"
+  ],
+  "writes": [
+    "appops:WAKE_LOCK",
+    "appops:RUN_IN_BACKGROUND"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "显式会话",
+        "text": "本模块只对指定游戏包建立会话，不会全局改档。开始后请务必点「结束会话」或通用回滚；DND 在部分 ROM 上可能拒绝 shell 调用，插件会如实跳过而不是假装成功。"
+      },
+      {
+        "type": "metrics",
+        "title": "当前会话",
+        "verb": "status",
+        "interval": 8000,
+        "fields": [
+          { "key": "profile", "label": "游戏包名", "icon": "🎮" },
+          { "key": "dnd", "label": "免打扰", "icon": "🔕" }
+        ]
+      },
+      {
+        "type": "input",
+        "title": "开始会话",
+        "id": "gp",
+        "label": "游戏包名",
+        "hint": "仅第三方应用；系统关键组件会被拒绝",
+        "placeholder": "com.tencent.tmgp.pubgmhd",
+        "verb": "start",
+        "buttonLabel": "开始专注",
+        "required": true
+      },
+      {
+        "type": "actions",
+        "title": "会话控制",
+        "items": [
+          { "icon": "⏹", "label": "结束会话", "verb": "end", "danger": true, "showLog": true }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "game_netcheck_ax",
+  "name": "游戏链路体检",
+  "version": "2.6.0",
+  "versionCode": 27,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "新增玩法",
+  "summary": "只读 ping 游戏服与 CDN 域名，区分游戏卡顿是链路问题还是设备性能问题",
+  "description": "免root游戏链路体检 复用游戏场景DNS预热域名表 对腾讯网易米哈游与云API域名逐项ping测延迟 输出可达性与可粘贴Markdown报告 不修改DNS不写任何设置 与smart_dns_ax的改写能力互补",
+  "subtitle": "游戏服测速 · CDN 可达性 · 只读",
+  "accent": "#facc15",
+  "accent2": "#ca8a04",
+  "chips": [
+    "游戏链路",
+    "CDN",
+    "ping",
+    "只读"
+  ],
+  "libs": [
+    "net_probe.sh"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "只读测速",
+        "text": "本模块只 ping 游戏相关域名，判断链路是否高延迟/不可达。它不会改 Private DNS、不会预热缓存、不会锁 LTE；需要改写时使用 smart_dns_ax 或 scene_mode_ax。"
+      },
+      {
+        "type": "metrics",
+        "title": "链路概况",
+        "verb": "status",
+        "interval": 15000,
+        "fields": [
+          { "key": "base", "label": "基础延迟", "unit": "ms", "icon": "⏱" },
+          { "key": "domains", "label": "检测域名数", "icon": "🌐" }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "逐域名结论",
+        "verb": "items",
+        "interval": 30000,
+        "empty": "暂无测速结果"
+      },
+      {
+        "type": "actions",
+        "title": "体检输出",
+        "items": [
+          { "icon": "⏱", "label": "立即测速", "verb": "bench" },
+          { "icon": "📋", "label": "导出报告", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

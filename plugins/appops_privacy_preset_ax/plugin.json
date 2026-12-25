@@ -1,0 +1,63 @@
+{
+  "id": "appops_privacy_preset_ax",
+  "name": "隐私一键收紧",
+  "version": "2.6.0",
+  "versionCode": 27,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "应用管理",
+  "summary": "对单个第三方应用批量收紧相机、麦克风、定位、剪贴板等敏感 appops，可精确回滚",
+  "description": "免root隐私预设 对单包批量appops set ignore 覆盖CAMERA RECORD_AUDIO ACCESS_FINE_LOCATION READ_CLIPBOARD WRITE_CLIPBOARD READ_SMS READ_CONTACTS 每条记录原值可一键回滚 系统关键组件拒绝操作 不监控剪贴板内容 只按包拒绝读取",
+  "subtitle": "单包预设 · 逐条记录 · 精确回滚",
+  "accent": "#fb7185",
+  "accent2": "#e11d48",
+  "chips": [
+    "appops",
+    "隐私预设",
+    "单包收紧",
+    "可回滚"
+  ],
+  "writes": [
+    "appops:CAMERA",
+    "appops:RECORD_AUDIO",
+    "appops:ACCESS_FINE_LOCATION",
+    "appops:READ_CLIPBOARD",
+    "appops:WRITE_CLIPBOARD",
+    "appops:READ_SMS",
+    "appops:READ_CONTACTS"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": true,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "按包拒绝，不是后台监控",
+        "text": "本插件不会读取剪贴板内容。它用 Android 内置 appops 对每个包的敏感操作设为 ignore，写入前记录真实原值；点回滚会逐条还原，而不是粗暴 reset。"
+      },
+      {
+        "type": "html",
+        "html": "<div class=\"ax-card\"><div class=\"ax-row-t\" style=\"margin-bottom:10px\">预设包含的操作</div><div style=\"display:flex;flex-wrap:wrap;gap:5px\"><span class=\"ax-tag\">CAMERA</span><span class=\"ax-tag\">RECORD_AUDIO</span><span class=\"ax-tag\">ACCESS_FINE_LOCATION</span><span class=\"ax-tag\">READ_CLIPBOARD</span><span class=\"ax-tag\">WRITE_CLIPBOARD</span><span class=\"ax-tag\">READ_SMS</span><span class=\"ax-tag\">READ_CONTACTS</span></div></div>"
+      },
+      {
+        "type": "input",
+        "title": "单包操作",
+        "id": "pp",
+        "label": "应用包名",
+        "hint": "仅第三方应用；系统关键组件会被拒绝",
+        "placeholder": "com.example.app",
+        "verb": "applypreset",
+        "buttonLabel": "一键收紧",
+        "required": true
+      },
+      {
+        "type": "actions",
+        "title": "查询与回滚",
+        "items": [
+          { "icon": "🔍", "label": "查询当前授权", "verb": "query" },
+          { "icon": "↩️", "label": "回滚全部收紧", "verb": "revert", "danger": true, "showLog": false }
+        ]
+      }
+    ]
+  }
+}

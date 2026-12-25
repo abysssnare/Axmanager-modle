@@ -1,0 +1,61 @@
+{
+  "id": "dns_health_ax",
+  "name": "DNS 健康体检",
+  "version": "2.6.0",
+  "versionCode": 27,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "只读检查 Private DNS 是否真开启、DoT 主机可达性与延迟，导出健康报告",
+  "description": "免root只读DNS体检 读取private_dns_mode与private_dns_specifier 区分关闭机会式与严格hostname 对六家DoT主机做ping延迟探测 输出结构化JSON与Markdown报告 不写任何系统设置 不承诺阻止DNS泄漏",
+  "subtitle": "严格 DoT 校验 · 延迟探测 · 只读报告",
+  "accent": "#38bdf8",
+  "accent2": "#0284c7",
+  "chips": [
+    "Private DNS",
+    "DoT",
+    "只读",
+    "导出"
+  ],
+  "libs": [
+    "net_probe.sh"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "只校验配置与可达性",
+        "text": "本插件不会修改 Private DNS。严格 DoT 由系统的 private_dns_mode=hostname 决定；即使配置正确，也不能据此保证所有应用都不走明文 DNS。这里只如实报告当前配置与 DoT 主机连通性。"
+      },
+      {
+        "type": "metrics",
+        "title": "当前状态",
+        "verb": "status",
+        "interval": 10000,
+        "fields": [
+          { "key": "mode", "label": "DoT 模式", "icon": "🔒" },
+          { "key": "host", "label": "DoT 主机", "icon": "🌐" },
+          { "key": "ping", "label": "基础延迟", "unit": "ms", "icon": "⏱" }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "逐项结论",
+        "verb": "items",
+        "interval": 20000,
+        "empty": "暂无 DNS 数据"
+      },
+      {
+        "type": "actions",
+        "title": "体检输出",
+        "items": [
+          { "icon": "🩺", "label": "全量体检", "verb": "full" },
+          { "icon": "⏱", "label": "DoT 主机测速", "verb": "bench" },
+          { "icon": "📋", "label": "导出报告", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

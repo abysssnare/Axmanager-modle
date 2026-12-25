@@ -1,8 +1,8 @@
 {
   "id": "scene_mode_ax",
   "name": "弱网场景模式",
-  "version": "2.5.1",
-  "versionCode": 26,
+  "version": "2.6.0",
+  "versionCode": 27,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "网络优化",
