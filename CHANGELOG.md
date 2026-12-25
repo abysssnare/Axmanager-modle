@@ -1,5 +1,19 @@
 # 变更日志
 
+## v2.7.2（2026-12）— 启用 Dependabot 与 PR 协作机器人
+
+按项目实际形态（无 npm/lockfile、无覆盖率插桩、文档由 GitHub Pages 发布）启用一组轻量自动化：
+
+- **Dependabot**（`.github/dependabot.yml`）：每周分组检查并升级 GitHub Actions 依赖版本。
+- **actions/labeler**：按 `core` / `plugin` / `webui` / `ci` / `docs` / `release` 路径自动给 PR 分类。
+- **PR Size**（`tools/pr-size.mjs`）：按改动行数打 `size/XS` ~ `size/XL` 标签并清理旧标签，无外部 Action 依赖。
+- **First Interaction**：欢迎首次提交 issue / PR 的贡献者，给出复现与提交规范。
+- **actions/stale**：仅对 60 天无活动的 issue 标记并 14 天后关闭，PR 不自动关闭。
+- **PR Review 增强**：补充 PR 描述检查、大 PR 提醒；版本升级缺少 `CHANGELOG.md` 提升为阻断项。
+- 修正 README 页脚开发者账号为 `@abysssnare`，并在 `gen-readme.mjs` 中同步该单一数据源。
+- 未启用 Codecov/SonarCloud/Renovate/Mergify/Vercel 等不适用或需外部服务授权的工具。
+- 同步全部 53 个插件版本、发布包与更新清单至 `2.7.2 / 30`。
+
 ## v2.7.1（2026-12）— 修复自动发布调用时的 Release 条件
 
 - 修复 `.github/workflows/build-release.yml` 的发布条件：被 `Auto Release` 以 `workflow_call` 调用时，

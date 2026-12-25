@@ -1,8 +1,8 @@
 {
   "id": "appops_privacy_preset_ax",
   "name": "隐私一键收紧",
-  "version": "2.7.1",
-  "versionCode": 29,
+  "version": "2.7.2",
+  "versionCode": 30,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "应用管理",

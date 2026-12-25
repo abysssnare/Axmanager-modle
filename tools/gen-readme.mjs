@@ -115,6 +115,7 @@ let md = readFileSync(README, 'utf8');
 // 让 README 的「数字」与「地址」也只从 repo.json + 实际目录来。
 md = md
     .replace(/AceGuru-mjh\/Axmanager-modle/g, REPO)
+    .replace(/@AceGuru-mjh/g, `@${REPO_CFG.developer.github}`)
     .replace(/\*\*\d+ 个免 Root/, `**${items.length} 个免 Root`)
     .replace(/插件-\d+-/g, `插件-${items.length}-`)
     .replace(/releases\/download\/v[0-9][0-9.]*/g, `releases/download/${TAG}`);

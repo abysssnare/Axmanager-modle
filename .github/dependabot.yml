@@ -1,0 +1,21 @@
+version: 2
+updates:
+  # 本仓库没有 npm / Maven 等运行时依赖，唯一的依赖来源是 GitHub Actions。
+  # Dependabot 定期扫描 workflow 中的 actions/* 版本并开 PR 升级，分组避免碎片化。
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "04:00"
+      timezone: "Asia/Shanghai"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "chore(actions)"
+    labels:
+      - "ci"
+      - "dependencies"
+    open-pull-requests-limit: 3

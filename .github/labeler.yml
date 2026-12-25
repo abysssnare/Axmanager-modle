@@ -1,0 +1,39 @@
+# actions/labeler@v5 路径规则：按变更文件自动给 PR 分类
+core:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'common/axcore.sh'
+          - 'common/dispatch.sh'
+          - 'common/libs/**'
+
+plugin:
+  - changed-files:
+      - any-glob-to-any-file: 'plugins/**'
+
+webui:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'common/webroot/**'
+          - 'common/templates/index.html'
+
+ci:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '.github/**'
+          - 'tools/**'
+          - 'tests/**'
+
+docs:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'README.md'
+          - 'CHANGELOG.md'
+          - 'docs/**'
+          - '*.md'
+
+release:
+  - changed-files:
+      - any-glob-to-any-file:
+          - 'repo.json'
+          - 'updates/**'
+          - 'releases/**'
