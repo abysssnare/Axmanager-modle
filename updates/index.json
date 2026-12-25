@@ -1,7 +1,7 @@
 {
   "generated": "2023-11-14T22:13:20.000Z",
-  "version": "2.7.0",
-  "versionCode": 28,
+  "version": "2.7.1",
+  "versionCode": 29,
   "count": 53,
   "updateJsonBase": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates",
   "plugins": [

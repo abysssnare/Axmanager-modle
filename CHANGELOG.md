@@ -1,5 +1,12 @@
 # 变更日志
 
+## v2.7.1（2026-12）— 修复自动发布调用时的 Release 条件
+
+- 修复 `.github/workflows/build-release.yml` 的发布条件：被 `Auto Release` 以 `workflow_call` 调用时，
+  `github.event_name` 沿用调用方的 `push`，原写法把发布任务误判为跳过；
+  现改为按 `inputs.version` 是否非空判定，自动发布可真正创建 Release。
+- 同步全部 53 个插件版本、发布包与更新清单至 `2.7.1 / 29`（模块代码与 WebUI 与 v2.7.0 一致）。
+
 ## v2.7.0（2026-12）— 全模块代码与 WebUI 优化、PR 自动审查与自动发布
 
 本版不新增插件，集中治理 53 个模块的运行契约、统一 About 页与交付流水线。
