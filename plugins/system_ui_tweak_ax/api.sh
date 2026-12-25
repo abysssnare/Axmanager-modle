@@ -9,7 +9,10 @@
 #   ✓ settings secure status_bar_show_battery_percent    电量百分比
 #   ✓ settings secure sysui_qqs_count                    快捷开关列数
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 ax_init "$MODDIR"
 

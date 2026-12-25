@@ -9,7 +9,10 @@
 # 由于 shell 无法读取组件的启用状态，本插件自行维护已停用清单，
 # 该清单同时用于一键恢复。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 ax_init "$MODDIR"
 

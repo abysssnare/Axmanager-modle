@@ -5,7 +5,10 @@
 # 对用户选中的单个第三方包批量拒绝敏感 appops；每一条都走 ax_appops，
 # 记录操作前真实模式并可一键精确回滚。系统关键组件拒绝操作。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 ax_init "$MODDIR"
 

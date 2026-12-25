@@ -6,7 +6,10 @@
 # WebUI 的 6 秒轮询不会变成 6 次 telephony.registry 转储。
 # 输出既有给人看的全量诊断，也有给脚本用的 JSON 与可粘贴到 issue 的 Markdown。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 . "$MODDIR/scripts/oem_matrix.sh"
 . "$MODDIR/scripts/net_probe.sh"

@@ -97,18 +97,25 @@ CHECK_UPDATE_URLS=1 node tools/verify-updates.mjs
 
 ---
 
-## 3. 发布下一个版本的 SOP
+## 3. 发布下一个版本的 SOP（自动发布）
 
-1. 改 `repo.json` 的 `version` / `versionCode`（单一数据源）。
-2. `node tools/build.mjs` → `bash tools/check.sh` → 全套测试（含 `bash tests/upgrade.sh`）。
-3. **先打 tag `v<version>` 并让 CI 发布 zip 到 Releases**。
-4. 再把 `updates/*.json`、`updates/changelog.md` 合并进 `main`。
-   `updateJson` 指向 `main` 分支的 raw 文件，这一步之后 AxManager 才能看到新版本。
-   > 顺序反了会有一个短窗口：用户点「更新」时 `zipUrl` 的 Release 还不存在，
-   > 下载失败不会损坏模块，但体验不好。
+1. 改 `repo.json` 的 `version` / `versionCode`（单一数据源），同步 `CHANGELOG.md`，
+   然后 `node tools/build.mjs` → `bash tools/check.sh` → `node tools/gen-readme.mjs`
+   → `node tools/gen-docs.mjs` → 全套测试（含 `bash tests/upgrade.sh`）。
+2. 提 PR：PR Check 跑构建与回归，PR Review 自动审查 diff 并发布检查清单；
+   两者通过后合并进 `main`。
+3. `auto-release.yml` 检测 `main` 的 `versionCode` 是否高于最新 `v*` tag：
+   - 是 → 自动打 `v<version>` tag 并调用 `build-release.yml` 创建 Release，
+     上传全部 53 个 zip、`SHA256SUMS.txt` 与发布说明；
+   - 否或 tag 已存在 → 跳过，重复推送不会重复发布。
+4. 因为 `updates/*.json` 与 tag 来自同一次 `main` 提交，
+   **不再有「Release 还没建好、用户先看到更新」的竞态窗口**。
 5. 可选联网核验：`CHECK_UPDATE_URLS=1 node tools/verify-updates.mjs`。
 6. 用户端：AxManager 插件卡片出现「更新」→ 确认 changelog → 自动下载覆盖安装；
    或直接导入新 zip。两者都不需要移除模块，也不需要重新选档位。
+
+> 手动兜底：在 Actions 里运行 `Build & Release` 并填写 `version`，
+> 或本地打 tag 推送，仍可单独发布指定版本。
 
 ---
 

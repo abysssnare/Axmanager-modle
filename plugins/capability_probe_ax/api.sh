@@ -17,7 +17,10 @@
 #   · 官方开关命令（power / thermalservice / wm density / media volume）
 # 不触碰其它应用、不写 /sys、不写 /proc。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 ax_init "$MODDIR"
 
@@ -309,17 +312,17 @@ ax_custom() {
     case "$1" in
     probe)
         _run_probe
-        exit $?
+        return $?
         ;;
     results)
-        [ -f "$PROBE_OUT" ] || { ax_warn "还没有探测记录，点上方「开始探测」"; ax_result ok; exit 0; }
+        [ -f "$PROBE_OUT" ] || { ax_warn "还没有探测记录，点上方「开始探测」"; ax_result ok; return 0; }
         awk -F'\t' '{ printf "%s|%s|%s|%s\n", $2, $4, $3, ($3=="ok"?"ok":"warn") }' "$PROBE_OUT"
         ax_result ok
-        exit 0
+        return 0
         ;;
     export)
         _export_report
-        exit $?
+        return $?
         ;;
     esac
     return 1

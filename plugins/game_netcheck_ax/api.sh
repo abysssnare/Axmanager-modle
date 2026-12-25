@@ -5,7 +5,10 @@
 # 复用 smart_dns_ax 的游戏域名表，逐个 ping 测延迟；只测不改 DNS、
 # 不写任何设置。用于区分「游戏卡」是链路问题还是设备性能问题。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 . "$MODDIR/scripts/net_probe.sh"
 ax_init "$MODDIR"

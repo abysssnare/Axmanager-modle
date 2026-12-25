@@ -1,0 +1,88 @@
+name: Auto Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# 默认只读，仅在检测到版本升级时由 tag 步骤提权
+permissions:
+  contents: read
+
+concurrency:
+  group: auto-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    name: 检测版本升级并打 tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      tag: ${{ steps.check.outputs.tag }}
+      should_release: ${{ steps.check.outputs.should_release }}
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 配置 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 对比 repo.json 与最新 tag
+        id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('repo.json','utf8')).version")
+          CODE=$(node -p "JSON.parse(require('fs').readFileSync('repo.json','utf8')).versionCode")
+          TAG="v${VERSION}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+          if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            echo "· $TAG 已存在，跳过自动发布"
+            echo "should_release=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          LATEST=$(git tag -l 'v[0-9]*' --sort=-v:refname | head -1 || true)
+          if [ -n "$LATEST" ]; then
+            if git cat-file -e "$LATEST:repo.json" 2>/dev/null; then
+              LATEST_CODE=$(git show "$LATEST:repo.json" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).versionCode||0))")
+              if [ "$CODE" -le "$LATEST_CODE" ]; then
+                echo "· 当前 versionCode $CODE 未高于 $LATEST 的 $LATEST_CODE，跳过自动发布"
+                echo "should_release=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+          fi
+
+          echo "should_release=true" >> "$GITHUB_OUTPUT"
+          echo "✔ 检测到版本升级 → $TAG ($CODE)"
+
+      - name: 创建并推送 tag
+        if: steps.check.outputs.should_release == 'true'
+        env:
+          TAG: ${{ steps.check.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git tag -a "$TAG" -m "Auto release $TAG"
+          git push origin "$TAG"
+
+  release:
+    name: 自动发布 Release
+    needs: detect
+    if: needs.detect.outputs.should_release == 'true'
+    permissions:
+      contents: write
+    uses: ./.github/workflows/build-release.yml
+    with:
+      version: ${{ needs.detect.outputs.tag }}
+    secrets: inherit

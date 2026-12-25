@@ -133,8 +133,10 @@ snapshot >"$WORK/applied.txt"
 # 2. 模拟宿主 install_plugin：删掉整个旧目录，解压新版本（这里改版本号表示下一版）
 rm -rf "$MODPATH"
 install_fresh
-sed -i 's/^version=.*/version=2.6.1/' "$MODPATH/module.prop"
-sed -i 's/^versionCode=.*/versionCode=28/' "$MODPATH/module.prop"
+NEW_VER=$(node -p "JSON.parse(require('fs').readFileSync('repo.json','utf8')).version.replace(/(\d+)$/, (m,n)=>String(Number(n)+1))")
+NEW_CODE=$(( $(node -p "JSON.parse(require('fs').readFileSync('repo.json','utf8')).versionCode") + 1 ))
+sed -i "s/^version=.*/version=$NEW_VER/" "$MODPATH/module.prop"
+sed -i "s/^versionCode=.*/versionCode=$NEW_CODE/" "$MODPATH/module.prop"
 rm -rf "$MODPATH/.state"
 [ -f "$MIRROR/meta" ] || no "宿主删目录不应清掉状态镜像" "镜像被误删"
 run_customize >"$WORK/install2.out" 2>&1
@@ -150,7 +152,7 @@ eq "回滚日志完整继承" "$OLD_JOURNAL" "$(cat "$MODPATH/.state/journal.tsv
 eq "档位完整继承" "$OLD_PROFILE" "$(cat "$MODPATH/.state/profile" 2>/dev/null)"
 eq "用户配置继承" "cooldown=2400" "$(cat "$MODPATH/.state/guard.conf" 2>/dev/null)"
 eq "update.info 记录来源版本" "from=$OLD_VER" "$(sed -n 's/^\(from=.*\)$/\1/p' "$MODPATH/.state/update.info" | head -1)"
-grep -q 'to=2.6.1' "$MODPATH/.state/update.info" && ok "update.info 记录目标版本 2.6.1" || no "update.info 记录目标版本" "缺失"
+grep -q "to=$NEW_VER" "$MODPATH/.state/update.info" && ok "update.info 记录目标版本 $NEW_VER" || no "update.info 记录目标版本" "缺失"
 grep -q '原地升级' "$WORK/install2.out" && ok "安装日志提示原地升级" || no "安装日志提示原地升级" "$(tail -8 "$WORK/install2.out")"
 
 # 4. 新版本里点一键回滚：必须能还原到最初状态（这才是继承日志的意义）

@@ -151,6 +151,27 @@ check_eq "移出白名单记录原状态" "1" "$(_ax_jfield "$(head -1 "$AX_JOUR
 ax_revert_all >/dev/null
 check_eq "移出后回滚为放行" "10200" "$(cat "$MOCK_STATE/netpolicy.wl" 2>/dev/null | tr -d '\n')"
 
+# ---------------------------------------------------- 12. 数值兜底边界
+check_eq "ax_num 空值" "0" "$(ax_num '')"
+check_eq "ax_num 非法字符" "0" "$(ax_num '1-2')"
+check_eq "ax_num 单独负号" "0" "$(ax_num '-')"
+check_eq "ax_num 负数保留" "-5" "$(ax_num '-5')"
+check_eq "ax_num 默认值" "7" "$(ax_num 'abc' 7)"
+
+# ---------------------------------------------------- 13. 自定义动词结果行
+# 多数自定义动词只输出 ax_ok/ax_warn，dispatch 必须补出三态结果，
+# 否则 WebUI 会把「操作被拒绝」也显示成绿色成功。
+fresh
+ax_custom() { ax_ok "一切正常"; }
+( . "$ROOT/common/dispatch.sh" custom_ok ) >"$WORK/d.out" 2>&1
+check_eq "自定义动词补齐 ok" "::result:ok" "$(tail -1 "$WORK/d.out")"
+ax_custom() { ax_err "操作被拒绝"; }
+( . "$ROOT/common/dispatch.sh" custom_fail ) >"$WORK/d.out" 2>&1
+check_eq "自定义动词失败不伪装成功" "::result:fail" "$(tail -1 "$WORK/d.out")"
+ax_custom() { ax_warn "部分受限"; ax_result partial; }
+( . "$ROOT/common/dispatch.sh" custom_explicit ) >"$WORK/d.out" 2>&1
+check_eq "不覆盖插件显式结果" "::result:partial" "$(tail -1 "$WORK/d.out")"
+
 echo ""
 if [ "$fail" -gt 0 ]; then
     echo "单元回归失败：$pass 通过 / $fail 失败"

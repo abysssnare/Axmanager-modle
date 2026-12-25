@@ -9,7 +9,10 @@
 #        而不是把用户指向一个连不上的 DoT 主机（对方实现的做法）。
 # 【可逆】mode 与 specifier 都走 ax_set_global / ax_unset，记真实原值。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 . "$MODDIR/scripts/net_probe.sh"
 ax_init "$MODDIR"

@@ -5,7 +5,10 @@
 # 与 game_toolbox_ax 的全局档不同：这里只对一个游戏包建立显式会话，
 # 结束或回滚时按 journal 精确还原 standby/appops/DND，不碰 AOT 与刷新率。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 ax_init "$MODDIR"
 

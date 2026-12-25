@@ -1,5 +1,35 @@
 # 变更日志
 
+## v2.7.0（2026-12）— 全模块代码与 WebUI 优化、PR 自动审查与自动发布
+
+本版不新增插件，集中治理 53 个模块的运行契约、统一 About 页与交付流水线。
+
+### WebUI 与模块内部 About 页
+
+- About 页新增「开发者与仓库」区块，直接展示开发者 GitHub 主页（`https://github.com/abysssnare`）
+  与项目仓库地址（`https://github.com/abysssnare/Axmanager-modle`），均由 `repo.json` 单一数据源注入，
+  随包离线可用；外链统一 `rel="noopener noreferrer"` 并仅允许 HTTPS。
+- About 抽屉增加打开/关闭焦点归还与 Escape 关闭；按钮补齐 `:focus-visible` 焦点环。
+- 静态校验与 WebUI 壳层回归新增 5 项断言/插件，防止 About 页链接被后续改动删掉。
+
+### 53 个模块代码统一优化
+
+- 统一入口路径解析：修复以裸文件名 `sh api.sh` 调用时 `${0%/*}` 退化为文件名、导致模块目录定位失败的问题，
+  并在缺少 `scripts/axcore.sh` 时给出明确错误。
+- `common/dispatch.sh` 为自定义动词统一补足 `::result:` 三态结果行：插件未显式声明结果时，
+  按真实输出推导 `ok / partial / fail`，避免 WebUI 把「操作被拒绝」显示成绿色成功；
+  `capability_probe_ax` 改用 `return` 以适配统一分发。
+- 修复 `tools/build.mjs` 对 `ax_json_kv` 无引号键的 196 条误报，并输出真实 metrics 字段告警；
+  加固 `ax_num` 数值兜底边界；核心库新增 8 项单元断言。
+
+### CI 与发布
+
+- 新增 `PR Review` 工作流与 `tools/pr-review.mjs`：按 PR diff 审查版本单一数据源、
+  插件规范、裸写入/危险模式、About 页完整性，并更新单条审查评论；出现阻断项时提交 Request Changes。
+- 新增 `Auto Release` 工作流：main 合并后按 `repo.json` 的 `versionCode` 自动打 tag、
+  复用 `build-release.yml` 创建 Release 并上传全部 zip 与 `SHA256SUMS.txt`；幂等、无更新清单竞态。
+- Release 说明自动附带 `CHANGELOG.md` 当前版本段落。
+
 ## v2.6.0（2026-12）— 网络、隐私与游戏能力补齐（47 → 53 插件）
 
 本版新增 6 个插件，覆盖网络增强、隐私安全与游戏性能三类。所有新能力都按 shell(uid 2000) 真实可用接口实现，不能可靠回读的能力一律改为只读报告，避免「点了没反应」或假装成功。

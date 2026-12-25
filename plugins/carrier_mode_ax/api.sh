@@ -9,7 +9,10 @@
 # 【不做的】不写 mobile_data_always_on 等已被其它插件独占的键（职责分离，
 #          避免构建期归属冲突）；不提供「恢复默认」档位，交给一键回滚精确还原。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 . "$MODDIR/scripts/oem_matrix.sh"
 . "$MODDIR/scripts/net_probe.sh"
