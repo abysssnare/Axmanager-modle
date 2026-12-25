@@ -1,8 +1,8 @@
 {
   "id": "audio_balance_ax",
   "name": "音量与声道平衡",
-  "version": "2.7.0",
-  "versionCode": 28,
+  "version": "2.7.1",
+  "versionCode": 29,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "显示与音频",

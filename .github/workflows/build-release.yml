@@ -107,11 +107,12 @@ jobs:
   release:
     name: 发布到 GitHub Releases
     needs: build
-    # 仅打 tag 推送、手动指定版本号或自动发布调用时才发布；普通 push 与 PR 只构建校验
+    # 仅打 tag 推送、手动指定版本号或自动发布调用时才发布；普通 push 与 PR 只构建校验。
+    # 注意：被 workflow_call 调用时 github.event_name 沿用调用方的事件名（此处为 push），
+    # 因此只能以 inputs.version 是否非空判定，不能判断 github.event_name == 'workflow_call'。
     if: >-
       startsWith(github.ref, 'refs/tags/v') ||
-      (github.event_name == 'workflow_dispatch' && inputs.version != '') ||
-      (github.event_name == 'workflow_call' && inputs.version != '')
+      (inputs.version != null && inputs.version != '')
     runs-on: ubuntu-latest
     permissions:
       contents: write

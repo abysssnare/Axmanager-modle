@@ -1,8 +1,8 @@
 {
   "id": "auto_input_ax",
   "name": "输入与手势自动化",
-  "version": "2.7.0",
-  "versionCode": 28,
+  "version": "2.7.1",
+  "versionCode": 29,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",
