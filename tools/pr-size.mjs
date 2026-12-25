@@ -3,7 +3,7 @@
  * pr-size.mjs — PR 体积标签（pr-size-labeler 能力，零外部依赖实现）
  * ----------------------------------------------------------------------------
  * 通过 GitHub API 读取 PR 文件变更统计，按新增+删除行数打 size/* 标签，
- * 并移除过期的旧 size 标签。无需检出 PR 代码，可安全配合 pull_request_target。
+ * 并移除过期的旧 size 标签。无需检出 PR 代码，配合 pull_request 使用。
  * ========================================================================== */
 
 import { execFileSync } from 'node:child_process';
@@ -23,10 +23,13 @@ const gh = (args, input) => execFileSync('gh', args, {
     ...(input ? { input } : {})
 });
 
-const files = JSON.parse(gh(['api', '--paginate', `repos/${REPO}/pulls/${PR}/files`, '--jq',
-    '[.[] | {filename, additions, deletions, status}]']));
-const additions = files.reduce((n, f) => n + (f.additions || 0), 0);
-const deletions = files.reduce((n, f) => n + (f.deletions || 0), 0);
+// --paginate 会按页多次输出；用逐行 @tsv 收集，避免多页 JSON 数组无法合并
+const rows = gh(['api', '--paginate', `repos/${REPO}/pulls/${PR}/files`, '--jq',
+    '.[] | [.additions, .deletions] | @tsv'])
+    .trim().split('\n').filter(Boolean).map((l) => l.split('\t'));
+const fileCount = rows.length;
+const additions = rows.reduce((n, r) => n + Number(r[0] || 0), 0);
+const deletions = rows.reduce((n, r) => n + Number(r[1] || 0), 0);
 const total = additions + deletions;
 
 const SIZE = total < 10 ? 'size/XS' : total < 100 ? 'size/S' : total < 500 ? 'size/M'
@@ -43,5 +46,5 @@ if (!labels.includes(SIZE)) {
         JSON.stringify({ labels: [SIZE] }));
 }
 
-console.log(`PR #${PR}: ${files.length} 个文件，+${additions}/-${deletions}（共 ${total} 行）→ ${SIZE}` +
+console.log(`PR #${PR}: ${fileCount} 个文件，+${additions}/-${deletions}（共 ${total} 行）→ ${SIZE}` +
     (stale.length ? `，移除 ${stale.join(', ')}` : ''));

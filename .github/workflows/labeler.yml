@@ -1,10 +1,11 @@
 name: PR Labeler
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
-# 不检出 PR 代码，只按文件路径打标签，使用 pull_request_target 安全可控
+# 不检出 PR 代码，只按文件路径打标签；公开仓库默认禁用 pull_request_target，
+# 使用 pull_request 可在同仓库 PR 上获得 pull-requests: write 权限
 permissions:
   contents: read
   pull-requests: write

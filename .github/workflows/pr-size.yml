@@ -1,7 +1,7 @@
 name: PR Size
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
 
 permissions:
@@ -17,6 +17,9 @@ jobs:
     name: 体积标签
     runs-on: ubuntu-latest
     steps:
+      - name: 检出基础分支
+        uses: actions/checkout@v4
+
       - name: 配置 Node
         uses: actions/setup-node@v4
         with:
