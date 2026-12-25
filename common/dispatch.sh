@@ -119,8 +119,29 @@ status)
 *)
     # 优先交给插件自定义处理；未匹配时再按档位名尝试，
     # 这样 WebUI 的动作按钮可以直接复用 apply_profile 中已有的档位逻辑。
-    if ax_has_func ax_custom && ax_custom "$AX_VERB" "$@"; then
-        exit 0
+    #
+    # 统一补足 ::result: 行：过去多数自定义动词只输出 ax_ok/ax_warn，
+    # WebUI 拿不到三态结果，只能把「操作被拒绝」也显示成绿色成功。
+    # 这里只在插件未自行输出 ::result: 时，按真实输出推导三态，
+    # 不覆盖插件显式声明的结果，也不改变退出码语义。
+    if ax_has_func ax_custom; then
+        _ax_out="$AX_STATE/.custom.out"
+        if ax_custom "$AX_VERB" "$@" >"$_ax_out" 2>&1; then
+            cat "$_ax_out"
+            if ! grep -q '^::result:' "$_ax_out"; then
+                if grep -q '^✖' "$_ax_out" && ! grep -q '^✔' "$_ax_out"; then
+                    ax_result fail
+                elif grep -q '^✖' "$_ax_out"; then
+                    ax_result partial
+                else
+                    ax_result ok
+                fi
+            fi
+            rm -f "$_ax_out" 2>/dev/null
+            exit 0
+        fi
+        cat "$_ax_out"
+        rm -f "$_ax_out" 2>/dev/null
     fi
     if ax_has_func apply_profile && apply_profile "$AX_VERB"; then
         ax_finish "$AX_VERB"

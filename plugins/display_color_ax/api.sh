@@ -12,7 +12,10 @@
 #   ✓ settings secure accessibility_display_inversion_enabled  色彩反转
 #   ✓ settings secure accessibility_display_daltonizer*       灰度 / 色彩校正
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 ax_init "$MODDIR"
 

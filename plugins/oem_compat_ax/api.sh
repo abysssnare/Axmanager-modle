@@ -8,7 +8,10 @@
 # 源码里以 # ax-raw-write 显式豁免构建器的裸写入检查。
 # 全程不写任何系统参数键，因此没有回滚按钮。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 . "$MODDIR/scripts/oem_matrix.sh"
 ax_init "$MODDIR"

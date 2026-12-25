@@ -17,6 +17,18 @@ on:
         required: false
         type: boolean
         default: false
+  # 由 auto-release.yml 在 main 版本升级后调用，复用同一套构建与发布流程
+  workflow_call:
+    inputs:
+      version:
+        description: '要发布的 tag（如 v2.7.0）'
+        required: true
+        type: string
+      prerelease:
+        description: '标记为预发布版本'
+        required: false
+        type: boolean
+        default: false
 
 # 最小权限原则：默认只读，发布任务单独提权
 permissions:
@@ -77,8 +89,8 @@ jobs:
             echo "- 插件数量：**$(node -p "JSON.parse(require('fs').readFileSync('dist/index.json','utf8')).count")**"
             echo "- 安装包数量：**$(ls -1 releases/*.zip | wc -l)**"
             echo ""
-            echo "静态校验已通过：POSIX 语法 / LF 换行 / 文件完整性 / zip 可解压 / 版本单一数据源"
-            echo "回归测试已通过：apply→revert 状态逐字节复原（含 appops / 待机分组 / 音量 / 密度 / 温控 / Data Saver / 白名单 / PNM 降级）＋共享库 37 项、核心库 27 项、WebUI 壳层与社区资产检查"
+            echo "静态校验已通过：POSIX 语法 / LF 换行 / 文件完整性 / zip 可解压 / 版本单一数据源 / 更新清单"
+            echo "回归测试已通过：apply→revert 状态逐字节复原＋核心库、共享库、原地升级与 WebUI 壳层检查"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 上传构建产物
@@ -95,8 +107,11 @@ jobs:
   release:
     name: 发布到 GitHub Releases
     needs: build
-    # 仅打 tag 推送或手动指定版本号时才发布；普通 push 与 PR 只构建校验
-    if: startsWith(github.ref, 'refs/tags/v') || (github.event_name == 'workflow_dispatch' && inputs.version != '')
+    # 仅打 tag 推送、手动指定版本号或自动发布调用时才发布；普通 push 与 PR 只构建校验
+    if: >-
+      startsWith(github.ref, 'refs/tags/v') ||
+      (github.event_name == 'workflow_dispatch' && inputs.version != '') ||
+      (github.event_name == 'workflow_call' && inputs.version != '')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -111,7 +126,7 @@ jobs:
         id: ver
         env:
           REF: ${{ github.ref }}
-          INPUT_VER: ${{ github.event.inputs.version }}
+          INPUT_VER: ${{ inputs.version || github.event.inputs.version }}
         run: |
           if [ -n "$INPUT_VER" ]; then
             echo "version=$INPUT_VER" >> "$GITHUB_OUTPUT"
@@ -125,7 +140,7 @@ jobs:
           # 本任务不检出代码，需显式指定仓库，否则 gh 会因找不到 .git 而失败
           GH_REPO: ${{ github.repository }}
           VER: ${{ steps.ver.outputs.version }}
-          PRERELEASE: ${{ github.event.inputs.prerelease }}
+          PRERELEASE: ${{ inputs.prerelease || github.event.inputs.prerelease }}
         run: |
           set -euo pipefail
 

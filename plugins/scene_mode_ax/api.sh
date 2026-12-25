@@ -11,7 +11,10 @@
 # 【互斥】场景激活写跨插件标志 scene|<MODDIR>|<epoch>，5G 守护读到即让位；
 #   守护还会校验该目录存在且 .state/profile 仍是场景档，防止残留标志永久卡住。
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 . "$MODDIR/scripts/oem_matrix.sh"
 . "$MODDIR/scripts/net_probe.sh"

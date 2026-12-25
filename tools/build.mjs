@@ -55,6 +55,14 @@ for (const k of ['qqGroup', 'qqLabel', 'kuaishouId', 'kuaishouUrl', 'kuaishouQr'
         process.exit(1);
     }
 }
+if (!REPO_CFG.developer?.github || !REPO_CFG.developer?.url || !REPO_CFG.developer?.name) {
+    console.error('✖ repo.json 缺少 developer.name / developer.github / developer.url');
+    process.exit(1);
+}
+if (REPO_CFG.developer.url !== `https://github.com/${REPO_CFG.developer.github}`) {
+    console.error('✖ developer.url 必须与 https://github.com/<developer.github> 一致');
+    process.exit(1);
+}
 
 const REPO_URL = `https://github.com/${REPO_CFG.owner}/${REPO_CFG.repo}`;
 const RAW_BASE = `https://raw.githubusercontent.com/${REPO_CFG.owner}/${REPO_CFG.repo}/main`;
@@ -226,11 +234,14 @@ function validate(id, cfg, api) {
     if (secs.some((s) => s.type === 'metrics') && !/ax_status\s*\(\)/.test(api)) {
         errs.push('声明了 metrics 面板但 api.sh 未定义 ax_status()');
     }
-    // metrics 的每个字段都必须真的出现在 ax_status 的 JSON 输出里，否则 WebUI 永远显示空
+    // metrics 的每个字段都必须真的出现在 ax_status 的 JSON 输出里，否则 WebUI 永远显示空。
+    // key 允许带引号或不带引号（ax_json_kv model "..." 与 ax_json_kv "model" "..." 等价），
+    // 旧实现只认带引号写法，导致 196 条误报把真正的漏字段淹没。
     for (const s of secs.filter((x) => x.type === 'metrics')) {
         for (const f of s.fields || []) {
             if (!f.key) { errs.push('metrics.fields 存在缺少 key 的字段'); continue; }
-            const hit = api.includes(`ax_json_kv "${f.key}"`) || api.includes(`ax_json_kvraw "${f.key}"`);
+            const k = f.key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const hit = new RegExp(`\\bax_json_kv(?:raw)?\\s+['"]?${k}['"]?\\s+`, 'm').test(api);
             if (!hit) metricWarnings.push(`${id}: metrics 字段 "${f.key}" 未在 ax_status 中直接输出（可能由变量拼接，请自查）`);
         }
     }
@@ -334,6 +345,8 @@ for (const id of ids) {
         category: cfg.category || '其它',
         version: REPO_CFG.version,
         versionCode: REPO_CFG.versionCode,
+        developer: REPO_CFG.developer,
+        repoUrl: REPO_URL,
         community: REPO_CFG.community,
         capabilities: {
             permission: 'shell (uid 2000)',
@@ -412,6 +425,10 @@ if (failed) {
     process.exit(1);
 }
 console.log(`构建完成：${built.length} 个插件 → dist/ 与 releases/`);
+if (metricWarnings.length) {
+    console.warn(`⚠ metrics 字段告警 ${metricWarnings.length} 项：`);
+    metricWarnings.forEach((w) => console.warn(`    - ${w}`));
+}
 
 /* ---------------------------------------------------------- 写入归属地图
  * 39 份 api.sh 里有 25 个 settings 键被 ≥2 个插件写。每个插件有独立日志，

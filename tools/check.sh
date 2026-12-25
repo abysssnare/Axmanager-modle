@@ -12,6 +12,8 @@ cd "$(dirname "$0")/.." || exit 1
 
 fail=0
 checked=0
+DEV_URL=$(node -p "JSON.parse(require('fs').readFileSync('repo.json','utf8')).developer.url")
+REPO_URL=$(node -p "const c=JSON.parse(require('fs').readFileSync('repo.json','utf8'));'https://github.com/'+c.owner+'/'+c.repo")
 
 for d in dist/*/; do
     id=$(basename "$d")
@@ -78,7 +80,7 @@ for d in dist/*/; do
     fi
 
     # 5. index.html：脚本标签必须成套，内联配置不得含裸 </script；
-    #    同时确认统一 About 页所需社区链接与二维码资产已注入。
+    #    同时确认统一 About 页所需开发者 GitHub / 仓库地址 / 社区链接已注入。
     if [ -f "$d/webroot/index.html" ]; then
         grep -q 'https://qm.qq.com/q/BXKm6dNDYk' "$d/webroot/index.html" || {
             echo "✖ [$id] WebUI 缺少 QQ 群链接"
@@ -88,8 +90,20 @@ for d in dist/*/; do
             echo "✖ [$id] WebUI 缺少快手号"
             fail=$((fail + 1))
         }
+        grep -qF "$DEV_URL" "$d/webroot/index.html" || {
+            echo "✖ [$id] WebUI 缺少开发者 GitHub 链接 $DEV_URL"
+            fail=$((fail + 1))
+        }
+        grep -qF "$REPO_URL" "$d/webroot/index.html" || {
+            echo "✖ [$id] WebUI 缺少仓库地址 $REPO_URL"
+            fail=$((fail + 1))
+        }
         grep -q 'axAbout' "$d/webroot/ax-ui.js" || {
             echo "✖ [$id] WebUI 缺少统一 About 页"
+            fail=$((fail + 1))
+        }
+        grep -q '开发者与仓库' "$d/webroot/ax-ui.js" || {
+            echo "✖ [$id] WebUI 的 About 页缺少开发者与仓库区块"
             fail=$((fail + 1))
         }
         _open=$(grep -o '<script' "$d/webroot/index.html" | wc -l | tr -d ' ')

@@ -10,7 +10,10 @@
 # 常用键值：3 主页 / 4 返回 / 187 最近任务 / 26 电源 / 24 音量+ / 25 音量-
 #           164 静音 / 120 截图 / 220 亮度+ / 221 亮度- / 82 菜单
 # =============================================================================
-MODDIR=$(cd "${0%/*}/.." 2>/dev/null && pwd)
+_AX_SELF=${0%/*}
+[ "$_AX_SELF" = "$0" ] && _AX_SELF=.
+MODDIR=$(cd "$_AX_SELF/.." 2>/dev/null && pwd)
+[ -f "$MODDIR/scripts/axcore.sh" ] || { echo "无法定位模块目录：$MODDIR" >&2; exit 1; }
 . "$MODDIR/scripts/axcore.sh"
 ax_init "$MODDIR"
 

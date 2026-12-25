@@ -124,7 +124,7 @@
 
     function safeUrl(u, fallback) {
         u = String(u || '').trim();
-        return /^https?:\/\//i.test(u) ? u : (fallback || '#');
+        return /^https:\/\//i.test(u) ? u : (fallback || '#');
     }
 
     /* ----------------------------------------------------------- 模块目录 */
@@ -412,9 +412,13 @@
 
     function aboutHtml(cfg) {
         var community = cfg.community || {};
+        var dev = cfg.developer || {};
         var qq = safeUrl(community.qqGroup, '#');
         var ks = safeUrl(community.kuaishouUrl, '#');
         var qr = String(community.kuaishouQr || 'assets/kuaishou-qr.png');
+        var devUrl = safeUrl(dev.url, '#');
+        var repoUrl = safeUrl(cfg.repoUrl, '#');
+        var repoFull = (cfg.repoUrl || '').replace(/^https?:\/\//i, '').replace(/\/+$/, '');
         var chips = ['免 Root', '可回滚', cfg.category || '系统工具'];
         if (cfg.capabilities && cfg.capabilities.boot && cfg.capabilities.boot !== '手动控制') chips.push(cfg.capabilities.boot);
         return '<section class="ax-about" id="axAbout" aria-hidden="true">'
@@ -426,14 +430,22 @@
             + '<div class="ax-about-meta">v' + esc(cfg.version || '') + ' · ' + esc(cfg.category || 'AxManager 插件') + ' · ' + esc(cfg.id || '') + '</div></div></div>'
             + '<div class="ax-about-desc">' + esc(cfg.description || cfg.subtitle || '') + '</div>'
             + '<div class="ax-about-chips">' + chips.map(function (c) { return '<span class="ax-about-chip">' + esc(c) + '</span>'; }).join('') + '</div>'
+            + '<div class="ax-about-section"><h3>开发者与仓库</h3>'
+            + '<a class="ax-community-card github" href="' + esc(devUrl) + '" target="_blank" rel="noopener noreferrer"><span class="ax-community-ico">GH</span>'
+            + '<span class="ax-community-txt"><span class="ax-community-t">开发者 GitHub · ' + esc(dev.name || 'MJH') + '</span>'
+            + '<span class="ax-community-d">@' + esc(dev.github || '') + ' · 源码 / 提交 / 问题反馈</span></span><span class="ax-community-arrow">↗</span></a>'
+            + '<a class="ax-community-card github" href="' + esc(repoUrl) + '" target="_blank" rel="noopener noreferrer"><span class="ax-community-ico">REPO</span>'
+            + '<span class="ax-community-txt"><span class="ax-community-t">项目仓库地址</span>'
+            + '<span class="ax-community-d">' + esc(repoFull) + ' · 更新日志 / 全部插件</span></span><span class="ax-community-arrow">↗</span></a>'
+            + '</div>'
             + '<div class="ax-about-section"><h3>技术交流</h3>'
-            + '<a class="ax-community-card" href="' + esc(qq) + '" target="_blank" rel="noopener"><span class="ax-community-ico">QQ</span>'
+            + '<a class="ax-community-card" href="' + esc(qq) + '" target="_blank" rel="noopener noreferrer"><span class="ax-community-ico">QQ</span>'
             + '<span class="ax-community-txt"><span class="ax-community-t">' + esc(community.qqLabel || '点击加入QQ群') + '</span>'
             + '<span class="ax-community-d">【技术交流群】 · 问题反馈 / 玩法分享 / 版本通知</span></span><span class="ax-community-arrow">↗</span></a>'
-            + '<a class="ax-qr-card" href="' + esc(ks) + '" target="_blank" rel="noopener"><img src="' + esc(qr) + '" alt="快手创作者二维码">'
+            + '<a class="ax-qr-card" href="' + esc(ks) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(qr) + '" alt="快手创作者二维码">'
             + '<span><span class="ax-qr-title">关注创作者快手</span><span class="ax-qr-desc" style="display:block">点击查看二维码<br>快手号：' + esc(community.kuaishouId || '') + '</span>'
             + '<span class="ax-qr-id" style="display:block">KUAISHOU CREATOR ↗</span></span></a>'
-            + '<a class="ax-community-card kuaishou" href="' + esc(qr) + '" target="_blank" rel="noopener"><span class="ax-community-ico">快手</span>'
+            + '<a class="ax-community-card kuaishou" href="' + esc(qr) + '" target="_blank" rel="noopener noreferrer"><span class="ax-community-ico">快手</span>'
             + '<span class="ax-community-txt"><span class="ax-community-t">点击查看二维码</span><span class="ax-community-d">快手号 ' + esc(community.kuaishouId || '') + ' · 长按或扫码关注</span></span><span class="ax-community-arrow">↗</span></a>'
             + '</div><div class="ax-about-foot">AXManager Plugin Suite · v' + esc(cfg.version || '') + '<br>仅使用 shell 级接口，所有改动均记录原值并可回滚。</div>'
             + '</div></section>';
@@ -498,8 +510,21 @@
             setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light');
         };
         var about = document.getElementById('axAbout');
-        function openAbout() { about.classList.add('open'); about.setAttribute('aria-hidden', 'false'); document.body.classList.add('ax-about-open'); }
-        function closeAbout() { about.classList.remove('open'); about.setAttribute('aria-hidden', 'true'); document.body.classList.remove('ax-about-open'); }
+        var aboutOpener = null;
+        function openAbout() {
+            aboutOpener = document.activeElement;
+            about.classList.add('open');
+            about.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('ax-about-open');
+            document.getElementById('axAboutBack').focus();
+        }
+        function closeAbout() {
+            if (!about.classList.contains('open')) return;
+            about.classList.remove('open');
+            about.setAttribute('aria-hidden', 'true');
+            document.body.classList.remove('ax-about-open');
+            if (aboutOpener && aboutOpener.focus) aboutOpener.focus();
+        }
         document.getElementById('axAboutOpen').onclick = openAbout;
         document.getElementById('axAboutFoot').onclick = openAbout;
         document.getElementById('axAboutBack').onclick = closeAbout;
