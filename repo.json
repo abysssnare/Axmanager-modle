@@ -6,8 +6,12 @@
     "github": "abysssnare",
     "url": "https://github.com/abysssnare"
   },
-  "version": "2.7.2",
-  "versionCode": 30,
+  "version": "2.8.0",
+  "versionCode": 31,
+  "download": {
+    "region": "国外",
+    "mirrors": []
+  },
   "community": {
     "qqGroup": "https://qm.qq.com/q/BXKm6dNDYk",
     "qqLabel": "点击加入QQ群",

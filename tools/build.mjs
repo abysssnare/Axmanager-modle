@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync
 import { join, dirname, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateRawSync, crc32 } from 'node:zlib';
+import { createHash } from 'node:crypto';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PLUGINS = join(ROOT, 'plugins');
@@ -62,6 +63,16 @@ if (!REPO_CFG.developer?.github || !REPO_CFG.developer?.url || !REPO_CFG.develop
 if (REPO_CFG.developer.url !== `https://github.com/${REPO_CFG.developer.github}`) {
     console.error('✖ developer.url 必须与 https://github.com/<developer.github> 一致');
     process.exit(1);
+}
+if (!REPO_CFG.download?.region || !Array.isArray(REPO_CFG.download?.mirrors)) {
+    console.error('✖ repo.json 缺少 download.region / download.mirrors');
+    process.exit(1);
+}
+for (const m of REPO_CFG.download.mirrors) {
+    if (!m.id || !m.name || !m.region || !/^https:\/\//.test(m.base || '')) {
+        console.error('✖ download.mirrors 条目需包含 id/name/region 与 https:// base');
+        process.exit(1);
+    }
 }
 
 const REPO_URL = `https://github.com/${REPO_CFG.owner}/${REPO_CFG.repo}`;
@@ -375,6 +386,23 @@ for (const id of ids) {
     put('scripts/dispatch.sh', dispatch);
     put('scripts/api.sh', api);
     for (const lib of cfg.libs || []) put(`scripts/${lib}`, read(join(LIBS, lib)));
+    // 下载探测库需要仓库地址/版本/镜像单一数据源；由构建期注入 POSIX sh 变量，
+    // 避免插件源码硬编码 URL 或在 shell 里解析 JSON。
+    if ((cfg.libs || []).includes('update_probe.sh')) {
+        const directBase = `${REPO_URL}/releases/download/v${REPO_CFG.version}`;
+        const sq = (v) => `'${String(v).replace(/'/g, "'\\''")}'`;
+        put('scripts/update_sources.sh', [
+            `# 由 tools/build.mjs 从 repo.json 生成，勿手工修改`,
+            `AXUP_REPO_URL=${sq(REPO_URL)}`,
+            `AXUP_VERSION=${sq(REPO_CFG.version)}`,
+            `AXUP_REGION=${sq(REPO_CFG.download.region)}`,
+            `AXUP_DIRECT_BASE=${sq(directBase)}`,
+            `AXUP_PROBE_SHA=${sq(`${directBase}/SHA256SUMS.txt`)}`,
+            `AXUP_PROBE_ZIP=${sq(`${directBase}/${id}.zip`)}`,
+            `AXUP_MIRROR_BASES=${sq(REPO_CFG.download.mirrors.map((m) => `${m.base}/releases/download/v${REPO_CFG.version}`).join(','))}`,
+            ''
+        ].join('\n'));
+    }
     put('webroot/ax-ui.css', uiCss);
     put('webroot/ax-args.js', argsJs);
     put('webroot/ax-ui.js', uiJs);
@@ -537,6 +565,37 @@ writeLF(join(UPDATES, 'index.json'), JSON.stringify({
     updateJsonBase: `${RAW_BASE}/updates`,
     plugins: allIds.map((id) => ({ id, updateJson: `${RAW_BASE}/updates/${id}.json` }))
 }, null, 2));
+// 下载源目录（独立文件，不塞进 updates/<id>.json，避免破坏 AxManager 的四字段解析）
+const directBase = `${REPO_URL}/releases/download/v${REPO_CFG.version}`;
+writeLF(join(UPDATES, 'sources.json'), JSON.stringify({
+    generated: BUILD_DATE,
+    version: REPO_CFG.version,
+    versionCode: REPO_CFG.versionCode,
+    sources: [
+        {
+            id: 'github_direct', name: 'GitHub 直连', region: REPO_CFG.download.region,
+            urlTemplate: `${directBase}/{id}.zip`,
+            note: '302 跳转至 objects.githubusercontent.com；节点分流需同时放行该域名'
+        },
+        ...REPO_CFG.download.mirrors.map((m) => ({
+            id: m.id, name: m.name, region: m.region,
+            urlTemplate: `${m.base}/releases/download/v${REPO_CFG.version}/{id}.zip`,
+            note: m.note || '用户自配镜像，请自行确认可信性'
+        }))
+    ],
+    probeTargets: [
+        { name: '校验和文件', region: REPO_CFG.download.region, url: `${directBase}/SHA256SUMS.txt` },
+        { name: '示例插件包', region: REPO_CFG.download.region, url: `${directBase}/${allIds[0]}.zip` }
+    ]
+}, null, 2));
+
+// 可复现的校验和清单：本地与 CI 同格式，供 HTTP 真实测速与用户校验完整性
+if (!skipZip && !only.length) {
+    const sums = readdirSync(RELEASES).filter((n) => n.endsWith('.zip')).sort()
+        .map((n) => `${createHash('sha256').update(readFileSync(join(RELEASES, n))).digest('hex')}  ${n}`);
+    writeLF(join(RELEASES, 'SHA256SUMS.txt'), sums.join('\n') + '\n');
+}
+
 writeLF(join(UPDATES, 'changelog.md'), [
     `# v${REPO_CFG.version} 更新说明`,
     '',

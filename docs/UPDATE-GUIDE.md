@@ -59,6 +59,29 @@ updateJson=https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/upd
 CHECK_UPDATE_URLS=1 node tools/verify-updates.mjs
 ```
 
+### 2.1.1 下载测速与「开了节点还是国内速度」
+
+`updates/<id>.json` 的 `zipUrl` 指向 `github.com/releases/download/v<version>/<id>.zip`，
+但真正的文件下载会 302 跳转到 `objects.githubusercontent.com` / `release-assets.githubusercontent.com`。
+因此「开了节点后下载仍是国内速度」通常不是测速误差，而是：
+
+1. 节点按 APP / UID 分流，未放行 AxManager 或 `com.android.shell`（uid 2000）；
+2. 分流规则只匹配 `github.com`，漏掉上述 302 后的 CDN 主机；
+3. `settings global http_proxy` 只影响系统 `URLConnection` / `DownloadManager`，
+   内置下载器与 shell `wget`/`curl` 默认不读它；VPN 模式则按 UID 路由；
+4. DNS / TCP 连接复用旧线路：开节点后建议短暂开关飞行模式或刷新 DoT 再测。
+
+配套插件 **`update_speed_ax`（更新下载测速）** 提供只读诊断：
+
+- 用真实 HTTP 请求（`curl` 或 `wget`）测下载速率并捕获最终 CDN 主机；
+  系统无 HTTP 工具时如实显示 `?`，**不拿 ICMP ping 冒充下载速度**；
+- 对比国内锚点 `223.5.5.5` 与国外锚点 `1.1.1.1` 的延迟，结合代理 / DNS 状态，
+  输出 `国内直连` / `国内·代理未生效` / `国外·代理` 与「节点是否生效于下载」的判定；
+- 下载源列表带「国内」「国外」小标签；`updates/sources.json` 给出多源模板，
+  默认仅列 GitHub 官方直连（国外），`repo.json` 的 `download.mirrors` 可登记你信任的国内镜像；
+- `updates/<id>.json` 保持 `version / versionCode / zipUrl / changelog` 四字段不变，
+  兼容 AxManager 的 `updateJson` 解析；`releases/SHA256SUMS.txt` 由构建器生成，供完整性核验与测速目标。
+
 ### 2.2 状态镜像：让新版本继承旧账本
 
 宿主删除的是 `$AXERONDIR/plugins/<id>`，不会碰 `$AXERONDIR/ax_state/<id>`。

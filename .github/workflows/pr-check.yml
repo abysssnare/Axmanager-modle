@@ -44,6 +44,7 @@ jobs:
           bash tests/netprobe.sh
           bash tests/run.sh
           bash tests/upgrade.sh
+          bash tests/updateprobe.sh
           node tests/ui-args.cjs
           node tests/ui-cmd.cjs
           node tests/ui-shell.cjs

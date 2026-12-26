@@ -1,0 +1,26 @@
+{
+  "generated": "2023-11-14T22:13:20.000Z",
+  "version": "2.8.0",
+  "versionCode": 31,
+  "sources": [
+    {
+      "id": "github_direct",
+      "name": "GitHub 直连",
+      "region": "国外",
+      "urlTemplate": "https://github.com/abysssnare/Axmanager-modle/releases/download/v2.8.0/{id}.zip",
+      "note": "302 跳转至 objects.githubusercontent.com；节点分流需同时放行该域名"
+    }
+  ],
+  "probeTargets": [
+    {
+      "name": "校验和文件",
+      "region": "国外",
+      "url": "https://github.com/abysssnare/Axmanager-modle/releases/download/v2.8.0/SHA256SUMS.txt"
+    },
+    {
+      "name": "示例插件包",
+      "region": "国外",
+      "url": "https://github.com/abysssnare/Axmanager-modle/releases/download/v2.8.0/ad_block_ax.zip"
+    }
+  ]
+}

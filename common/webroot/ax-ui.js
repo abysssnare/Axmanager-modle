@@ -127,6 +127,15 @@
         return /^https:\/\//i.test(u) ? u : (fallback || '#');
     }
 
+    /* 国内 / 国外 / 代理 小标签：所有插件共享，按文案自动着色 */
+    function regionTagClass(t) {
+        t = String(t || '');
+        if (/国内|大陆|CN|加速镜像/i.test(t)) return 'region-cn';
+        if (/国外|海外|境外|国际|GitHub|直连/i.test(t)) return 'region-intl';
+        if (/代理|节点|PROXY|VPN/i.test(t)) return 'region-proxy';
+        return '';
+    }
+
     /* ----------------------------------------------------------- 模块目录 */
     var _moddir = null;
     function moddir() {
@@ -581,7 +590,7 @@
                         + '<div class="ax-opt-txt"><div class="ax-opt-t">' + esc(it.title) + '</div>'
                         + '<div class="ax-opt-d">' + esc(it.desc || '') + '</div></div></div>'
                         + '<div class="ax-opt-tags">' + (it.tags || []).map(function (t) {
-                            return '<span class="ax-tag">' + esc(t) + '</span>';
+                            return '<span class="ax-tag ' + regionTagClass(t) + '">' + esc(t) + '</span>';
                         }).join('') + '</div>'
                         + '<div class="ax-opt-check"></div><span class="ax-opt-state">ACTIVE</span>';
                     b.onclick = function () {
@@ -882,7 +891,9 @@
                 lines.slice(0, sec.limit || 200).forEach(function (l, li) {
                     var p = l.split('|');
                     var row = el('div', 'ax-li' + (sec.clickVerb ? ' ax-li-tap' : ''));
-                    var pill = p[2] ? '<span class="ax-pill ' + esc((p[3] || 'dim').trim()) + '">'
+                    var tone = (p[3] || 'dim').trim();
+                    if (!/^(ok|warn|err|dim|cn|intl|proxy)$/.test(tone)) tone = 'dim';
+                    var pill = p[2] ? '<span class="ax-pill ' + tone + ' ' + regionTagClass(p[2]) + '">'
                         + esc(p[2].trim()) + '</span>' : '';
                     row.innerHTML = '<span class="ax-li-index">' + pad2(li + 1) + '</span>'
                         + '<div class="ax-li-txt"><div class="ax-li-t">' + esc((p[0] || '').trim())

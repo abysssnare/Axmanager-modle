@@ -1,0 +1,64 @@
+{
+  "id": "update_speed_ax",
+  "name": "更新下载测速",
+  "version": "2.8.0",
+  "versionCode": 31,
+  "author": "MJH",
+  "axeronPlugin": 1,
+  "category": "网络优化",
+  "summary": "真实 HTTP 实测更新下载速度、识别国内/国外线路与节点是否生效，附排障结论",
+  "description": "免root只读更新下载诊断 用真实HTTP下载而非ICMP ping测速 识别github直连302跳转到objects.githubusercontent.com导致的国内速度残留 检测系统http_proxy与shell代理及DNS出口 给下载源标国内国外小标签 输出节点是否生效与可执行排障步骤 不改任何系统设置",
+  "subtitle": "HTTP 真实测速 · 国内/国外标签 · 节点诊断",
+  "accent": "#f97316",
+  "accent2": "#ef4444",
+  "chips": [
+    "下载测速",
+    "国内/国外",
+    "节点诊断",
+    "只读"
+  ],
+  "libs": [
+    "update_probe.sh"
+  ],
+  "ui": {
+    "apply": false,
+    "revert": false,
+    "sections": [
+      {
+        "type": "note",
+        "heading": "为什么开节点后下载还是国内速度",
+        "text": "GitHub Release 下载会 302 跳转到 objects.githubusercontent.com；系统 http_proxy 只管系统下载器，VPN 分流未包含 AxManager/shell(uid 2000) 时下载仍直连。本插件用真实 HTTP 请求测速，不拿 ICMP ping 冒充下载速度；无 curl/wget 时如实显示未知。"
+      },
+      {
+        "type": "metrics",
+        "title": "链路快照",
+        "verb": "status",
+        "interval": 15000,
+        "fields": [
+          { "key": "route", "label": "出口线路", "icon": "🧭" },
+          { "key": "proxy", "label": "代理状态", "icon": "🔌" },
+          { "key": "dns", "label": "当前 DNS", "icon": "🌐" },
+          { "key": "speed", "label": "HTTP 实测速率", "unit": "KB/s", "icon": "⬇" },
+          { "key": "cdn", "label": "最终 CDN 主机", "icon": "📦" },
+          { "key": "verdict", "label": "节点生效判定", "icon": "✅" }
+        ]
+      },
+      {
+        "type": "list",
+        "title": "下载源与国内/国外标签",
+        "verb": "sources",
+        "interval": 30000,
+        "empty": "暂无下载源"
+      },
+      {
+        "type": "actions",
+        "title": "测速与诊断",
+        "items": [
+          { "icon": "⬇", "label": "HTTP 下载测速", "verb": "bench" },
+          { "icon": "🧭", "label": "线路与节点诊断", "verb": "route" },
+          { "icon": "📋", "label": "导出诊断报告", "verb": "export" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
-  "version": "2.7.2",
-  "versionCode": 30,
-  "zipUrl": "https://github.com/abysssnare/Axmanager-modle/releases/download/v2.7.2/ota_guard_ax.zip",
+  "version": "2.8.0",
+  "versionCode": 31,
+  "zipUrl": "https://github.com/abysssnare/Axmanager-modle/releases/download/v2.8.0/ota_guard_ax.zip",
   "changelog": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/changelog.md"
 }

@@ -1,8 +1,8 @@
 {
   "generated": "2023-11-14T22:13:20.000Z",
-  "version": "2.7.2",
-  "versionCode": 30,
-  "count": 53,
+  "version": "2.8.0",
+  "versionCode": 31,
+  "count": 54,
   "updateJsonBase": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates",
   "plugins": [
     {
@@ -208,6 +208,10 @@
     {
       "id": "ui_customizer_ax",
       "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/ui_customizer_ax.json"
+    },
+    {
+      "id": "update_speed_ax",
+      "updateJson": "https://raw.githubusercontent.com/abysssnare/Axmanager-modle/main/updates/update_speed_ax.json"
     },
     {
       "id": "vpn_stable_ax",
