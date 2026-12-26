@@ -38,6 +38,9 @@ for (const id of ids) {
   if (!css.includes('.ax-community-card.github')) {
     throw new Error(`${id}: 缺少开发者与仓库卡片样式`);
   }
+  if (!js.includes('regionTagClass') || !css.includes('.ax-pill.cn') || !css.includes('.ax-tag.region-intl')) {
+    throw new Error(`${id}: 缺少国内/国外小标签运行时或样式`);
+  }
   if (!js.includes('ax-dock') || !js.includes('ax-hero-mark') || !js.includes('ax-sect-num')) {
     throw new Error(`${id}: 缺少 v2.5 控制台 / Hero / 编号区块运行时`);
   }

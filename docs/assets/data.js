@@ -1,7 +1,7 @@
 /* Generated from plugins/*/plugin.json — do not edit by hand. */
 window.AX_DATA = {
-  "version": "v2.7.2",
-  "count": 53,
+  "version": "v2.8.0",
+  "count": 54,
   "categories": [
     {
       "name": "系统调优",
@@ -13,7 +13,7 @@ window.AX_DATA = {
       "name": "网络优化",
       "en": "Network",
       "intro": "蜂窝信号、制式、运营商、场景、诊断与代理稳定的完整链路。",
-      "count": 11
+      "count": 12
     },
     {
       "name": "显示与音频",
@@ -60,7 +60,7 @@ window.AX_DATA = {
         "可逆"
       ],
       "accent": "#f472b6",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "adb_toolbox_ax",
@@ -75,7 +75,7 @@ window.AX_DATA = {
         "svc"
       ],
       "accent": "#4ade80",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "apk_manager_ax",
@@ -90,7 +90,7 @@ window.AX_DATA = {
         "只读安全"
       ],
       "accent": "#22d3ee",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "app_backup_ax",
@@ -105,7 +105,7 @@ window.AX_DATA = {
         "可恢复"
       ],
       "accent": "#60a5fa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "app_freeze_ax",
@@ -120,7 +120,7 @@ window.AX_DATA = {
         "不卸载"
       ],
       "accent": "#34d399",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "app_ops_manager_ax",
@@ -135,7 +135,7 @@ window.AX_DATA = {
         "可重置"
       ],
       "accent": "#34d399",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "appops_privacy_preset_ax",
@@ -150,7 +150,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#fb7185",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "audio_balance_ax",
@@ -165,7 +165,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#f472b6",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "auto_input_ax",
@@ -180,7 +180,7 @@ window.AX_DATA = {
         "自定义"
       ],
       "accent": "#a78bfa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "background_optimize_ax",
@@ -195,7 +195,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#a78bfa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "battery_guardian_ax",
@@ -210,7 +210,7 @@ window.AX_DATA = {
         "白名单"
       ],
       "accent": "#4ade80",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "bluetooth_audio_ax",
@@ -225,7 +225,7 @@ window.AX_DATA = {
         "SCO 音量"
       ],
       "accent": "#818cf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "boot_control_ax",
@@ -240,7 +240,7 @@ window.AX_DATA = {
         "可恢复"
       ],
       "accent": "#f472b6",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "capability_probe_ax",
@@ -255,7 +255,7 @@ window.AX_DATA = {
         "回读验证"
       ],
       "accent": "#22d3ee",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "carrier_mode_ax",
@@ -270,7 +270,7 @@ window.AX_DATA = {
         "OEM 矩阵"
       ],
       "accent": "#818cf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "cellular_guard_ax",
@@ -285,7 +285,7 @@ window.AX_DATA = {
         "死锁回退"
       ],
       "accent": "#34d399",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "charge_thermal_ax",
@@ -300,7 +300,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#fbbf24",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "cpu_tuner_ax",
@@ -315,7 +315,7 @@ window.AX_DATA = {
         "ART 编译"
       ],
       "accent": "#fb7185",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "device_info_ax",
@@ -330,7 +330,7 @@ window.AX_DATA = {
         "导出"
       ],
       "accent": "#22d3ee",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "display_color_ax",
@@ -345,7 +345,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#fb923c",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "dns_health_ax",
@@ -360,7 +360,7 @@ window.AX_DATA = {
         "导出"
       ],
       "accent": "#38bdf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "doze_tuner_ax",
@@ -375,7 +375,7 @@ window.AX_DATA = {
         "Doze 状态"
       ],
       "accent": "#818cf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "game_focus_ax",
@@ -390,7 +390,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#a3e635",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "game_gpu_tune_ax",
@@ -405,7 +405,7 @@ window.AX_DATA = {
         "温控"
       ],
       "accent": "#f97316",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "game_netcheck_ax",
@@ -420,7 +420,7 @@ window.AX_DATA = {
         "只读"
       ],
       "accent": "#facc15",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "game_toolbox_ax",
@@ -435,7 +435,7 @@ window.AX_DATA = {
         "一键恢复"
       ],
       "accent": "#fb7185",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "gps_optimizer_ax",
@@ -450,7 +450,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#34d399",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "gpu_tune_ax",
@@ -465,7 +465,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#a78bfa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "logcat_toolbox_ax",
@@ -480,7 +480,7 @@ window.AX_DATA = {
         "诊断包"
       ],
       "accent": "#818cf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "memory_cleaner_ax",
@@ -495,7 +495,7 @@ window.AX_DATA = {
         "只读分析"
       ],
       "accent": "#4ade80",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "netpolicy_audit_ax",
@@ -510,7 +510,7 @@ window.AX_DATA = {
         "只读"
       ],
       "accent": "#22d3ee",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "network_diag_ax",
@@ -525,7 +525,7 @@ window.AX_DATA = {
         "诊断导出"
       ],
       "accent": "#a78bfa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "network_optimize_ax",
@@ -540,7 +540,7 @@ window.AX_DATA = {
         "ping 测试"
       ],
       "accent": "#60a5fa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "notification_control_ax",
@@ -555,7 +555,7 @@ window.AX_DATA = {
         "白名单"
       ],
       "accent": "#c084fc",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "oem_compat_ax",
@@ -570,7 +570,7 @@ window.AX_DATA = {
         "兼容报告"
       ],
       "accent": "#fb923c",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "ota_guard_ax",
@@ -585,7 +585,7 @@ window.AX_DATA = {
         "可逆"
       ],
       "accent": "#f87171",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "privacy_audit_ax",
@@ -600,7 +600,7 @@ window.AX_DATA = {
         "只读"
       ],
       "accent": "#f472b6",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "process_guard_ax",
@@ -615,7 +615,7 @@ window.AX_DATA = {
         "OOM 说明"
       ],
       "accent": "#f87171",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "proxy_switch_ax",
@@ -630,7 +630,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#facc15",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "quick_settings_ax",
@@ -645,7 +645,7 @@ window.AX_DATA = {
         "实时状态"
       ],
       "accent": "#4ade80",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "reading_mode_ax",
@@ -660,7 +660,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#a3e635",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "scene_mode_ax",
@@ -675,7 +675,7 @@ window.AX_DATA = {
         "LTE Only"
       ],
       "accent": "#f59e0b",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "sensor_tuner_ax",
@@ -690,7 +690,7 @@ window.AX_DATA = {
         "sensorservice"
       ],
       "accent": "#2dd4bf",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "smart_dns_ax",
@@ -705,7 +705,7 @@ window.AX_DATA = {
         "DNS 预热"
       ],
       "accent": "#38bdf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "storage_cleaner_ax",
@@ -720,7 +720,7 @@ window.AX_DATA = {
         "只读分析"
       ],
       "accent": "#f59e0b",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "swap_tuner_ax",
@@ -735,7 +735,7 @@ window.AX_DATA = {
         "实时水位"
       ],
       "accent": "#38bdf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "system_monitor_ax",
@@ -750,7 +750,7 @@ window.AX_DATA = {
         "只读安全"
       ],
       "accent": "#22d3ee",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "system_ui_tweak_ax",
@@ -765,7 +765,7 @@ window.AX_DATA = {
         "可回滚"
       ],
       "accent": "#38bdf8",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "thermal_monitor_ax",
@@ -780,7 +780,7 @@ window.AX_DATA = {
         "实时刷新"
       ],
       "accent": "#fb923c",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "traffic_stats_ax",
@@ -795,7 +795,7 @@ window.AX_DATA = {
         "只读"
       ],
       "accent": "#60a5fa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "ui_customizer_ax",
@@ -810,7 +810,22 @@ window.AX_DATA = {
         "音效选择"
       ],
       "accent": "#f472b6",
-      "version": "2.7.2"
+      "version": "2.8.0"
+    },
+    {
+      "id": "update_speed_ax",
+      "name": "更新下载测速",
+      "category": "网络优化",
+      "summary": "真实 HTTP 实测更新下载速度、识别国内/国外线路与节点是否生效，附排障结论",
+      "subtitle": "HTTP 真实测速 · 国内/国外标签 · 节点诊断",
+      "chips": [
+        "下载测速",
+        "国内/国外",
+        "节点诊断",
+        "只读"
+      ],
+      "accent": "#f97316",
+      "version": "2.8.0"
     },
     {
       "id": "vpn_stable_ax",
@@ -825,7 +840,7 @@ window.AX_DATA = {
         "白名单回滚"
       ],
       "accent": "#a78bfa",
-      "version": "2.7.2"
+      "version": "2.8.0"
     },
     {
       "id": "wifi_boost_ax",
@@ -840,7 +855,7 @@ window.AX_DATA = {
         "实时 RSSI"
       ],
       "accent": "#34d399",
-      "version": "2.7.2"
+      "version": "2.8.0"
     }
   ]
 };

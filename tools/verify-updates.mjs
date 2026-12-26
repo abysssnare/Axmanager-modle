@@ -73,6 +73,26 @@ for (const id of ids) {
 }
 urls.add(`${rawBase}/updates/changelog.md`);
 
+// 下载源目录与校验和清单（不进入 updateJson 四字段契约）
+const sourcesPath = join(ROOT, 'updates', 'sources.json');
+if (!existsSync(sourcesPath)) {
+    fail('缺少 updates/sources.json');
+} else {
+    const s = readJson(sourcesPath);
+    if (s.version !== cfg.version || s.versionCode !== cfg.versionCode) {
+        fail('updates/sources.json 版本与 repo.json 不一致');
+    }
+    if (!s.sources?.length || s.sources[0].region !== cfg.download.region ||
+        !s.sources[0].urlTemplate.startsWith(`${repoUrl}/releases/download/v${cfg.version}/`)) {
+        fail('updates/sources.json 缺少 GitHub 直连源或国内/国外标签不一致');
+    }
+    if ((s.probeTargets || []).length < 2) fail('updates/sources.json 缺少 HTTP 测速目标');
+}
+const sumsPath = join(ROOT, 'releases', 'SHA256SUMS.txt');
+if (!existsSync(sumsPath) || readFileSync(sumsPath, 'utf8').trim().split('\n').length !== ids.length) {
+    fail('releases/SHA256SUMS.txt 缺失或条目数与插件数不一致');
+}
+
 if (errors.length) {
     errors.forEach((e) => console.error(`✖ ${e}`));
     process.exit(1);

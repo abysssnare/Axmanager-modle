@@ -1,8 +1,8 @@
 {
   "id": "carrier_mode_ax",
   "name": "运营商制式与 LTE 锁定",
-  "version": "2.7.2",
-  "versionCode": 30,
+  "version": "2.8.0",
+  "versionCode": 31,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "网络优化",

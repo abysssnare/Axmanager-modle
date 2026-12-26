@@ -1,5 +1,19 @@
 # 变更日志
 
+## v2.8.0（2026-12）— 补丁更新下载测速与国内/国外小标签（53 → 54 插件）
+
+### 新增插件
+| 插件 | 分类 | 能力 |
+|------|------|------|
+| `update_speed_ax` | 网络优化 | 只读 HTTP 真实下载测速、国内/国外线路判定、302 最终 CDN 识别与节点排障 |
+
+### 下载测速与更新通道优化
+- 修复「测速无效」：不再拿 ICMP ping 冒充下载速度，改用 `curl` / `wget` 真实 HTTP 请求测吞吐并捕获 302 后的 `objects.githubusercontent.com`；无 HTTP 工具时如实显示未知。
+- 针对「开节点后 GitHub 直连仍是国内速度」：对比 `223.5.5.5` 与 `1.1.1.1` 锚点，结合系统 `http_proxy`、壳层代理、DNS/DoT 与 tun0，给出 `节点未生效于下载` 判定及可执行排障步骤（放行 AxManager/shell UID 与 302 CDN 主机、清除 DNS/连接缓存）。
+- WebUI 新增「国内」「国外」「代理」小标签（`.ax-tag.region-*` / `.ax-pill.cn|intl|proxy`），`smart_dns_ax` 等已有国内标签同步着色。
+- `repo.json` 增加 `download` 单一数据源；`tools/build.mjs` 生成 `releases/SHA256SUMS.txt` 与 `updates/sources.json`（多源模板与测速目标），`updates/<id>.json` 保持四字段契约不变。
+- 新增 `tests/updateprobe.sh`（23 项）并接入 PR Check 与 Build & Release；更新清单校验覆盖新文件。
+
 ## v2.7.2（2026-12）— 启用 Dependabot 与 PR 协作机器人
 
 按项目实际形态（无 npm/lockfile、无覆盖率插桩、文档由 GitHub Pages 发布）启用一组轻量自动化：

@@ -1,8 +1,8 @@
 {
   "id": "traffic_stats_ax",
   "name": "流量统计",
-  "version": "2.7.2",
-  "versionCode": 30,
+  "version": "2.8.0",
+  "versionCode": 31,
   "author": "MJH",
   "axeronPlugin": 1,
   "category": "新增玩法",
