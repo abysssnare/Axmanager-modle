@@ -27,7 +27,7 @@ eq() { [ "$2" = "$3" ] && ok "$1" || no "$1" "期望 [$2] 实际 [$3]"; }
 # ---------------------------------------------------------------- 命令替身
 cat >"$BIN/fake_ping" <<'EOF'
 #!/bin/sh
-eval last="\${$#}"
+for last in "$@"; do :; done
 case "$last" in
 223.5.5.5) echo "64 bytes from 223.5.5.5: icmp_seq=1 ttl=54 time=12.3 ms" ;;
 1.1.1.1)   echo "64 bytes from 1.1.1.1: icmp_seq=1 ttl=54 time=238.7 ms" ;;

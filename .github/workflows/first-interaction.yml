@@ -18,13 +18,13 @@ jobs:
       - name: 欢迎首次提交 issue / PR 的贡献者
         uses: actions/first-interaction@v3
         with:
-          repo-token: ${{ secrets.GITHUB_TOKEN }}
-          issue-message: |
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          issue_message: |
             感谢首次提交 Issue！为了更快定位问题，建议补充：设备机型 / Android 版本、插件 ID、复现步骤，以及 WebUI 或执行输出中的 `::result:` 结果行。
 
             技术交流可加入 QQ 群：https://qm.qq.com/q/BXKm6dNDYk
             更新机制与回滚契约见 [更新指南](https://github.com/abysssnare/Axmanager-modle/blob/main/docs/UPDATE-GUIDE.md)。
-          pr-message: |
+          pr_message: |
             感谢首次提交 PR！CI 会自动执行文档单一数据源检查、构建、静态校验、更新清单校验与全套回归，并由 PR Review 发布审查清单。
 
             提交前请确认：
